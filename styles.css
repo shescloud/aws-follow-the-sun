@@ -2,7 +2,7 @@
    Rule: no raw colors, radii, shadows or font stacks here. Everything comes from tokens.css. */
 
 /* ---------- Base ---------- */
-:root { --ease: cubic-bezier(0.22, 0.8, 0.24, 1); }
+:root { --ease: cubic-bezier(0.22, 0.8, 0.24, 1); --gutter: var(--spacing-24); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body {
@@ -24,7 +24,7 @@ ul, ol { list-style: none; }
 .section--purple :focus-visible, .footer :focus-visible { outline-color: var(--white); }
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 symbol *, defs * { vector-effect: non-scaling-stroke; }
-.container { width: 100%; max-width: var(--page-max-width); margin: 0 auto; padding: 0 var(--spacing-24); }
+.container { width: 100%; max-width: var(--page-max-width); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Type ---------- */
 h1, h2, h3 { font-weight: var(--font-weight-bold); color: var(--purple); text-transform: uppercase; }
@@ -142,7 +142,7 @@ p + p { margin-top: var(--spacing-16); }
 .nav__hamburger span { display: block; height: 2px; background: var(--purple); }
 .nav__mobile { display: none; background: var(--white); border-top: 1px solid var(--ink); }
 .nav__mobile.open { display: block; }
-.nav__mobile-links { padding: var(--spacing-16) var(--spacing-24) var(--spacing-24); }
+.nav__mobile-links { padding: var(--spacing-16) var(--gutter) var(--spacing-24); }
 .nav__mobile-links li + li { border-top: 1px solid var(--ink); }
 .nav__mobile-links a { display: block; padding: var(--spacing-16) 0; }
 
@@ -362,10 +362,10 @@ p + p { margin-top: var(--spacing-16); }
 .carousel__viewport {
   overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
   /* room for the card lift and shadow, which overflow would otherwise clip */
-  margin: calc(-1 * var(--spacing-16)) calc(-1 * var(--spacing-24)) calc(-1 * var(--spacing-32));
-  padding: var(--spacing-16) var(--spacing-24) var(--spacing-48);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--spacing-24), #000 calc(100% - var(--spacing-24)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--spacing-24), #000 calc(100% - var(--spacing-24)), transparent);
+  margin: calc(-1 * var(--spacing-16)) calc(-1 * var(--gutter)) calc(-1 * var(--spacing-32));
+  padding: var(--spacing-16) var(--gutter) var(--spacing-48);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
 }
 .carousel__viewport::-webkit-scrollbar { display: none; }
 .carousel .is-carousel { display: flex; gap: var(--spacing-16); width: max-content; }
@@ -408,24 +408,33 @@ p + p { margin-top: var(--spacing-16); }
   .info__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .container { padding: 0 var(--spacing-16); }
+  :root { --gutter: var(--spacing-32); }
+  /* Illustrations sit centered on the wave between sections (the wave is 96px tall here), well clear of any text */
+  .art { left: calc(50% - 22px); right: auto; bottom: auto; width: 44px; height: auto; z-index: 3; transform: none; }
+  .art--bloom { top: -78px; }
+  .art--sprig { top: -104px; }
+  .section--purple > .art { stroke: var(--purple); }
+  .hero__sprig { display: none; }
+  /* Slightly smaller type on phones */
+  body { font-size: 15px; }
+  .section__title { font-size: 22px; }
+  .hero__title { font-size: 26px; }
+  .script { font-size: 26px; }
+  .eyebrow, .hero__date, .tz-label { font-size: var(--text-caption); }
+  h3, .founder__name, .st-card b { font-size: 15px; }
+  .card p, .role p, .stop__body { font-size: 13px; }
+  .about__text > p:first-of-type { font-size: 17px; }
+  .btn { font-size: 12px; }
   .hero { padding-top: calc(80px + var(--spacing-32)); }
   .hero__actions .btn, .organizers__actions .btn, .section__cta { width: 100%; }
   .countdown { padding: var(--spacing-16) var(--spacing-4); }
   .countdown__item { min-width: 0; padding: 0 var(--spacing-12); }
-  .countdown__item span { font-size: var(--text-heading-sm); }
-  .roles, .founders, .field-row, .session-type-grid { grid-template-columns: 1fr; }
-  /* Journey: a swipe carousel, one card at a time (the grid stays on larger screens) */
-  .journey {
-    display: flex; gap: var(--spacing-16); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin: 0 calc(-1 * var(--spacing-16)); padding: var(--spacing-16) var(--spacing-16) var(--spacing-48); scroll-padding-inline: var(--spacing-16);
-  }
-  .journey::-webkit-scrollbar { display: none; }
-  .journey > .stop { flex: 0 0 82%; scroll-snap-align: start; }
-  .carousel { --cw: 82vw; }
-  .carousel:has(.expect__grid) { --cw: 82vw; }
-  .interest-form, .form-success { padding: var(--spacing-16); }
-  .hero__sprig, .path__bloom, .showup__sprig, .about__bloom, .allies__sprig, .org__bloom, .join__sprig, .info__bloom { opacity: 0.5; }
+  .countdown__item span { font-size: 28px; }
+  .journey, .roles, .field-row, .session-type-grid { grid-template-columns: 1fr; }
+  .carousel, .carousel:has(.expect__grid) { --cw: 80vw; }
+  .interest-form, .form-success { padding: var(--spacing-24) var(--spacing-16); }
+  /* Organizers: one centered card per person, with the photo capped so it never fills the screen */
+  .founders { grid-template-columns: 1fr; gap: var(--spacing-24); max-width: 260px; }
   .footer__inner, .footer__bottom .container { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 420px) {
@@ -445,6 +454,7 @@ p + p { margin-top: var(--spacing-16); }
 .nav { transition: box-shadow 0.4s var(--ease), translate 0.55s var(--ease); }
 .nav.scrolled { box-shadow: var(--shadow-xl-2); }
 .nav.is-hidden:not(:focus-within) { translate: 0 -100%; }
+@media (max-width: 1080px) { .nav.is-hidden:not(:focus-within) { translate: none; } } /* on phones and tablets the menu stays with you */
 .nav__links a.is-active::after { transform: scaleX(1); transform-origin: left; }
 
 /* Hamburger morphs into a cross; mobile menu items cascade in */
