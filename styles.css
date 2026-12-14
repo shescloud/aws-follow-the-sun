@@ -272,7 +272,7 @@ p + p { margin-top: var(--spacing-16); }
 .expect__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-24); }
 
 /* ---------- About ---------- */
-.about__bloom { left: min(calc(50% + 330px), calc(100% - 150px)); bottom: 24px; width: 130px; height: 195px; transform: rotate(10deg); }
+.about__bloom { right: clamp(0px, 6vw, 120px); top: 96px; width: 190px; height: 285px; transform: rotate(8deg); }
 .about__text .section__header { margin-bottom: var(--spacing-24); }
 .about__text > p { max-width: 760px; }
 .about__text > p:first-of-type { font-size: clamp(18px, 2vw, 22px); line-height: 1.5; color: var(--ink); }
@@ -288,7 +288,6 @@ p + p { margin-top: var(--spacing-16); }
 .section--purple .btn--secondary { color: var(--peach); border-color: var(--peach); }
 
 /* ---------- Organizers ---------- */
-.org__bloom { right: -36px; top: 24px; width: 130px; height: 195px; transform: rotate(10deg); }
 .founders { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-24); max-width: 880px; margin: 0 auto; }
 .founder__branch { display: none; } /* phones only, see the 640px block */
 .founder a { display: block; color: inherit; text-decoration: none; }
@@ -412,7 +411,7 @@ p + p { margin-top: var(--spacing-16); }
   :root { --gutter: var(--spacing-32); }
   /* Illustrations keep their desktop size and corners, just softer */
   .hero__sprig, .info__bloom, .join__sprig { opacity: 0.5; }
-  .about__bloom, .allies__sprig, .org__bloom, .showup__sprig, .path__bloom { display: none; }
+  .about__bloom, .allies__sprig, .showup__sprig, .path__bloom { display: none; }
   /* Organizers: a branch crosses behind each photo, alternating sides (right, left, right) */
   .founder { isolation: isolate; }
   .founder .founder__branch { display: block; z-index: -1; top: 24px; width: 90px; height: auto; opacity: 0.6; transform-origin: 50% 50%; }
