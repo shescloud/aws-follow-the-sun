@@ -140,7 +140,7 @@ p + p { margin-top: var(--spacing-16); }
 .lang-switcher__dropdown button:hover { background: var(--cream); color: var(--purple); }
 .nav__hamburger { display: none; width: 40px; height: 40px; background: transparent; border: 0; cursor: pointer; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; }
 .nav__hamburger span { display: block; height: 2px; background: var(--purple); }
-.nav__mobile { display: none; background: var(--white); border-top: 1px solid var(--ink); }
+.nav__mobile { display: none; background: var(--white); border-top: 1px solid var(--ink); max-height: calc(100vh - 80px); overflow-y: auto; }
 .nav__mobile.open { display: block; }
 .nav__mobile-links { padding: var(--spacing-16) var(--gutter) var(--spacing-24); }
 .nav__mobile-links li + li { border-top: 1px solid var(--ink); }
@@ -290,6 +290,7 @@ p + p { margin-top: var(--spacing-16); }
 /* ---------- Organizers ---------- */
 .org__bloom { right: -36px; top: 24px; width: 130px; height: 195px; transform: rotate(10deg); }
 .founders { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-24); max-width: 880px; margin: 0 auto; }
+.founder__branch { display: none; } /* phones only, see the 640px block */
 .founder a { display: block; color: inherit; text-decoration: none; }
 .founder a:hover .founder__name { text-decoration: underline; text-underline-offset: 4px; }
 .founder img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-cards); }
@@ -409,12 +410,18 @@ p + p { margin-top: var(--spacing-16); }
 }
 @media (max-width: 640px) {
   :root { --gutter: var(--spacing-32); }
-  /* Illustrations sit centered on the wave between sections (the wave is 96px tall here), well clear of any text */
-  .art { left: calc(50% - 22px); right: auto; bottom: auto; width: 44px; height: auto; z-index: 3; transform: none; }
-  .art--bloom { top: -78px; }
-  .art--sprig { top: -104px; }
-  .section--purple > .art { stroke: var(--purple); }
-  .hero__sprig { display: none; }
+  /* Illustrations keep their desktop size and corners, just softer */
+  .hero__sprig, .path__bloom, .info__bloom, .join__sprig { opacity: 0.5; }
+  .about__bloom, .allies__sprig, .org__bloom, .showup__sprig { display: none; }
+  /* Five anchor cities: a bit further left */
+  .path__bloom { right: 8px; }
+  /* Organizers: a branch crosses behind each photo, alternating sides (right, left, right) */
+  .founder { isolation: isolate; }
+  .founder .founder__branch { display: block; z-index: -1; top: 24px; width: 90px; height: auto; opacity: 0.6; transform-origin: 50% 50%; }
+  .founder .founder__branch--right { right: -40px; left: auto; transform: rotate(70deg); }
+  .founder .founder__branch--left { left: -40px; right: auto; transform: rotate(-70deg); }
+  /* Sign up: a bit lower so it sits beside the form, not the heading */
+  .join__sprig { top: 220px; }
   /* Slightly smaller type on phones */
   body { font-size: 15px; }
   .section__title { font-size: 22px; }
@@ -453,8 +460,6 @@ p + p { margin-top: var(--spacing-16); }
 /* Nav settles into a shadow once you leave the top */
 .nav { transition: box-shadow 0.4s var(--ease), translate 0.55s var(--ease); }
 .nav.scrolled { box-shadow: var(--shadow-xl-2); }
-.nav.is-hidden:not(:focus-within) { translate: 0 -100%; }
-@media (max-width: 1080px) { .nav.is-hidden:not(:focus-within) { translate: none; } } /* on phones and tablets the menu stays with you */
 .nav__links a.is-active::after { transform: scaleX(1); transform-origin: left; }
 
 /* Hamburger morphs into a cross; mobile menu items cascade in */

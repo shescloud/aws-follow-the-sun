@@ -193,8 +193,6 @@
      The loop sleeps as soon as everything has settled. */
   var hero = document.getElementById('hero');
   var bar = document.getElementById('progress');
-  var nav = document.getElementById('nav');
-  var mobileMenu = document.getElementById('mobileMenu');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
 
@@ -203,7 +201,7 @@
   var arts = Array.prototype.map.call(document.querySelectorAll('.art'), function (el) {
     return { el: el, sec: el.closest('section, header') || el.parentNode, c: 0, t: 0 };
   });
-  var raf = 0, lastY = window.pageYOffset, ticking = false;
+  var raf = 0, ticking = false;
 
   function step() {
     raf = 0;
@@ -236,13 +234,6 @@
       var r = a.sec.getBoundingClientRect();
       a.t = clamp((r.top + r.height / 2 - vh / 2) * 0.1, -80, 80);
     });
-    /* Nav tucks away while reading down, returns the moment you scroll up */
-    var dy = y - lastY;
-    if (Math.abs(dy) > 6) {
-      var menuOpen = mobileMenu && mobileMenu.classList.contains('open');
-      if (nav) nav.classList.toggle('is-hidden', dy > 0 && y > 240 && !menuOpen);
-      lastY = y;
-    }
     kick();
   }
   function onScroll() {
