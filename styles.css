@@ -411,10 +411,8 @@ p + p { margin-top: var(--spacing-16); }
 @media (max-width: 640px) {
   :root { --gutter: var(--spacing-32); }
   /* Illustrations keep their desktop size and corners, just softer */
-  .hero__sprig, .path__bloom, .info__bloom, .join__sprig { opacity: 0.5; }
-  .about__bloom, .allies__sprig, .org__bloom, .showup__sprig { display: none; }
-  /* Five anchor cities: a bit further left */
-  .path__bloom { right: 8px; }
+  .hero__sprig, .info__bloom, .join__sprig { opacity: 0.5; }
+  .about__bloom, .allies__sprig, .org__bloom, .showup__sprig, .path__bloom { display: none; }
   /* Organizers: a branch crosses behind each photo, alternating sides (right, left, right) */
   .founder { isolation: isolate; }
   .founder .founder__branch { display: block; z-index: -1; top: 24px; width: 90px; height: auto; opacity: 0.6; transform-origin: 50% 50%; }
