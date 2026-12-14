@@ -6,11 +6,16 @@ April 16–17, 2027. Live at [followthesunsummit.com](https://followthesunsummit
 ## Structure
 
 ```
-index.html                 the site: one file, HTML + CSS + vanilla JS, EN / PT / ES
+index.html                 the site (Pa'lais design system), vanilla HTML/CSS/JS, EN / PT / ES
+styles.css, tokens.css     styles; tokens.css holds every color, radius, shadow and font
+script.js                  form, language switcher, timezone picker, countdown
+motion.js                  scroll reveals, smoothed parallax, pointer effects (skipped with reduced motion)
+sun.js                     the glitter sun canvas in the hero
+i18n.js                    EN / PT / ES copy
 assets/                    images (organizer photos in assets/organizers/)
 customHttp.yml             AWS Amplify Hosting headers (security + cache)
 infra/form-backend/        Terraform for the signup form: API Gateway, Lambda, DynamoDB, SES
-index-old.html, script.js, styles.css   previous version, kept for reference
+.claude/skills/palais-design-system/   the design-system skill the site follows
 ```
 
 ## Run locally
@@ -24,7 +29,7 @@ Language: selector in the header, or `?lang=en`, `?lang=pt`, `?lang=es`.
 
 ## Editing copy
 
-All visible text lives in the `I18N` object near the end of `index.html`, one block per
+All visible text lives in the `I18N` object in `i18n.js`, one block per
 language (`en`, `pt`, `es`). Change all three together. House rules for copy: no em dashes;
 en dashes only in number ranges (dates, times).
 

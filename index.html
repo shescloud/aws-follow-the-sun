@@ -1,1282 +1,537 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Follow the Sun, 24h Global Women in Tech Marathon</title>
-<meta name="description" content="Follow the Sun: a 24-hour global livestream celebrating women in tech, April 16–17, 2027. Many voices. New horizons. Organized by AWS Heroes and a worldwide coalition of tech communities.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://followthesunsummit.com/">
-<meta property="og:title" content="Follow the Sun, 24h Global Women in Tech Marathon">
-<meta property="og:description" content="24 hours. Every region. One sun, shining for all. April 16–17, 2027.">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* ============ DESIGN TOKENS, copy these to the real site ============ */
-:root{
-  --dusk:#341A63;        /* deep violet sky */
-  --violet:#7C3AED;
-  --magenta:#E0479E;
-  --coral:#FF6B4A;       /* logo orange */
-  --amber:#FFB01F;
-  --gold:#FFD66B;
-  --cream:#FFF6E8;       /* warm light sections */
-  --ink:#2A1B4D;
-  --white:#FFFFFF;
-  --radius:22px;
-  --display:'Bricolage Grotesque',sans-serif;
-  --body:'Albert Sans',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);color:var(--ink);background:var(--cream)}
-img{max-width:100%;display:block}
-a{text-decoration:none;color:inherit}
-h1,h2,h3,.disp{font-family:var(--display)}
-section{padding:72px 6vw}
-@media(max-width:760px){section{padding:56px 6vw}}
-.path + .cta, .cta + .show-up{padding-top:16px}
-.eyebrow{display:inline-block;font-weight:700;letter-spacing:.18em;font-size:.78rem;text-transform:uppercase;margin-bottom:14px}
-h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;line-height:1.08;margin-bottom:18px}
-
-/* ============ NAV ============ */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;
-  padding:14px 5vw;background:linear-gradient(180deg,rgba(42,20,80,.55),transparent);backdrop-filter:blur(6px)}
-nav .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-weight:800;font-size:1.15rem;flex-shrink:0}
-nav .logo .sun-mini{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold),var(--coral) 70%);
-  box-shadow:0 0 18px rgba(255,176,31,.8);position:relative}
-nav .logo .sun-mini::after{content:'';position:absolute;inset:-7px;border:2.5px solid transparent;border-top-color:var(--gold);
-  border-radius:50%;transform:rotate(-30deg)}
-nav ul{display:flex;gap:28px;list-style:none;flex-wrap:nowrap;min-width:0}
-nav ul a{color:#FFE9CF;font-weight:500;font-size:.95rem;transition:color .2s;white-space:nowrap}
-nav ul a:hover,nav ul a:focus-visible{color:var(--gold)}
-nav .lang{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;
-  padding:7px 16px;border-radius:99px;font-weight:700;font-size:.85rem;cursor:pointer;flex-shrink:0}
-nav .lang option{color:#341A63;background:#FFF6E8;font-weight:700}
-@media(max-width:780px){nav ul{display:none}}
-
-/* ============ HERO, the sky is the brand ============ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;overflow:hidden;padding:120px 6vw 140px;
-  background:linear-gradient(180deg,#241247 0%,var(--dusk) 22%,#6D2A9C 45%,var(--magenta) 66%,var(--coral) 84%,var(--amber) 100%)}
-.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:26vh;
-  background:linear-gradient(180deg,transparent,rgba(255,214,107,.55));pointer-events:none}
-.stars{position:absolute;inset:0;pointer-events:none}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFEDC9;opacity:.85;animation:tw 3.4s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
-.sun{position:absolute;left:50%;bottom:-15vw;transform:translateX(-50%);width:56vw;max-width:640px;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 42% 34%,#FFF3C4 0%,var(--gold) 32%,var(--coral) 74%,var(--magenta) 100%);
-  box-shadow:0 0 120px 40px rgba(255,176,31,.55),0 0 320px 120px rgba(255,107,74,.35);z-index:1}
-.orbit{position:absolute;left:50%;bottom:-11vw;transform:translateX(-50%) rotate(-14deg);width:78vw;max-width:900px;aspect-ratio:2/1;
-  border:4px solid rgba(255,230,160,.9);border-bottom-color:transparent;border-left-color:transparent;
-  border-radius:50%/60% 60% 40% 40%;z-index:2;animation:orbitfloat 9s ease-in-out infinite}
-@keyframes orbitfloat{50%{transform:translateX(-50%) rotate(-11deg)}}
-.hero-inner{position:relative;z-index:5;max-width:900px}
-.hero .kicker{color:var(--gold);letter-spacing:.22em;font-weight:700;font-size:clamp(.72rem,1.4vw,.9rem);text-transform:uppercase}
-.hero h1{color:#fff;font-size:clamp(2rem,5.2vw,3.9rem);font-weight:800;line-height:1.06;margin:18px 0 20px;
-  text-shadow:0 6px 40px rgba(42,20,80,.45)}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.sub{color:#FFE9CF;font-size:clamp(.95rem,1.75vw,1.22rem);max-width:none;white-space:nowrap;margin:0 auto 30px;font-weight:500}
-@media(max-width:860px){.hero p.sub{white-space:normal;max-width:640px}}
-.badge-date{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,236,190,.6);
-  color:#fff;border-radius:99px;padding:12px 26px;font-family:var(--display);font-weight:800;
-  font-size:clamp(1rem,2.2vw,1.35rem);backdrop-filter:blur(4px)}
-.badge-date span.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.btn{font-family:var(--display);font-weight:800;font-size:1.02rem;padding:15px 32px;border-radius:99px;transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-sun{background:linear-gradient(120deg,#7C3AED,#E0479E);color:#FFFFFF;border:2px solid rgba(255,255,255,.85);box-shadow:0 12px 34px rgba(52,26,99,.55);text-shadow:0 1px 2px rgba(42,20,80,.35)}
-.btn-ghost{background:#FFF6E8;color:#5B2AA6;border:2px solid #FFFFFF;box-shadow:0 10px 28px rgba(52,26,99,.4)}
-/* countdown lives IN the hero */
-.count{position:relative;z-index:6;display:flex;gap:clamp(10px,2.4vw,26px);justify-content:center;margin-top:46px;flex-wrap:wrap}
-.count .cell{background:rgba(30,12,60,.42);border:1.5px solid rgba(255,214,107,.55);backdrop-filter:blur(8px);
-  border-radius:var(--radius);padding:16px 10px;min-width:clamp(84px,12vw,128px)}
-.count .num{font-family:var(--display);font-weight:800;color:#fff;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1}
-.count .lbl{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.2em;margin-top:6px;text-transform:uppercase}
-@media(max-width:560px){.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin-left:auto;margin-right:auto}.count .cell{min-width:0;padding:12px 4px}.count .num{font-size:1.9rem}.count .lbl{font-size:.56rem;letter-spacing:.06em}}
-
-/* ============ SUN PATH, the five blocks ============ */
-.path{background:var(--dusk);color:#fff}
-.path .eyebrow{color:var(--gold)}
-.path h2{color:#fff}
-.path p.lead{color:#D9CDF5;max-width:700px;margin-bottom:52px}
-.arc{position:relative;height:6px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--gold),var(--amber),var(--coral));
-  border-radius:99px;margin:70px 0 0}
-.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;transform:translateY(-37px)}
-.stop{text-align:center}
-.stop .ball{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-family:var(--display);font-weight:800;font-size:1.3rem;color:#3A1240;
-  background:radial-gradient(circle at 35% 30%,#FFF3C4,var(--gold) 55%,var(--coral));
-  box-shadow:0 0 26px rgba(255,176,31,.65);border:3px solid rgba(255,255,255,.85)}
-.stop h3{font-size:1.02rem;font-weight:800;margin-bottom:4px;color:var(--gold)}
-.stop .stop-sub{font-size:.8rem;font-weight:600;color:#FFE9CF;margin-bottom:8px;letter-spacing:.02em;font-style:italic}
-.stop p{font-size:.86rem;color:#D9CDF5;line-height:1.5}
-.stop .utc{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:99px;background:rgba(255,214,107,.14);border:1px solid rgba(255,214,107,.4);font-size:.74rem;color:#FFD66B;letter-spacing:.05em}
-.path .note{margin-top:44px;background:rgba(255,176,31,.12);border:1.5px solid rgba(255,176,31,.5);border-radius:var(--radius);
-  padding:18px 24px;color:#FFE9CF;font-weight:500;max-width:820px}
-.path .note b{color:var(--gold)}
-section,#interest-form{scroll-margin-top:84px}
-h1,h2,.su-card h3,.cta-card h3{text-wrap:balance}
-.tz-picker{margin:26px auto 0;max-width:760px;color:#FFE9CF;display:flex;flex-direction:column;align-items:center;gap:12px}
-.tz-toggle{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,214,107,.55);color:#fff;border-radius:99px;
-  padding:10px 20px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,border-color .15s}
-.tz-toggle b{color:var(--gold)}
-.tz-toggle:hover,.tz-toggle[aria-expanded="true"]{background:rgba(255,255,255,.18);border-color:var(--gold)}
-.tz-panel{display:flex;align-items:center;gap:10px;width:100%;max-width:520px}
-.tz-panel[hidden]{display:none}
-.tz-combo{position:relative;flex:1 1 auto}
-.tz-combo input{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,214,107,.5);
-  background:rgba(30,12,60,.75);color:#fff;font:inherit;font-size:.92rem}
-.tz-combo input:focus{outline:none;border-color:var(--gold)}
-.tz-combo input::placeholder{color:#C9B6EC}
-.tz-suggest{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:40;background:#2B0F55;border:1.5px solid var(--gold);
-  border-radius:10px;max-height:260px;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.45);list-style:none;margin:0;padding:4px 0;text-align:left}
-.tz-suggest li{padding:8px 14px;color:#fff;font-size:.88rem;cursor:pointer;line-height:1.3}
-.tz-suggest li:hover,.tz-suggest li.active{background:rgba(255,214,107,.18);color:var(--gold)}
-.tz-suggest li .tz-hint{display:block;font-size:.72rem;color:#C9B6EC}
-.tz-clear{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:30px;height:30px;
-  cursor:pointer;font-size:1.1rem;line-height:1;padding:0;flex:0 0 auto}
-.tz-clear:hover{background:rgba(255,255,255,.2)}
-.tz-status{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;font-size:.82rem}
-.tz-status[hidden]{display:none}
-.tz-legend{display:inline-flex;align-items:center;gap:7px;color:#fff}
-.tz-swatch{display:inline-block;width:14px;height:14px;border-radius:4px}
-.tz-swatch.official{border:2px solid #fff;background:transparent}
-.tz-swatch.mine{background:#fff}
-.tz-reset{background:none;border:none;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
-.stop .local-time{font-weight:600}
-.stop .your-time{display:block;margin:10px auto 0;padding:6px 10px;border-radius:10px;background:#fff;color:#3A1240;
-  font-size:.78rem;font-weight:600;line-height:1.35;box-shadow:0 6px 16px rgba(30,10,50,.35)}
-.stop .your-time .yt-city{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A2BB0}
-@media(max-width:860px){.stops{grid-template-columns:repeat(2,1fr);row-gap:34px;transform:none;margin-top:34px}.arc{display:none}}
-
-/* ============ ABOUT ============ */
-.about{display:grid;grid-template-columns:1fr;background:var(--cream)}
-.about>div{max-width:860px}
-.about .eyebrow{color:var(--coral)}
-.about h2 em{font-style:normal;color:var(--magenta)}
-.about p{font-size:1.06rem;line-height:1.65;margin-bottom:16px;color:#4A3670}
-.about .frame{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(224,71,158,.28);
-  border:6px solid #fff;transform:rotate(2deg);background:linear-gradient(140deg,var(--violet),var(--magenta))}
-@media(max-width:860px){.about{grid-template-columns:1fr}}
-
-/* ============ EVENT INFO ============ */
-.info{background:linear-gradient(160deg,var(--violet),var(--magenta) 70%,var(--coral));color:#fff}
-.info .eyebrow{color:var(--gold)}
-.info h2{color:#fff}
-.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:44px;max-width:900px}
-.info-card{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.4);border-radius:var(--radius);
-  padding:30px 26px;backdrop-filter:blur(6px)}
-.info-card .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-size:1.5rem;margin-bottom:18px;background:linear-gradient(130deg,var(--gold),var(--coral));box-shadow:0 8px 22px rgba(0,0,0,.22)}
-.info-card h3{font-size:1.2rem;font-weight:800;margin-bottom:10px;color:var(--gold)}
-.info-card p{color:#FFF0E2;line-height:1.55;font-size:.98rem;margin-bottom:0}
-.info-card-btn{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:99px;
-  background:linear-gradient(130deg,var(--gold),var(--coral));color:#2B0A3E;font-weight:800;font-size:.9rem;
-  text-decoration:none;box-shadow:0 8px 22px rgba(255,176,31,.3);transition:transform .15s,box-shadow .15s}
-.info-card-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(255,176,31,.45)}
-@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
-
-/* ============ EXPECT, six joyful cards ============ */
-.expect{background:var(--cream)}
-.expect .eyebrow{color:var(--violet)}
-.expect h2 em{font-style:normal;color:var(--coral)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
-.card{border-radius:var(--radius);padding:30px 26px;color:#fff;box-shadow:0 16px 40px rgba(58,24,96,.18);
-  transition:transform .18s ease}
-.card:hover{transform:translateY(-6px) rotate(-.5deg)}
-.card .ic{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;
-  justify-content:center;font-size:1.6rem;margin-bottom:18px;border:2px solid rgba(255,255,255,.55)}
-.card h3{font-size:1.22rem;font-weight:800;margin-bottom:10px}
-.card p{line-height:1.55;font-size:.97rem;opacity:.95}
-.c1{background:linear-gradient(140deg,#7C3AED,#9F5CF0)}
-.c2{background:linear-gradient(140deg,#E0479E,#FF6FA5)}
-.c3{background:linear-gradient(140deg,#FF6B4A,#FF9256)}
-.c4{background:linear-gradient(140deg,#F59E0B,#FFC53D);color:#3A1240}
-.c4 .ic{border-color:rgba(58,18,64,.35);background:rgba(255,255,255,.4)}
-.c5{background:linear-gradient(140deg,#5B2AA6,#8B3FD9)}
-.c6{background:linear-gradient(140deg,#D63A6E,#FF6B4A)}
-@media(max-width:860px){.cards{grid-template-columns:1fr}}
-
-/* ============ ORGANIZERS, blurred Heroes illustration as backdrop ============ */
-.org{position:relative;color:#fff;text-align:center;padding:72px 6vw 80px;overflow:hidden;
-  background:
-    linear-gradient(180deg,rgba(248,167,36,.58) 0%,rgba(242,109,78,.68) 40%,rgba(227,69,135,.75) 75%,rgba(104,55,214,.82) 100%),
-    url('assets/heroes-blur.jpg') center 30% / cover no-repeat,
-    #3A1240}
-.org>*{position:relative;z-index:1}
-.org-head{padding:0 6vw}
-.org .eyebrow{color:#FFE9CF}
-.org h2{color:#fff;text-shadow:0 4px 24px rgba(60,10,40,.55)}
-.org h2 em{font-style:normal;color:var(--gold)}
-.org p.lead{max-width:680px;margin:0 auto 44px;color:#FFF3E2;font-weight:500;font-size:1.05rem;text-shadow:0 2px 12px rgba(60,10,40,.5)}
-.org-founders{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;justify-items:center;align-items:flex-start;margin:0 auto 32px;padding:0 6vw;max-width:1040px}
-.founder{display:flex;flex-direction:column;align-items:center;max-width:260px;text-align:center}
-.founder-photo{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 25%;
-  border:4px solid rgba(255,255,255,.92);box-shadow:0 14px 40px rgba(60,10,50,.55)}
-.founder-name{margin-top:18px;color:#fff;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:.01em;
-  text-shadow:0 2px 12px rgba(60,10,40,.55)}
-.founder-role{margin-top:4px;color:#FFE9CF;font-weight:600;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
-.org-coalition-note{max-width:620px;margin:8px auto 36px;padding:14px 22px;background:rgba(30,10,55,.55);
-  backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:16px;
-  color:#FFE9CF;font-size:.92rem;line-height:1.55}
-.org-coalition-note b{color:#fff}
-@media(max-width:860px){.org-founders{grid-template-columns:1fr;gap:36px}.founder-photo{width:150px;height:150px}}
-.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px;padding:0 6vw}
-.chip{background:rgba(255,255,255,.92);color:#5B2AA6;font-weight:700;font-size:.9rem;border-radius:99px;padding:10px 20px;
-  box-shadow:0 6px 18px rgba(90,20,70,.25)}
-
-/* ============ ALLIES & SUPPORTERS ============ */
-.allies{background:linear-gradient(170deg,var(--violet) 0%,var(--dusk) 100%);color:#fff;text-align:center}
-.allies .eyebrow{color:var(--gold)}
-.allies h2{color:#fff}
-.allies h2 em{font-style:normal;color:var(--gold)}
-.allies p.lead{color:#E7DBFA;max-width:720px;margin:0 auto 18px;font-size:1.05rem;line-height:1.6}
-
-/* ============ HOW YOU CAN SHOW UP ============ */
-.show-up{background:linear-gradient(170deg,var(--dusk) 0%,#2B0F55 100%);color:#fff;text-align:center}
-.show-up .eyebrow{color:var(--gold)}
-.show-up h2{color:#fff}
-.show-up h2 em{font-style:normal;color:var(--gold)}
-.show-up p.lead{max-width:680px;margin:0 auto 48px;color:#D9CDF5;font-weight:500}
-.show-up-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 auto;max-width:1200px;padding:0;text-align:left}
-.su-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:18px;padding:22px 20px;
-  transition:border-color .2s,background .2s,transform .15s;display:flex;flex-direction:column;gap:8px}
-.su-card:hover{border-color:var(--gold);background:rgba(255,255,255,.1);transform:translateY(-2px)}
-.su-card .su-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;
-  background:linear-gradient(130deg,var(--gold),var(--coral));box-shadow:0 6px 18px rgba(255,176,31,.3);margin-bottom:4px}
-.su-card h3{font-size:1rem;font-weight:800;color:var(--gold);letter-spacing:0;margin:0}
-.su-card p{font-size:.86rem;line-height:1.5;color:#E8DFFF;margin:0}
-@media(max-width:1020px){.show-up-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.show-up-grid{grid-template-columns:1fr}}
-
-/* ============ CTA + INTEREST FORM ============ */
-.cta{background:var(--dusk);color:#fff;text-align:center}
-.cta h2{color:#fff;font-size:clamp(2rem,5vw,3.4rem)}
-.cta h2 em{font-style:normal;color:var(--gold)}
-.cta p{color:#D9CDF5;max-width:620px;margin:0 auto 34px;font-size:1.05rem}
-.cta-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:980px;margin:0 auto;text-align:left}
-.cta-card{display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,214,107,.3);
-  border-radius:var(--radius);padding:24px 22px;color:#fff;transition:transform .18s ease,border-color .18s ease,background .18s ease;cursor:pointer}
-.cta-card:hover,.cta-card:focus-visible{transform:translateY(-4px);border-color:var(--gold);background:rgba(255,255,255,.14);outline:none}
-.cta-card-ic{font-size:1.8rem;margin-bottom:10px}
-.cta-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--gold);margin-bottom:8px}
-.cta-card p{color:#E7DBFA;font-size:.92rem;line-height:1.5;max-width:none;margin:0 0 14px 0}
-.cta-card-link{margin-top:auto;font-family:var(--display);font-weight:700;color:#fff;font-size:.95rem;letter-spacing:.02em}
-@media(max-width:860px){.cta-tri{grid-template-columns:1fr}}
-.interest-form{max-width:780px;margin:0 auto;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,107,.3);
-  border-radius:var(--radius);padding:30px 28px;backdrop-filter:blur(6px)}
-.interest-form .field{margin-bottom:16px}
-.form-success{max-width:780px;margin:28px auto 0;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,107,.3);
-  border-radius:var(--radius);padding:44px 28px;backdrop-filter:blur(6px)}
-.form-success[hidden],.interest-form[hidden]{display:none}
-.form-success .fs-sun{font-size:2.6rem;line-height:1;margin-bottom:14px}
-.form-success h3{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.9rem);color:var(--gold);margin-bottom:12px;outline:none}
-.form-success p{color:#F3EAFE;font-size:1.05rem;line-height:1.6;max-width:560px;margin:0 auto}
-.form-success p b{color:#fff;overflow-wrap:anywhere}
-.interest-form .field-row{margin-bottom:16px}
-.interest-form label{display:block;color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-.interest-form label .opt{color:#B9A8E8;font-weight:500;text-transform:none;letter-spacing:0;font-size:.85em}
-.interest-form input[type="text"],.interest-form input[type="email"],.interest-form select,.interest-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);
-  background:rgba(30,12,60,.45);color:#fff;font:inherit;font-family:var(--body);font-size:.98rem;transition:border-color .15s}
-.interest-form input[type="text"]:focus,.interest-form input[type="email"]:focus,.interest-form select:focus,.interest-form textarea:focus{outline:none;border-color:var(--gold);background:rgba(30,12,60,.75)}
-.interest-form textarea{resize:vertical;min-height:70px}
-.interest-form .checkbox-group{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.interest-form .field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.interest-form .field-row .field{margin-bottom:0}
-@media(max-width:760px){.interest-form .checkbox-group{grid-template-columns:repeat(2,1fr)}.interest-form .field-row{grid-template-columns:1fr;gap:0}}
-.interest-form .chk{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(30,12,60,.45);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;cursor:pointer;font-size:.95rem;color:#fff;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.3;transition:border-color .15s,background .15s;margin-bottom:0}
-.interest-form .chk:hover,.interest-form .chk:focus-within{border-color:var(--gold);background:rgba(30,12,60,.75)}
-.interest-form .chk input[type="checkbox"],.interest-form .chk input[type="radio"]{width:18px;height:18px;margin:0;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
-.interest-form .chk span{flex:1}
-.interest-form .chk:has(input:checked){border-color:var(--gold);background:rgba(255,214,107,.1)}
-.interest-form .session-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.interest-form .st-card{display:flex;gap:12px;padding:14px;background:rgba(30,12,60,.45);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s;text-transform:none;letter-spacing:0;color:#fff;font-weight:500}
-.interest-form .st-card:hover,.interest-form .st-card:focus-within{border-color:var(--gold);background:rgba(30,12,60,.75)}
-.interest-form .st-card input[type="radio"]{width:18px;height:18px;margin-top:2px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
-.interest-form .st-card b{color:var(--gold);font-weight:800;display:block;margin-bottom:4px;font-size:.95rem}
-.interest-form .st-card small{color:#E8DFFF;font-size:.78rem;line-height:1.45}
-.interest-form .st-card:has(input:checked){border-color:var(--gold);background:rgba(255,214,107,.1)}
-@media(max-width:620px){.interest-form .session-type-grid{grid-template-columns:1fr}}
-@media(max-width:480px){.interest-form .checkbox-group{grid-template-columns:1fr}}
-.interest-form button[type="submit"]{width:100%;margin-top:8px}
-.interest-form .form-status{min-height:1.2em;margin-top:14px;color:var(--gold);font-weight:700;font-size:.95rem;text-align:center}
-.interest-form .form-status.error{color:#FFB7A1}
-.interest-form .hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.interest-form .form-fine{margin-top:10px;color:#9F8FC2;font-size:.82rem;text-align:center}
-footer{background:#241247;color:#B9A8E8;padding:34px 6vw;text-align:center;font-size:.9rem}
-footer b{color:var(--gold)}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow the Sun, 24h Global Women in Tech Marathon</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='7' fill='%23ED7328'/><g stroke='%23ED7328' stroke-width='2.2' stroke-linecap='round'><line x1='16' y1='2' x2='16' y2='6'/><line x1='16' y1='26' x2='16' y2='30'/><line x1='2' y1='16' x2='6' y2='16'/><line x1='26' y1='16' x2='30' y2='16'/><line x1='6.34' y1='6.34' x2='9.17' y2='9.17'/><line x1='22.83' y1='22.83' x2='25.66' y2='25.66'/><line x1='25.66' y1='6.34' x2='22.83' y2='9.17'/><line x1='9.17' y1='22.83' x2='6.34' y2='25.66'/></g></svg>" />
+  <meta name="description" content="Follow the Sun: a 24-hour global livestream celebrating women in tech, April 16–17, 2027. Many voices. New horizons. Organized by AWS Heroes and a worldwide coalition of tech communities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://followthesunsummit.com/" />
+  <meta property="og:title" content="Follow the Sun, 24h Global Women in Tech Marathon" />
+  <meta property="og:description" content="24 hours. Every region. One sun, shining for all. April 16–17, 2027." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>history.scrollRestoration = 'manual'; document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-<nav>
-  <a class="logo" href="#hero"><span class="sun-mini"></span>Follow the Sun</a>
-  <ul>
-    <li><a href="#path">The Journey</a></li>
-    <li><a href="#cta">Join</a></li>
-    <li><a href="#show-up">Ways to Support</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#org">Organizers</a></li>
-  </ul>
-  <select class="lang" id="langSel" aria-label="Language">
-    <option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option>
-    <!-- DE/FR/HI/JA kept in I18N as WIP; return to the selector when fully translated + reviewed -->
-  </select>
-</nav>
+  <!-- Shared SVG: botanical line art (stroke only), organic blobs (one solid fill each), wave paths, arrow -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="art-sprig" viewBox="0 0 200 420">
+        <path d="M100 415 C96 330 108 220 100 24"/>
+        <path d="M99 360 C64 354 38 330 28 296 C66 300 94 322 99 360Z"/>
+        <path d="M99 360 C80 336 56 314 32 299"/>
+        <path d="M101 300 C138 292 162 266 170 232 C132 238 106 262 101 300Z"/>
+        <path d="M101 300 C120 276 144 254 167 236"/>
+        <path d="M99 240 C68 234 46 212 38 182 C72 186 95 206 99 240Z"/>
+        <path d="M99 240 C82 218 62 198 42 185"/>
+        <path d="M102 184 C132 176 152 154 158 126 C126 132 106 152 102 184Z"/>
+        <path d="M102 184 C118 164 136 146 155 130"/>
+        <path d="M100 128 C76 122 60 104 54 80 C80 84 98 100 100 128Z"/>
+        <path d="M100 128 C88 110 72 94 58 83"/>
+        <path d="M100 24 C92 40 94 60 100 74 C108 60 108 40 100 24Z"/>
+      </symbol>
+      <symbol id="art-bloom" viewBox="0 0 200 300">
+        <ellipse cx="100" cy="42" rx="14" ry="28"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(60 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(120 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(180 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(240 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(300 100 70)"/>
+        <circle cx="100" cy="70" r="10"/>
+        <path d="M100 112 C106 170 94 232 100 292"/>
+        <path d="M100 205 C70 201 50 181 44 155 C74 159 96 177 100 205Z"/>
+        <path d="M100 205 C82 188 62 172 47 158"/>
+        <path d="M100 242 C130 238 150 218 156 192 C126 196 104 214 100 242Z"/>
+        <path d="M100 242 C118 225 138 209 153 195"/>
+      </symbol>
+      <symbol id="blob-a" viewBox="0 0 400 400"><path d="M60 180 C40 90 130 30 220 50 C310 70 380 130 365 220 C350 310 270 380 180 365 C100 352 78 270 60 180Z"/></symbol>
+      <symbol id="blob-b" viewBox="0 0 400 400"><path d="M40 220 C20 140 90 60 180 40 C280 20 370 90 360 190 C350 290 290 370 190 360 C100 350 60 300 40 220Z"/></symbol>
+      <symbol id="arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <path id="wave-a" d="M0 110 C200 20 420 30 640 100 S1060 190 1240 110 S1400 50 1440 70 L1440 200 L0 200Z"/>
+      <path id="wave-b" d="M0 80 C180 150 400 190 640 120 S1040 10 1240 70 S1400 150 1440 120 L1440 200 L0 200Z"/>
+    </defs>
+  </svg>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="hero">
-  <div class="stars" id="stars"></div>
-  <div class="orbit"></div>
-  <div class="sun"></div>
-  <div class="hero-inner">
-    <p class="kicker">A 24-hour global women in tech marathon</p>
-    <h1>Many <em>voices</em>. New horizons.<br>Twenty-four hours, around the world.</h1>
-    <p class="sub">24 hours. Every region. One sun, shining for all.</p>
-    <br>
-    <span class="btn btn-ghost badge-date"><span class="dot"></span>April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC)</span>
-    <div class="cta-row">
-      <a class="btn btn-sun" href="#join" data-role="attendee-interest">Get notified, be the first to know</a>
-      <a class="btn btn-ghost" href="#path">Follow the journey ↓</a>
-    </div>
-    <div class="count" aria-label="Countdown to the event">
-      <div class="cell"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
-      <div class="cell"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
-      <div class="cell"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
-      <div class="cell"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
-    </div>
-  </div>
-</header>
-
-<!-- ============ SUN PATH ============ -->
-<section class="path" id="path">
-  <span class="eyebrow">The journey</span>
-  <h2>Five anchor cities, one continuous stream</h2>
-  <p class="lead">The event opens at sunset in Latin America, anchored in São Paulo, Brazil, and loops the planet across the timezones. Each region takes the stage at its own primetime, so nobody has to pull an all-nighter. Unless you want to, of course.</p>
-  <div class="tz-picker" id="tz-picker">
-    <button type="button" class="tz-toggle" id="tz-toggle" aria-expanded="false" aria-controls="tz-panel">🕒 See every block in <b>your</b> local time</button>
-    <div class="tz-panel" id="tz-panel" hidden>
-      <div class="tz-combo">
-        <input id="tz-input" type="text" autocomplete="off" placeholder="Type your city (São Paulo, Berlin, Lagos…)" aria-label="Your city">
-        <ul id="tz-suggest" class="tz-suggest" role="listbox" hidden></ul>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo">
+        <img class="nav__brand" src="assets/logo.png" alt="Follow the Sun, AWSome Women Global Summit" />
+      </a>
+      <ul class="nav__links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#show-up" data-i18n="nav2">Ways to Support</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang-switcher">
+          <button class="lang-switcher__btn" id="langBtn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="ariaLang" aria-label="Language">
+            <span id="langCurrent">EN</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-switcher__dropdown" id="langDropdown">
+            <li><button data-lang="en">English</button></li>
+            <li><button data-lang="pt">Português</button></li>
+            <li><button data-lang="es">Español</button></li>
+          </ul>
+        </div>
+        <a class="btn btn--primary btn--sm nav__cta" href="#join" data-i18n="nav1">Join</a>
+        <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <button type="button" class="tz-clear" id="tz-clear" aria-label="Clear" hidden>×</button>
     </div>
-    <div class="tz-status" id="tz-status" hidden>
-      <span class="tz-legend"><span class="tz-swatch official"></span>Official anchor-city time</span>
-      <span class="tz-legend"><span class="tz-swatch mine"></span><span id="tz-status-city">Your time</span></span>
-      <button type="button" class="tz-reset" id="tz-reset">Reset</button>
+    <div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+      <ul class="nav__mobile-links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#cta" data-i18n="nav1">Join</a></li>
+        <li><a href="#show-up" data-i18n="nav2">Ways to Support</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+      </ul>
     </div>
-  </div>
-  <div class="arc" role="presentation"></div>
-  <div class="stops">
-    <div class="stop"><div class="ball">1</div><h3>Latin America</h3><p class="stop-sub">Opening · Sunset in Brazil</p><p><b>Anchor city: São Paulo, Brazil</b><br>Fri · <span class="local-time" data-utc-start="20:00" data-utc-end="23:00" data-anchor-tz="BRT">5 PM BRT</span><br><span class="utc">20:00–23:00 UTC</span></p></div>
-    <div class="stop"><div class="ball">2</div><h3>North America</h3><p class="stop-sub">Nightfall · Friday evening</p><p><i>Anchor city to be confirmed</i><br>Fri · <span class="local-time" data-utc-start="23:00" data-utc-end="04:00" data-anchor-tz="EDT">7 PM–midnight EDT</span><br><span class="utc">23:00–04:00 UTC</span></p></div>
-    <div class="stop"><div class="ball">3</div><h3>Asia-Pacific</h3><p class="stop-sub">Sunrise · Saturday morning</p><p><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="04:00" data-utc-end="09:00" data-anchor-tz="IST">9:30 AM–2:30 PM IST</span><br><span class="utc">04:00–09:00 UTC</span></p></div>
-    <div class="stop"><div class="ball">4</div><h3>Africa, Europe & West Asia</h3><p class="stop-sub">Daylight · Saturday daytime</p><p><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="09:00" data-utc-end="16:00" data-anchor-tz="CEST">11 AM–6 PM CEST</span><br><span class="utc">09:00–16:00 UTC</span></p></div>
-    <div class="stop"><div class="ball">5</div><h3>Americas</h3><p class="stop-sub">Closing · Community & home</p><p><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="16:00" data-utc-end="20:00" data-anchor-tz="BRT">1–5 PM BRT</span><br><span class="utc">16:00–20:00 UTC</span></p></div>
-  </div>
-  <div class="note">🌏 <b>Closing block (16:00–20:00 UTC):</b> <b>Community Hours</b> with regional roundtables, open-mic meetups and a global live chat, followed by the closing ceremony. Each anchor city hosts the stream, a watch party, or both.</div>
-</section>
+  </nav>
 
-<!-- ============ CTA + INTEREST FORM ============ -->
-<section class="cta" id="cta">
-  <h2>Join the crew that makes <em>this</em> happen</h2>
-  <p>Many ways to show up for Follow the Sun. Big entry points below. Pick your preferred way to support in the form at the end of the page.</p>
+  <!-- HERO (cream) -->
+  <header class="hero" id="hero">
+    <svg class="art art--sprig hero__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-i18n="kicker">A 24-hour global women in tech marathon</p>
+        <h1 class="hero__title" data-i18n="h1">Many <em>voices</em>. New horizons.<br>Twenty-four hours, around the world.</h1>
+        <p class="script hero__script" data-i18n="sub">24 hours. Every region. One sun, shining for all.</p>
+        <p class="hero__date" data-i18n="badge">April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC)</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#join" data-role="attendee-interest" data-i18n="btn1">Get notified, be the first to know</a>
+          <a class="btn btn--secondary" href="#path"><span data-i18n="btn2">Follow the journey</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+        </div>
+        <div class="countdown" role="timer" aria-label="Countdown to the event" data-i18n-aria="ariaCount">
+          <div class="countdown__item"><span id="cd-days">00</span><small data-i18n="lblD">Days</small></div>
+          <div class="countdown__item"><span id="cd-hours">00</span><small data-i18n="lblH">Hours</small></div>
+          <div class="countdown__item"><span id="cd-mins">00</span><small data-i18n="lblM">Minutes</small></div>
+          <div class="countdown__item"><span id="cd-secs">00</span><small data-i18n="lblS">Seconds</small></div>
+        </div>
+      </div>
+    </div>
+    <canvas class="hero__sun" id="sun" aria-hidden="true"></canvas>
+  </header>
+  <div class="divider divider--hero" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
 
-  <div class="cta-tri">
-    <a class="cta-card" href="#join" data-role="sponsor-interest">
-      <div class="cta-card-ic">🌟</div>
-      <h3>Call for Sponsors</h3>
-      <p>Companies and institutions that back women in tech, in cash or in kind. Digital and on-site tiers available.</p>
-      <span class="cta-card-link">I want to sponsor →</span>
-    </a>
-    <a class="cta-card" href="#join" data-role="volunteer">
-      <div class="cta-card-ic">🙌</div>
-      <h3>Call for Volunteers</h3>
-      <p>Stream crew, chat mods, run-of-show support. The invisible work that makes 24h of broadcast possible. More roles just below.</p>
-      <span class="cta-card-link">I want to help →</span>
-    </a>
-    <a class="cta-card" href="#join" data-role="speaker-interest">
-      <div class="cta-card-ic">🎤</div>
-      <h3>Call for Speakers</h3>
-      <p>A woman in tech with a story or a stack to share. Applications open <b>early 2027</b>.</p>
-      <span class="cta-card-link">I want to speak →</span>
-    </a>
-  </div>
-</section>
+  <!-- THE JOURNEY (cream) -->
+  <section class="section section--cream section--first" id="path">
+    <svg class="art art--bloom path__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="pEyebrow">The journey</p>
+        <h2 class="section__title" data-i18n="pH2">Five anchor cities, one continuous stream</h2>
+        <p class="section__lead" data-i18n="pLead">The event opens at sunset in Latin America, anchored in São Paulo, Brazil, and loops the planet across the timezones. Each region takes the stage at its own primetime, so nobody has to pull an all-nighter. Unless you want to, of course.</p>
+      </div>
 
-<!-- ============ HOW YOU CAN SHOW UP ============ -->
-<section class="show-up" id="show-up">
-  <span class="eyebrow">Many shades in. One crew.</span>
-  <h2>Find more ways to <em>support</em></h2>
-  <p class="lead">Every role here is active. Mark as many as fit you in the form at the end of the page.</p>
-  <div class="show-up-grid">
-    <div class="su-card" data-su="7"><div class="su-ic">🌟</div><h3>Sponsor interest</h3><p>Companies and institutions backing women in tech, in cash or in kind. Digital and on-site tiers available.</p></div>
-    <div class="su-card" data-su="2"><div class="su-ic">🙌</div><h3>Volunteer</h3><p>The invisible work that makes 24 hours of broadcast possible: run-of-show support, moderators, chat hosts, logistics, stream crew.</p></div>
-    <div class="su-card" data-su="1"><div class="su-ic">🎤</div><h3>Speaker</h3><p>A woman in tech with a story or a stack to share. Talks, panels or workshops on architecture, career stories, open source, live builds, any stack.</p></div>
-    <div class="su-card" data-su="3"><div class="su-ic">🧭</div><h3>Organizer</h3><p>Co-host a regional block. Curate speakers in your region, coordinate the local run-of-show, run production for your timezone.</p></div>
-    <div class="su-card" data-su="4"><div class="su-ic">🏠</div><h3>Local watch party host</h3><p>Open a room in your city. A venue, a coffee break, a brief local intervention. Turn the global stream into an in-person community moment.</p></div>
-    <div class="su-card" data-su="5"><div class="su-ic">📣</div><h3>Promoter</h3><p>Amplify through your channels. Podcast, newsletter, social, community lists. Boost the open calls, the watch parties, and the broadcast itself.</p></div>
-    <div class="su-card" data-su="6"><div class="su-ic">🤝</div><h3>Ally</h3><p>Are you up to support the mission? Short video testimonials, amplification, showing up. The stage is for women; making it happen takes everyone.</p></div>
-    <div class="su-card" data-su="8"><div class="su-ic">🎟️</div><h3>Attendee</h3><p>Join the broadcast, free, from anywhere. Sign up and we'll ping you the day registration opens, <b>early 2027</b>.</p></div>
-  </div>
-  <a class="btn btn-sun" style="display:inline-block;margin-top:34px" href="#join">Go to the form</a>
-</section>
+      <div class="tz-picker" id="tz-picker">
+        <label class="tz-label" for="tz-input" data-i18n="tzLabel">See every block in <b>your</b> local time</label>
+        <div class="tz-panel" id="tz-panel">
+          <div class="tz-combo">
+            <input id="tz-input" type="text" autocomplete="off" placeholder="Type your city (São Paulo, Berlin, Lagos…)" data-i18n-ph="tzPlaceholder" aria-label="Your city" data-i18n-aria="ariaCity" />
+            <ul id="tz-suggest" class="tz-suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="button" class="tz-clear" id="tz-clear" aria-label="Clear" data-i18n-aria="ariaClear" hidden>×</button>
+        </div>
+        <div class="tz-status" id="tz-status" hidden>
+          <span class="tz-legend"><span class="tz-swatch official"></span><span data-i18n="tzOfficial">Official anchor-city time</span></span>
+          <span class="tz-legend"><span class="tz-swatch mine"></span><span id="tz-status-city">Your time</span></span>
+          <button type="button" class="tz-reset" id="tz-reset" data-i18n="tzReset">Reset</button>
+        </div>
+      </div>
 
-<!-- ============ ABOUT ============ -->
-<section class="about" id="about">
-  <div>
-    <span class="eyebrow">About the event</span>
-    <h2>More than a conference, a <em>celebration in motion</em></h2>
-    <p><b>Follow the Sun</b> brings together women in tech from every corner of the globe for 24 continuous hours. As each time zone wakes up, its region takes the stage with technical content, inspiring stories and community moments.</p>
-    <p>Organized by <b>AWS Heroes</b> and a worldwide coalition of community leaders, builders and allies, because no community scales alone. The stage belongs to women in tech; making it happen takes everyone.</p>
-    <br>
-  </div>
+      <ol class="journey">
+        <li class="stop">
+          <span class="stop__num">1</span>
+          <h3 data-i18n="s1t">Latin America</h3>
+          <p class="stop__sub" data-i18n="s1sub">Opening · Sunset in Brazil</p>
+          <p class="stop__body" data-i18n="s1b"><b>Anchor city: São Paulo, Brazil</b><br>Fri · <span class="local-time" data-utc-start="20:00" data-utc-end="23:00" data-anchor-tz="BRT">5 PM BRT</span><br><span class="utc">20:00–23:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">2</span>
+          <h3 data-i18n="s2t">North America</h3>
+          <p class="stop__sub" data-i18n="s2sub">Nightfall · Friday evening</p>
+          <p class="stop__body" data-i18n="s2b"><i>Anchor city to be confirmed</i><br>Fri · <span class="local-time" data-utc-start="23:00" data-utc-end="04:00" data-anchor-tz="EDT">7 PM–midnight EDT</span><br><span class="utc">23:00–04:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">3</span>
+          <h3 data-i18n="s3t">Asia-Pacific</h3>
+          <p class="stop__sub" data-i18n="s3sub">Sunrise · Saturday morning</p>
+          <p class="stop__body" data-i18n="s3b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="04:00" data-utc-end="09:00" data-anchor-tz="IST">9:30 AM–2:30 PM IST</span><br><span class="utc">04:00–09:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">4</span>
+          <h3 data-i18n="s4t">Africa, Europe &amp; West Asia</h3>
+          <p class="stop__sub" data-i18n="s4sub">Daylight · Saturday daytime</p>
+          <p class="stop__body" data-i18n="s4b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="09:00" data-utc-end="16:00" data-anchor-tz="CEST">11 AM–6 PM CEST</span><br><span class="utc">09:00–16:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">5</span>
+          <h3 data-i18n="s5t">Americas</h3>
+          <p class="stop__sub" data-i18n="s5sub">Closing · Community &amp; home</p>
+          <p class="stop__body" data-i18n="s5b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="16:00" data-utc-end="20:00" data-anchor-tz="BRT">1–5 PM BRT</span><br><span class="utc">16:00–20:00 UTC</span></p>
+        </li>
+      </ol>
+
+      <p class="journey__note" data-i18n="pNote"><b>Closing block (16:00–20:00 UTC):</b> <b>Community Hours</b> with regional roundtables, open-mic meetups and a global live chat, followed by the closing ceremony. Each anchor city hosts the stream, a watch party, or both.</p>
+    </div>
   </section>
 
-<!-- ============ EVENT INFO ============ -->
-<section class="info" id="info">
-  <span class="eyebrow">Event information</span>
-  <h2>Everything you need to know</h2>
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic">🗓️</div>
-      <h3>Date & Time</h3>
-      <p>April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC).<br>24 hours non-stop, five regional blocks around the world.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic">🌐</div>
-      <h3>Location & Registration</h3>
-      <p>100% online · free access from anywhere.<br>Registration opens <b>early 2027</b>.</p>
-      <a class="info-card-btn" href="#join" data-role="attendee-interest">Notify me when registration opens</a>
-    </div>
-  </div>
-</section>
+  <div class="divider divider--cream-peach" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
 
-<!-- ============ EXPECT ============ -->
-<section class="expect" id="expect">
-  <span class="eyebrow">What to expect</span>
-  <h2>An experience built <em>for you</em></h2>
-  <div class="cards">
-    <div class="card c1"><div class="ic">✨</div><h3>Inspiration into action</h3><p>Stories that move you to build. Women who faced the challenge and shipped the thing, in the cloud and across the wider tech world.</p></div>
-    <div class="card c2"><div class="ic">🌍</div><h3>Global Reach</h3><p>Speakers from every continent, shining their light around the world, a truly global community event.</p></div>
-    <div class="card c3"><div class="ic">🤝</div><h3>Networking</h3><p>Connect, exchange ideas, and build relationships that open opportunities.</p></div>
-    <div class="card c4"><div class="ic">📚</div><h3>Content for All Levels</h3><p>Beginner to advanced, there is something for everyone, in every block.</p></div>
-    <div class="card c5"><div class="ic">💜</div><h3>Safe Space</h3><p>A welcoming, inclusive space where every woman is seen, valued, and exercising her strength.</p></div>
-    <div class="card c6"><div class="ic">🎓</div><h3>Free Access</h3><p>No barriers. All 24 hours of content, recordings, and community access, completely free.</p></div>
-  </div>
-</section>
-
-<!-- ============ ALLIES & SUPPORTERS, new section ============ -->
-<section class="allies" id="allies">
-  <span class="eyebrow">Allies & supporters</span>
-  <h2>The stage is for <em>women</em>.<br>Making it happen takes <em>everyone</em>.</h2>
-  <p class="lead">Follow the Sun's stage is dedicated to women in tech. Building this global village (venues, broadcasting, local hosts, promotion, the thousand invisible things that make 24 hours of broadcast possible) takes <b>everyone who believes this stage should exist</b>.</p>
-  <p class="lead">We are actively growing a circle of allies and supporters: AWS Heroes of every category, community leaders from any corner of tech and any stack, and anyone who wants to help the sun keep going around. Short video testimonials from our allies will be shared through the broadcast and across the coalition's channels.</p>
-  <a class="btn btn-sun" style="display:inline-block;margin-top:14px" href="#join" data-role="ally-supporter">Become an ally, join the crew</a>
-</section>
-
-<!-- ============ ORGANIZERS, blurred Heroes illustration as backdrop ============ -->
-<section class="org" id="org">
-  <div class="org-head">
-    <span class="eyebrow">The people behind it</span>
-    <h2>Organized by <em>AWS Heroes</em> & a worldwide coalition</h2>
-    <p class="lead">Community organizers starting the circle.</p>
-  </div>
-  <div class="org-founders">
-    <div class="founder">
-      <img class="founder-photo" src="assets/organizers/vanessa.jpg" alt="Vanessa Santos, AWS Community Hero">
-      <div class="founder-name">Vanessa Santos</div>
-      <div class="founder-role">AWS Community Hero</div>
-    </div>
-    <div class="founder">
-      <img class="founder-photo" src="assets/organizers/paloma.jpg" alt="Paloma Lataliza, AWS Community Hero">
-      <div class="founder-name">Paloma Lataliza</div>
-      <div class="founder-role">AWS Community Hero</div>
-    </div>
-    <div class="founder">
-      <img class="founder-photo" src="assets/organizers/linda.jpg" alt="Linda Mohamed, AWS Community Hero">
-      <div class="founder-name">Linda Mohamed</div>
-      <div class="founder-role">AWS Community Hero</div>
-    </div>
-  </div>
-  <p class="org-coalition-note">More joining through community events worldwide, in every corner of our ecosystem.</p>
-  <a class="btn btn-sun" style="display:inline-block;margin-top:8px" href="#join">Join the crew that makes this happen</a>
-  <div style="margin-top:18px">
-    <a class="btn btn-ghost" style="display:inline-block" href="https://builder.aws.com/community" target="_blank" rel="noopener">Know the AWS Global Community ↗</a>
-  </div>
-</section>
-
-<!-- ============ JOIN FORM ============ -->
-<section class="cta join" id="join">
-  <span class="eyebrow">Sign up</span>
-  <h2>Count yourself <em>in</em></h2>
-  <p>One form for every role. Mark as many as fit you, and the crew will route you from there.</p>
-
-  <form id="interest-form" class="interest-form" novalidate
-        action="PLACEHOLDER_AWS_API_GATEWAY_URL"
-        method="post"
-        onsubmit="return handleInterest(event)">
-    <!--
-      TODO (Paloma): replace action="PLACEHOLDER_AWS_API_GATEWAY_URL" with the real
-      AWS API Gateway endpoint once the Lambda + DynamoDB + SES stack is deployed.
-      Stack and steps: infra/form-backend/README.md (output "form_endpoint").
-      While the placeholder is here, submitting shows a localized error; nothing opens the email app.
-    -->
-    <div class="field-row">
-      <div class="field">
-        <label for="if-name">Name</label>
-        <input id="if-name" name="name" type="text" required autocomplete="name" placeholder="How we should greet you">
+  <!-- JOIN THE CREW (peach) -->
+  <section class="section section--peach" id="cta">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title" data-i18n="ctaH2">Join the crew that makes <em>this</em> happen</h2>
+        <p class="section__lead" data-i18n="ctaP">Many ways to show up for Follow the Sun. Big entry points below. Pick your preferred way to support in the form at the end of the page.</p>
       </div>
-      <div class="field">
-        <label for="if-email">Email</label>
-        <input id="if-email" name="email" type="email" required autocomplete="email" placeholder="you@yourdomain.com">
+      <div class="calls">
+        <a class="card" href="#join" data-role="sponsor-interest">
+          <h3 data-i18n="ctaC3t">Call for Sponsors</h3>
+          <p data-i18n="ctaC3b">Companies and institutions that back women in tech, in cash or in kind. Digital and on-site tiers available.</p>
+          <span class="call__link"><span data-i18n="ctaC3l">I want to sponsor</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
+        <a class="card" href="#join" data-role="volunteer">
+          <h3 data-i18n="ctaC2t">Call for Volunteers</h3>
+          <p data-i18n="ctaC2b">Stream crew, chat mods, run-of-show support. The invisible work that makes 24h of broadcast possible. More roles just below.</p>
+          <span class="call__link"><span data-i18n="ctaC2l">I want to help</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
+        <a class="card" href="#join" data-role="speaker-interest">
+          <h3 data-i18n="ctaC1t">Call for Speakers</h3>
+          <p data-i18n="ctaC1b">A woman in tech with a story or a stack to share. Applications open <b>early 2027</b>.</p>
+          <span class="call__link"><span data-i18n="ctaC1l">I want to speak</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
       </div>
     </div>
-    <div class="field">
-      <label id="if-roles-label">How you want to show up <span class="opt">(select all that apply)</span></label>
-      <div class="checkbox-group" role="group" aria-labelledby="if-roles-label">
-        <label class="chk"><input type="checkbox" name="roles" value="sponsor-interest"> <span data-role-label="sponsor-interest">Sponsor interest</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="volunteer"> <span data-role-label="volunteer">Volunteer</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="speaker-interest"> <span data-role-label="speaker-interest">Speaker interest</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="organizer"> <span data-role-label="organizer">Organizer</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="watch-party-host"> <span data-role-label="watch-party-host">Local watch party host</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="promoter"> <span data-role-label="promoter">Promoter</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="ally-supporter"> <span data-role-label="ally-supporter">Ally</span></label>
-        <label class="chk"><input type="checkbox" name="roles" value="attendee-interest"> <span data-role-label="attendee-interest">Attendee</span></label>
+  </section>
+
+  <div class="divider divider--peach-cream divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- WAYS TO SUPPORT (cream) -->
+  <section class="section section--cream" id="show-up">
+    <svg class="art art--sprig showup__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="suEyebrow">Many shades in. One crew.</p>
+        <h2 class="section__title" data-i18n="suH2">Find more ways to <em>support</em></h2>
+        <p class="section__lead" data-i18n="suLead">Every role here is active. Mark as many as fit you in the form at the end of the page.</p>
       </div>
+      <ul class="roles">
+        <li class="role"><h3 data-i18n="su7t">Sponsor interest</h3><p data-i18n="su7b">Companies and institutions backing women in tech, in cash or in kind. Digital and on-site tiers available.</p></li>
+        <li class="role"><h3 data-i18n="su2t">Volunteer</h3><p data-i18n="su2b">The invisible work that makes 24 hours of broadcast possible: run-of-show support, moderators, chat hosts, logistics, stream crew.</p></li>
+        <li class="role"><h3 data-i18n="su1t">Speaker</h3><p data-i18n="su1b">A woman in tech with a story or a stack to share. Talks, panels or workshops on architecture, career stories, open source, live builds, any stack.</p></li>
+        <li class="role"><h3 data-i18n="su3t">Organizer</h3><p data-i18n="su3b">Co-host a regional block. Curate speakers in your region, coordinate the local run-of-show, run production for your timezone.</p></li>
+        <li class="role"><h3 data-i18n="su4t">Local watch party host</h3><p data-i18n="su4b">Open a room in your city. A venue, a coffee break, a brief local intervention. Turn the global stream into an in-person community moment.</p></li>
+        <li class="role"><h3 data-i18n="su5t">Promoter</h3><p data-i18n="su5b">Amplify through your channels. Podcast, newsletter, social, community lists. Boost the open calls, the watch parties, and the broadcast itself.</p></li>
+        <li class="role"><h3 data-i18n="su6t">Ally</h3><p data-i18n="su6b">Are you up to support the mission? Short video testimonials, amplification, showing up. The stage is for women; making it happen takes everyone.</p></li>
+        <li class="role"><h3 data-i18n="su8t">Attendee</h3><p data-i18n="su8b">Join the broadcast, free, from anywhere. Sign up and we'll ping you the day registration opens, <b>early 2027</b>.</p></li>
+      </ul>
+      <a class="btn btn--primary section__cta" href="#join" data-i18n="suBtn">Go to the form</a>
     </div>
-    <div class="field">
-      <label id="if-langs-label">Languages I'm comfortable with <span class="opt">(select all)</span></label>
-      <div class="checkbox-group" role="group" aria-labelledby="if-langs-label">
-        <label class="chk"><input type="checkbox" name="languages" value="en"> <span>English</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="pt"> <span>Português</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="es"> <span>Español</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="de"> <span>Deutsch</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="fr"> <span>Français</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="hi"> <span>हिन्दी</span></label>
-        <label class="chk"><input type="checkbox" name="languages" value="ja"> <span>日本語</span></label>
-        <label class="chk"><input type="checkbox" value="other" id="if-lang-other-check"> <span data-lang-other-label>Other</span></label>
-      </div>
-      <input type="text" id="if-lang-other-text" name="languages_other" placeholder="Other languages, comma-separated" style="margin-top:10px;display:none">
-    </div>
-    <div id="if-speaker-block" style="display:none">
-      <div class="field">
-        <label for="if-topic">Draft title or theme <span class="opt">(for speakers)</span></label>
-        <textarea id="if-topic" name="topic" rows="2" placeholder="A working title, a theme you'd like to cover, or both. The final talk doesn't need to be ready yet."></textarea>
-      </div>
-      <div class="field">
-        <label id="if-session-duration-label">Session duration <span class="opt">(pick one)</span></label>
-        <div class="checkbox-group" role="group" aria-labelledby="if-session-duration-label">
-          <label class="chk"><input type="radio" name="session_duration" value="30min"> <span>30 min</span></label>
-          <label class="chk"><input type="radio" name="session_duration" value="45min"> <span>45 min</span></label>
-          <label class="chk"><input type="radio" name="session_duration" value="60min"> <span>1 h</span></label>
-          <label class="chk"><input type="radio" name="session_duration" value="90min"> <span>1 h 30 min</span></label>
+  </section>
+
+  <div class="divider divider--cream-tint" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- ABOUT (white) -->
+  <section class="section section--tint" id="about">
+    <svg class="art art--bloom about__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container about__body">
+      <div class="about__text">
+        <div class="section__header">
+          <h2 class="section__title" data-i18n="aEyebrow">About the event</h2>
         </div>
+        <p data-i18n="aP1"><b>Follow the Sun</b> brings together women in tech from every corner of the globe for 24 continuous hours. As each time zone wakes up, its region takes the stage with technical content, inspiring stories and community moments.</p>
+        <p data-i18n="aP2">Organized by <b>AWS Heroes</b> and a worldwide coalition of community leaders, builders and allies, because no community scales alone. The stage belongs to women in tech; making it happen takes everyone.</p>
       </div>
-      <div class="field">
-        <label id="if-session-type-label">Session type <span class="opt">(pick one)</span></label>
-        <div class="session-type-grid" role="group" aria-labelledby="if-session-type-label">
-          <label class="st-card"><input type="radio" name="session_type" value="talk"><div><b>Talk</b><small>A single speaker delivering a focused story, teardown or technical walkthrough.</small></div></label>
-          <label class="st-card"><input type="radio" name="session_type" value="panel"><div><b>Panel</b><small>A moderated conversation between 3–4 speakers trading perspectives on a shared theme.</small></div></label>
-          <label class="st-card"><input type="radio" name="session_type" value="workshop"><div><b>Workshop</b><small>Hands-on session where the audience follows along and builds or configures something.</small></div></label>
+    </div>
+  </section>
+
+  <div class="divider divider--tint-cream divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- EVENT INFO (cream) -->
+  <section class="section section--cream" id="info">
+    <svg class="art art--bloom info__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="iEyebrow">Event information</p>
+        <h2 class="section__title" data-i18n="iH2">Everything you need to know</h2>
+      </div>
+      <div class="info__grid">
+        <div class="card">
+          <h3 data-i18n="i1t">Date &amp; Time</h3>
+          <p data-i18n="i1b">April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC).<br>24 hours non-stop, five regional blocks around the world.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="i2t">Location &amp; Registration</h3>
+          <p data-i18n="i2b">100% online · free access from anywhere.<br>Registration opens <b>early 2027</b>.</p>
+          <a class="btn btn--primary" href="#join" data-role="attendee-interest" data-i18n="infoBtn">Notify me when registration opens</a>
         </div>
       </div>
     </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="if-region">City and Country <span class="opt">(optional)</span></label>
-        <input id="if-region" name="region" type="text" placeholder="e.g. São Paulo, Brazil · Berlin, Germany · Bengaluru, India">
+  </section>
+
+  <div class="divider divider--cream-peach" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- WHAT TO EXPECT (peach) -->
+  <section class="section section--peach" id="expect">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="eEyebrow">What to expect</p>
+        <h2 class="section__title" data-i18n="eH2">An experience built <em>for you</em></h2>
       </div>
-      <div class="field">
-        <label for="if-note">Anything we should know <span class="opt">(optional)</span></label>
-        <textarea id="if-note" name="note" rows="3" placeholder="Community, language(s) you can host in, what matters to you…"></textarea>
+      <div class="expect__grid">
+        <div class="card">
+          <h3 data-i18n="c1t">Inspiration into action</h3>
+          <p data-i18n="c1b">Stories that move you to build. Women who faced the challenge and shipped the thing, in the cloud and across the wider tech world.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c2t">Global Reach</h3>
+          <p data-i18n="c2b">Speakers from every continent, shining their light around the world, a truly global community event.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c3t">Networking</h3>
+          <p data-i18n="c3b">Connect, exchange ideas, and build relationships that open opportunities.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c4t">Content for All Levels</h3>
+          <p data-i18n="c4b">Beginner to advanced, there is something for everyone, in every block.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c5t">Safe Space</h3>
+          <p data-i18n="c5b">A welcoming, inclusive space where every woman is seen, valued, and exercising her strength.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c6t">Free Access</h3>
+          <p data-i18n="c6b">No barriers. All 24 hours of content, recordings, and community access, completely free.</p>
+        </div>
       </div>
     </div>
-    <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button type="submit" class="btn btn-sun">Count me in ☀️</button>
-    <p class="form-status" id="if-status" role="status" aria-live="polite"></p>
-    <p class="form-fine">We'll only email you about Follow the Sun. No lists, no sharing.</p>
-  </form>
-  <div class="form-success" id="if-success" hidden>
-    <div class="fs-sun" aria-hidden="true">☀️</div>
-    <h3 id="if-success-title" tabindex="-1"></h3>
-    <p id="if-success-body"></p>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <span id="foot-tag" style="display:block;font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--gold);margin-bottom:8px">24 hours. Every region. One sun, shining for all.</span>
-  <b>Follow the Sun</b> · <span id="foot-line">April 16–17, 2027 · followthesunsummit.com</span><br>
-  <span id="foot-made">© 2027 · Made with 💜 by AWS Heroes and worldwide tech communities coalition</span>
-</footer>
+  <div class="divider divider--peach-purple divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
 
-<script>
-// twinkling stars in the upper sky
-const stars = document.getElementById('stars');
-for (let i = 0; i < 42; i++) {
-  const st = document.createElement('i');
-  st.style.left = Math.random() * 100 + '%';
-  st.style.top = Math.random() * 46 + '%';
-  st.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
-  st.style.transform = 'scale(' + (0.5 + Math.random()).toFixed(2) + ')';
-  stars.appendChild(st);
-}
-// live countdown → Apr 16, 2027, 5:00PM BRT = 20:00 UTC
-const target = Date.UTC(2027, 3, 16, 20, 0, 0);
-function pad(n){ return String(n).padStart(2, '0'); }
-function tick(){
-  let diff = Math.max(0, target - Date.now());
-  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
-  const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
-  const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
-  const s = Math.floor(diff / 1e3);
-  document.getElementById('d').textContent = d;
-  document.getElementById('h').textContent = pad(h);
-  document.getElementById('m').textContent = pad(m);
-  document.getElementById('s').textContent = pad(s);
-}
-tick(); setInterval(tick, 1000);
+  <!-- ALLIES (deep purple) -->
+  <section class="section section--purple allies" id="allies">
+    <svg class="art art--sprig allies__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container allies__body">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="alEyebrow">Allies &amp; supporters</p>
+        <h2 class="section__title" data-i18n="alH2">The stage is for <em>women</em>.<br>Making it happen takes <em>everyone</em>.</h2>
+      </div>
+      <div class="allies__text">
+        <p data-i18n="alP1">Follow the Sun's stage is dedicated to women in tech. Building this global village (venues, broadcasting, local hosts, promotion, the thousand invisible things that make 24 hours of broadcast possible) takes <b>everyone who believes this stage should exist</b>.</p>
+        <p data-i18n="alP2">We are actively growing a circle of allies and supporters: AWS Heroes of every category, community leaders from any corner of tech and any stack, and anyone who wants to help the sun keep going around. Short video testimonials from our allies will be shared through the broadcast and across the coalition's channels.</p>
+        <a class="btn btn--secondary" href="#join" data-role="ally-supporter"><span data-i18n="alBtn">Become an ally, join the crew</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-/* ===== Timezone picker: autocomplete over all IANA timezones (timeanddate.com style) ===== */
-/* Uses Intl.supportedValuesOf('timeZone') to list every IANA zone the browser knows (~430).
- * The user types a city, we filter by the city name inside the zone id, and on pick we
- * recompute each stop's UTC window to the viewer's local clock + weekday. */
-(function setupTzPicker(){
-  var input = document.getElementById('tz-input');
-  var list  = document.getElementById('tz-suggest');
-  var clear = document.getElementById('tz-clear');
-  var toggle = document.getElementById('tz-toggle');
-  var panel  = document.getElementById('tz-panel');
-  var status = document.getElementById('tz-status');
-  var statusCity = document.getElementById('tz-status-city');
-  var reset  = document.getElementById('tz-reset');
-  var currentCity = '', currentTz = '';
-  function I(k, fb){ return (window.__i18n && window.__i18n(k)) || fb; }
-  function LOC(){ return ({pt:'pt-BR', es:'es-419'})[window.__lang] || 'en-US'; }
-  function fold(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
-  window.__tzRefresh = function(){ if (currentTz){ window.__tzCity = currentCity; applyTz(currentTz); } };
-  if (!input || !list) return;
-  if (toggle && panel){
-    toggle.addEventListener('click', function(){
-      var open = panel.hidden;
-      panel.hidden = !open;
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) setTimeout(function(){ input.focus(); }, 50);
-    });
-  }
+  <div class="divider divider--purple-cream" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
 
-  // Build list: [{tz:'America/Sao_Paulo', city:'Sao Paulo', region:'America'}]
-  var zones = [];
-  try { zones = Intl.supportedValuesOf('timeZone'); } catch(e){ zones = []; }
-  var CITIES = zones.map(function(z){
-    var parts = z.split('/');
-    var city = parts[parts.length-1].replace(/_/g,' ');
-    return { tz: z, city: city, region: parts[0] };
-  }).sort(function(a,b){ return a.city.localeCompare(b.city); });
+  <!-- ORGANIZERS (cream) -->
+  <section class="section section--cream organizers" id="org">
+    <svg class="art art--bloom org__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container">
+      <div class="section__header section__header--center">
+        <p class="eyebrow" data-i18n="oEyebrow">The people behind it</p>
+        <h2 class="section__title" data-i18n="oH2">Organized by <em>AWS Heroes</em> &amp; a worldwide coalition</h2>
+        <p class="script section__lead" data-i18n="oLead">Community organizers starting the circle.</p>
+      </div>
+      <div class="founders">
+        <figure class="founder card">
+          <a href="https://www.linkedin.com/in/vanessa-alves-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="Vanessa Santos on LinkedIn">
+            <img src="assets/organizers/vanessa.jpg" alt="Vanessa Santos, AWS Community Hero" />
+            <figcaption><div class="founder__name">Vanessa Santos</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+        <figure class="founder card">
+          <a href="https://www.linkedin.com/in/palomalataliza/" target="_blank" rel="noopener noreferrer" aria-label="Paloma Lataliza on LinkedIn">
+            <img src="assets/organizers/paloma.jpg" alt="Paloma Lataliza, AWS Community Hero" />
+            <figcaption><div class="founder__name">Paloma Lataliza</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+        <figure class="founder card">
+          <a href="https://www.linkedin.com/in/linda-mohamed/" target="_blank" rel="noopener noreferrer" aria-label="Linda Mohamed on LinkedIn">
+            <img src="assets/organizers/linda.jpg" alt="Linda Mohamed, AWS Community Hero" />
+            <figcaption><div class="founder__name">Linda Mohamed</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+      </div>
+      <p class="organizers__note" data-i18n="oCoalitionNote">More joining through community events worldwide, in every corner of our ecosystem.</p>
+      <div class="organizers__actions">
+        <a class="btn btn--primary" href="#join" data-i18n="oBtn">Join the crew that makes this happen</a>
+        <a class="btn btn--secondary" href="https://builder.aws.com/community" target="_blank" rel="noopener"><span data-i18n="oBtnAWS">Know the AWS Global Community</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-  // Localized / common city names that are not IANA zone names (accent-insensitive search)
-  var ALIASES = [
-    ['São Paulo','America/Sao_Paulo'],['Rio de Janeiro','America/Sao_Paulo'],['Brasília','America/Sao_Paulo'],['Belo Horizonte','America/Sao_Paulo'],
-    ['Curitiba','America/Sao_Paulo'],['Porto Alegre','America/Sao_Paulo'],['Salvador','America/Bahia'],['Belém','America/Belem'],
-    ['Nova York','America/New_York'],['Nueva York','America/New_York'],['San Francisco','America/Los_Angeles'],['Seattle','America/Los_Angeles'],
-    ['Cidade do México','America/Mexico_City'],['Ciudad de México','America/Mexico_City'],['Guadalajara','America/Mexico_City'],['Monterrey','America/Monterrey'],
-    ['Medellín','America/Bogota'],['Cali','America/Bogota'],['Quito','America/Guayaquil'],['San José','America/Costa_Rica'],
-    ['Londres','Europe/London'],['Lisboa','Europe/Lisbon'],['Berlim','Europe/Berlin'],['Berlín','Europe/Berlin'],['Barcelona','Europe/Madrid'],
-    ['Joanesburgo','Africa/Johannesburg'],['Johannesburgo','Africa/Johannesburg'],['Cidade do Cabo','Africa/Johannesburg'],['Ciudad del Cabo','Africa/Johannesburg'],
-    ['Bengaluru','Asia/Kolkata'],['Bangalore','Asia/Kolkata'],['Mumbai','Asia/Kolkata'],['Delhi','Asia/Kolkata'],
-    ['Tóquio','Asia/Tokyo'],['Tokio','Asia/Tokyo'],['Pequim','Asia/Shanghai'],['Pekín','Asia/Shanghai'],['Beijing','Asia/Shanghai'],['Seul','Asia/Seoul'],['Seúl','Asia/Seoul'],
-    ['Cingapura','Asia/Singapore'],['Singapur','Asia/Singapore'],['Melbourne','Australia/Melbourne']
-  ];
-  ALIASES.slice().reverse().forEach(function(a){ CITIES.unshift({tz:a[1], city:a[0], region:a[1].split('/')[0]}); });
+  <div class="divider divider--cream-peach divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
 
-  // Reference date for the opening: April 16, 2027 at 20:00 UTC
-  var refDate = new Date(Date.UTC(2027, 3, 16, 20, 0, 0));
-  function parseHHMM(s){ var p = s.split(':'); return [parseInt(p[0],10), parseInt(p[1]||'0',10)]; }
-  function utcDateFor(startStr, endStr){
-    var sh = parseHHMM(startStr), eh = parseHHMM(endStr);
-    var startOffsetH = (sh[0] - 20 + 24) % 24;
-    var endOffsetH;
-    if (eh[0] < sh[0]) endOffsetH = startOffsetH + (24 - sh[0] + eh[0]);
-    else endOffsetH = startOffsetH + (eh[0] - sh[0]);
-    var start = new Date(refDate.getTime() + startOffsetH*3600000 + sh[1]*60000);
-    var end   = new Date(refDate.getTime() + endOffsetH  *3600000 + eh[1]*60000);
-    return [start, end];
-  }
-  function fmt(d, tz){
-    try {
-      return new Intl.DateTimeFormat('en-US', {
-        hour:'numeric', minute:'2-digit', weekday:'short',
-        timeZone: tz, timeZoneName:'short'
-      }).format(d);
-    } catch(e){ return ''; }
-  }
-  function fmtShort(d, tz){
-    try { return new Intl.DateTimeFormat(LOC(),{weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:(window.__lang==='pt'||window.__lang==='es')?'h23':'h12',timeZone:tz}).format(d).replace(',', ''); }
-    catch(e){ return ''; }
-  }
-  function tzAbbr(d, tz){
-    try {
-      var p = new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(d);
-      var n = p.filter(function(x){ return x.type==='timeZoneName'; })[0];
-      return n ? n.value : '';
-    } catch(e){ return ''; }
-  }
-  function applyTz(tz){
-    document.querySelectorAll('.stop .your-time').forEach(function(n){ n.remove(); });
-    if (!tz){ if (status) status.hidden = true; return; }
-    if (status){ status.hidden = false; statusCity.textContent = I('tzMineIn','Your time in {city}').replace('{city}', currentCity); }
-    document.querySelectorAll('.stop .local-time').forEach(function(el){
-      var s = el.getAttribute('data-utc-start');
-      var e = el.getAttribute('data-utc-end');
-      if (!s || !e) return;
-      var se = utcDateFor(s, e);
-      var chip = document.createElement('span');
-      chip.className = 'your-time';
-      var city = document.createElement('span');
-      city.className = 'yt-city';
-      city.textContent = '📍 ' + I('tzChip','Your time · {city}').replace('{city}', currentCity) + (tzAbbr(se[0], tz) ? ' (' + tzAbbr(se[0], tz) + ')' : '');
-      chip.appendChild(city);
-      chip.appendChild(document.createTextNode(fmtShort(se[0], tz) + ' → ' + fmtShort(se[1], tz)));
-      el.parentNode.appendChild(chip);
-    });
-  }
-  function renderSuggest(matches){
-    list.innerHTML = '';
-    if (!matches.length){ list.hidden = true; return; }
-    matches.slice(0, 20).forEach(function(c, i){
-      var li = document.createElement('li');
-      li.setAttribute('role','option');
-      li.setAttribute('data-tz', c.tz);
-      li.innerHTML = c.city + ' <span class="tz-hint">' + c.region + ' · ' + c.tz + '</span>';
-      if (i === 0) li.classList.add('active');
-      list.appendChild(li);
-    });
-    list.hidden = false;
-  }
-  function filter(q){
-    q = q.toLowerCase().trim();
-    if (q.length < 2) return [];
-    var fq = fold(q), seen = {};
-    return CITIES.filter(function(c){
-      if (fold(c.city).indexOf(fq) === -1) return false;
-      var k = fold(c.city) + '|' + c.tz; if (seen[k]) return false; seen[k] = 1; return true;
-    });
-  }
-  input.addEventListener('input', function(){
-    renderSuggest(filter(input.value));
-    clear.hidden = !input.value;
-  });
-  input.addEventListener('keydown', function(e){
-    var items = list.querySelectorAll('li');
-    if (!items.length) return;
-    var active = list.querySelector('li.active');
-    var idx = Array.from(items).indexOf(active);
-    if (e.key === 'ArrowDown'){ e.preventDefault(); if (active) active.classList.remove('active'); items[(idx+1)%items.length].classList.add('active'); }
-    else if (e.key === 'ArrowUp'){ e.preventDefault(); if (active) active.classList.remove('active'); items[(idx-1+items.length)%items.length].classList.add('active'); }
-    else if (e.key === 'Enter'){ e.preventDefault(); if (active) active.click(); }
-    else if (e.key === 'Escape'){ list.hidden = true; }
-  });
-  list.addEventListener('click', function(e){
-    var li = e.target.closest('li'); if (!li) return;
-    var tz = li.getAttribute('data-tz');
-    var cityName = li.firstChild.textContent.trim();
-    currentCity = cityName; currentTz = tz; window.__tzCity = cityName;
-    input.value = cityName;
-    list.hidden = true;
-    clear.hidden = false;
-    applyTz(tz);
-    // Pre-fill the form's City and Country field (user can still edit).
-    // Only pre-fill if the field is empty, to avoid overwriting what the user already typed.
-    var regionInput = document.getElementById('if-region');
-    if (regionInput && !regionInput.value){
-      // Try to add country from the IANA tz region prefix when available
-      var region = tz.split('/')[0];
-      var hint = cityName;
-      // Common region-to-country hints (best effort, user can always correct)
-      var guessMap = {'America/Bahia':'BR','America/Belem':'BR','America/Monterrey':'MX','America/Guayaquil':'EC','America/Costa_Rica':'CR','Australia/Melbourne':'AU','Africa/Accra':'GH',
-        'America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','America/Lima':'PE',
-        'America/Bogota':'CO','America/Mexico_City':'MX','America/New_York':'US',
-        'America/Chicago':'US','America/Los_Angeles':'US','America/Toronto':'CA',
-        'Europe/London':'GB','Europe/Lisbon':'PT','Europe/Berlin':'DE',
-        'Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL',
-        'Africa/Lagos':'NG','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Africa/Cairo':'EG',
-        'Asia/Dubai':'AE','Asia/Kolkata':'IN','Asia/Shanghai':'CN',
-        'Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Singapore':'SG',
-        'Australia/Sydney':'AU'
-      };
-      var cc = guessMap[tz] || '', country = '';
-      try { if (cc) country = new Intl.DisplayNames([LOC()], {type:'region'}).of(cc); } catch(e){ country = ''; }
-      regionInput.value = country ? (cityName + ', ' + country) : cityName;
-    }
-  });
-  clear.addEventListener('click', function(){
-    input.value = ''; list.hidden = true; clear.hidden = true; currentCity = ''; currentTz = ''; applyTz('');
-    input.focus();
-  });
-  if (reset){
-    reset.addEventListener('click', function(){
-      input.value = ''; list.hidden = true; clear.hidden = true; currentCity = ''; currentTz = ''; applyTz('');
-      if (panel) panel.hidden = true;
-      if (toggle) toggle.setAttribute('aria-expanded','false');
-    });
-  }
-  document.addEventListener('click', function(e){
-    if (!e.target.closest('.tz-picker')) list.hidden = true;
-  });
-  // If browser lacks Intl.supportedValuesOf: fall back to a small curated list
-  if (CITIES.length === 0){
-    input.placeholder = 'Type: São Paulo, New York, Berlin, Tokyo…';
-    CITIES.push(
-      {tz:'America/Sao_Paulo',city:'Sao Paulo',region:'America'},
-      {tz:'America/New_York',city:'New York',region:'America'},
-      {tz:'America/Los_Angeles',city:'Los Angeles',region:'America'},
-      {tz:'Europe/London',city:'London',region:'Europe'},
-      {tz:'Europe/Berlin',city:'Berlin',region:'Europe'},
-      {tz:'Europe/Lisbon',city:'Lisbon',region:'Europe'},
-      {tz:'Africa/Lagos',city:'Lagos',region:'Africa'},
-      {tz:'Africa/Johannesburg',city:'Johannesburg',region:'Africa'},
-      {tz:'Asia/Dubai',city:'Dubai',region:'Asia'},
-      {tz:'Asia/Kolkata',city:'Kolkata',region:'Asia'},
-      {tz:'Asia/Tokyo',city:'Tokyo',region:'Asia'},
-      {tz:'Australia/Sydney',city:'Sydney',region:'Australia'}
-    );
-  }
-})();
-</script>
+  <!-- SIGN UP FORM (peach) -->
+  <section class="section section--peach join" id="join">
+    <svg class="art art--sprig join__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container join__inner">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="joinEyebrow">Sign up</p>
+        <h2 class="section__title" data-i18n="joinH2">Count yourself <em>in</em></h2>
+        <p class="join__intro" data-i18n="joinP">One form for every role. Mark as many as fit you, and the crew will route you from there.</p>
+      </div>
 
-<script>
-/* ===== Interest form handler ===== */
-/* Flow:
- *   1. POST JSON to the AWS API Gateway endpoint in the <form action>.
- *   2. The backend saves the signup and emails a confirmation, with a copy of
- *      the answers, to the address the person typed. No email app needed.
- *   3. On any failure, show a localized error and keep the answers in the form
- *      so the person can simply try again.
- */
-const FALLBACK_INBOX = 'awscommunitydaybrasil@gmail.com'; // TEMPORARY: back to hello@followthesunsummit.com once the domain MX is live in Route 53
-const THANKS = {
-  en: { title: 'Thank you, you’re in!',
-        body: ['We just sent a confirmation with a copy of your answers to ', '. If it isn’t in your inbox in a few minutes, check your spam folder.'] },
-  pt: { title: 'Obrigada, cadastro feito!',
-        body: ['Enviamos uma confirmação com a cópia das suas respostas para ', '. Se não aparecer na caixa de entrada em alguns minutos, confira o spam.'] },
-  es: { title: '¡Gracias, ya estás dentro!',
-        body: ['Te enviamos una confirmación con la copia de tus respuestas a ', '. Si no la ves en tu bandeja de entrada en unos minutos, revisa la carpeta de spam.'] }
-};
-let SENT_TO = '';
-/* Renders the thank-you panel in the current language (re-run when the language changes). */
-function renderSuccess(){
-  const box = document.getElementById('if-success');
-  if (!box || box.hidden) return;
-  const T = THANKS[currentLang()] || THANKS.en;
-  document.getElementById('if-success-title').textContent = T.title;
-  const body = document.getElementById('if-success-body');
-  body.textContent = '';
-  const b = document.createElement('b'); b.textContent = SENT_TO;
-  body.append(T.body[0], b, T.body[1]);
-}
-window.__fsRender = renderSuccess;
-const SENDING = { en: 'Sending…', pt: 'Enviando…', es: 'Enviando…' };
-/* TEMPORARY bridge, only while the form action is still the placeholder (backend not deployed yet):
-   open a prefilled email so no signup is lost. Once action holds the real API URL this path never runs. */
-const THANKS_MAILTO = {
-  en: 'Almost there! Your email app opened with your answers ready. Hit send to finish signing up.',
-  pt: 'Quase lá! Seu app de e-mail abriu com as suas respostas prontas. É só enviar para concluir o cadastro.',
-  es: '¡Casi listo! Se abrió tu app de correo con tus respuestas. Solo presiona enviar para terminar tu registro.'
-};
-function openMailBridge(payload){
-  const langStr = [].concat(payload.languages, payload.languages_other).join(', ') || '(none specified)';
-  const subject = encodeURIComponent('Follow the Sun, interest: ' + (payload.roles.join(', ') || 'general'));
-  const body = encodeURIComponent(
-    'Name: ' + payload.name + '\n' +
-    'Email: ' + payload.email + '\n' +
-    'Roles: ' + (payload.roles.join(', ') || '(none specified)') + '\n' +
-    'Languages: ' + langStr + '\n' +
-    (payload.topic ? 'Draft title or theme: ' + payload.topic + '\n' : '') +
-    (payload.session_duration ? 'Session duration: ' + payload.session_duration + '\n' : '') +
-    (payload.session_type ? 'Session type: ' + payload.session_type + '\n' : '') +
-    'City and Country: ' + payload.region + '\n' +
-    'Note: ' + payload.note + '\n\n' +
-    'Please keep me posted on Follow the Sun.'
-  );
-  window.location.href = 'mailto:' + FALLBACK_INBOX + '?subject=' + subject + '&body=' + body;
-}
-const ERRORS = {
-  en: 'We couldn’t save your signup right now. Please try again in a moment, or write to ' + FALLBACK_INBOX + '.',
-  pt: 'Não conseguimos salvar seu cadastro agora. Tente de novo em instantes ou escreva para ' + FALLBACK_INBOX + '.',
-  es: 'No pudimos guardar tu registro en este momento. Inténtalo de nuevo en unos instantes o escríbenos a ' + FALLBACK_INBOX + '.'
-};
-function currentLang(){ return (document.documentElement.lang || 'en').slice(0,2); }
-async function handleInterest(e){
-  e.preventDefault();
-  const f = e.target;
-  const status = document.getElementById('if-status');
-  const btn = f.querySelector('button[type="submit"]');
-  const firstRole = f.querySelector('input[name="roles"]');
-  if (firstRole) firstRole.setCustomValidity(f.querySelector('input[name="roles"]:checked') ? '' : ((I18N[(navigator.language||'en').slice(0,2)]||I18N.en).fRoleRequired || I18N.en.fRoleRequired));
-  if (!f.checkValidity()) { f.reportValidity(); return false; }
-  const lang = currentLang();
-  const roles = Array.from(f.querySelectorAll('input[name="roles"]:checked')).map(x=>x.value);
-  const langsPicked = Array.from(f.querySelectorAll('input[name="languages"]:checked')).map(x=>x.value);
-  const langsOtherRaw = (f.languages_other && f.languages_other.value || '').trim();
-  const langsOther = langsOtherRaw ? langsOtherRaw.split(/,\s*/).filter(Boolean) : [];
-  const payload = {
-    name: f.name.value.trim(),
-    email: f.email.value.trim(),
-    roles: roles,
-    languages: langsPicked,
-    languages_other: langsOther,
-    topic: (f.topic && f.topic.value || '').trim(),
-    session_duration: ((f.session_duration && f.session_duration.value) || '').trim(),
-    session_type: ((f.session_type && f.session_type.value) || '').trim(),
-    region: f.region.value.trim(),
-    note: f.note.value.trim(),
-    website: (f.website && f.website.value) || '',
-    lang: lang,
-    source: 'followthesunsummit.com',
-    submitted_at: new Date().toISOString()
-  };
-  const endpoint = f.getAttribute('action') || '';
-  if (!/^https?:\/\//.test(endpoint)) {
-    if (payload.website) return false; // bot
-    openMailBridge(payload);
-    status.className = 'form-status';
-    status.textContent = THANKS_MAILTO[lang] || THANKS_MAILTO.en;
-    return false;
-  }
-  status.className = 'form-status';
-  status.textContent = SENDING[lang] || SENDING.en;
-  if (btn) btn.disabled = true;
-  let ok = false;
-  if (/^https?:\/\//.test(endpoint)) {  // placeholder or empty action: skip straight to the error
-    try {
-      const r = await fetch(endpoint, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify(payload)
+      <form id="interest-form" class="interest-form" novalidate
+            action="PLACEHOLDER_AWS_API_GATEWAY_URL"
+            method="post"
+            onsubmit="return handleInterest(event)">
+        <!--
+          TODO (Paloma): replace action="PLACEHOLDER_AWS_API_GATEWAY_URL" with the real
+          AWS API Gateway endpoint once the Lambda + DynamoDB + SES stack is deployed.
+          Stack and steps: infra/form-backend/README.md (output "form_endpoint").
+          While the placeholder is here, the form falls back to a prefilled email (see script.js).
+        -->
+        <div class="field-row">
+          <div class="field">
+            <label for="if-name" data-i18n="fName">Name</label>
+            <input id="if-name" name="name" type="text" required autocomplete="name" placeholder="How we should greet you" data-i18n-ph="fNamePh" />
+          </div>
+          <div class="field">
+            <label for="if-email" data-i18n="fEmail">Email</label>
+            <input id="if-email" name="email" type="email" required autocomplete="email" placeholder="you@yourdomain.com" data-i18n-ph="fEmailPh" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="if-roles-label"><span data-i18n="fRole">How you want to show up</span> <span class="opt" data-i18n="fRoleMulti">(select all that apply)</span></label>
+          <div class="checkbox-group" role="group" aria-labelledby="if-roles-label">
+            <label class="chk"><input type="checkbox" name="roles" value="sponsor-interest" /> <span data-i18n="fRoleSpn">Sponsor interest</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="volunteer" /> <span data-i18n="fRoleVol">Volunteer</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="speaker-interest" /> <span data-i18n="fRoleSpk">Speaker interest</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="organizer" /> <span data-i18n="fRoleOrg">Organizer</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="watch-party-host" /> <span data-i18n="fRoleHost">Local watch party host</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="promoter" /> <span data-i18n="fRoleProm">Promoter</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="ally-supporter" /> <span data-i18n="fRoleAlly">Ally</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="attendee-interest" /> <span data-i18n="fRoleAtt">Attendee</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="if-langs-label"><span data-i18n="fLangs">Languages I'm comfortable with</span> <span class="opt" data-i18n="fLangsSub">(select all)</span></label>
+          <div class="checkbox-group" role="group" aria-labelledby="if-langs-label">
+            <label class="chk"><input type="checkbox" name="languages" value="en" /> <span>English</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="pt" /> <span>Português</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="es" /> <span>Español</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="de" /> <span>Deutsch</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="fr" /> <span>Français</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="hi" /> <span>हिन्दी</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="ja" /> <span>日本語</span></label>
+            <label class="chk"><input type="checkbox" value="other" id="if-lang-other-check" /> <span data-i18n="fLangOther">Other</span></label>
+          </div>
+          <input type="text" id="if-lang-other-text" name="languages_other" placeholder="Other languages, comma-separated" data-i18n-ph="fLangOtherPh" style="margin-top:10px;display:none" />
+        </div>
+
+        <div id="if-speaker-block" style="display:none">
+          <div class="field">
+            <label for="if-topic"><span data-i18n="fTopic">Draft title or theme</span> <span class="opt" data-i18n="fTopicOpt">(for speakers)</span></label>
+            <textarea id="if-topic" name="topic" rows="2" placeholder="A working title, a theme you'd like to cover, or both. The final talk doesn't need to be ready yet." data-i18n-ph="fTopicPh"></textarea>
+          </div>
+          <div class="field">
+            <label id="if-session-duration-label"><span data-i18n="fSessionDuration">Session duration</span> <span class="opt" data-i18n="fSessionDurationOpt">(pick one)</span></label>
+            <div class="checkbox-group" role="group" aria-labelledby="if-session-duration-label">
+              <label class="chk"><input type="radio" name="session_duration" value="30min" /> <span>30 min</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="45min" /> <span>45 min</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="60min" /> <span>1 h</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="90min" /> <span>1 h 30 min</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label id="if-session-type-label"><span data-i18n="fSessionType">Session type</span> <span class="opt" data-i18n="fSessionTypeOpt">(pick one)</span></label>
+            <div class="session-type-grid" role="group" aria-labelledby="if-session-type-label">
+              <label class="st-card"><input type="radio" name="session_type" value="talk" /><div><b data-i18n="fTypeTalk">Talk</b><small data-i18n="fTypeTalkDesc">A single speaker delivering a focused story, teardown or technical walkthrough.</small></div></label>
+              <label class="st-card"><input type="radio" name="session_type" value="panel" /><div><b data-i18n="fTypePanel">Panel</b><small data-i18n="fTypePanelDesc">A moderated conversation between 3–4 speakers trading perspectives on a shared theme.</small></div></label>
+              <label class="st-card"><input type="radio" name="session_type" value="workshop" /><div><b data-i18n="fTypeWorkshop">Workshop</b><small data-i18n="fTypeWorkshopDesc">Hands-on session where the audience follows along and builds or configures something.</small></div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="if-region"><span data-i18n="fRegion">City and Country</span> <span class="opt" data-i18n="fRegionOpt">(optional)</span></label>
+            <input id="if-region" name="region" type="text" placeholder="e.g. São Paulo, Brazil · Berlin, Germany · Bengaluru, India" data-i18n-ph="fRegionPh" />
+          </div>
+          <div class="field">
+            <label for="if-note"><span data-i18n="fNote">Anything we should know</span> <span class="opt" data-i18n="fNoteOpt">(optional)</span></label>
+            <textarea id="if-note" name="note" rows="3" placeholder="Community, language(s) you can host in, what matters to you…" data-i18n-ph="fNotePh"></textarea>
+          </div>
+        </div>
+
+        <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit" class="btn btn--primary" data-i18n="ctaBtn">Count me in</button>
+        <p class="form-status" id="if-status" role="status" aria-live="polite"></p>
+        <p class="form-fine" data-i18n="fFine">We'll only email you about Follow the Sun. No lists, no sharing.</p>
+      </form>
+
+      <div class="form-success" id="if-success" hidden>
+        <h3 id="if-success-title" tabindex="-1"></h3>
+        <p id="if-success-body"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--peach-purple" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- FOOTER (deep purple) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo-bar.png" alt="" class="footer__mark" />
+        <div>
+          <p class="footer__word">Follow the Sun</p>
+          <p data-i18n="footTag">24 hours. Every region. One sun, shining for all.</p>
+        </div>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+        <li><a href="#join" data-i18n="nav1">Join</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span data-i18n="footLine">April 16–17, 2027 · followthesunsummit.com</span>
+        <span data-i18n="footMade">© 2027 · Made with love by AWS Heroes and worldwide tech communities coalition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    /* The site has no emoji and draws its arrows as SVG: strip trailing arrow glyphs and the heart emoji from the shared strings before script.js applies them. */
+    (function () {
+      var love = { en: 'love', pt: 'amor', es: 'amor' };
+      Object.keys(I18N).forEach(function (l) {
+        Object.keys(I18N[l]).forEach(function (k) {
+          var v = I18N[l][k];
+          if (typeof v !== 'string') return;
+          v = v.replace(/\s*[→↓↗]\s*$/, '').replace(/\uD83D\uDC9C/g, love[l] || 'love');
+          I18N[l][k] = v;
+        });
       });
-      ok = r.ok;
-    } catch (err) { ok = false; }
-  }
-  if (btn) btn.disabled = false;
-  if (ok) {
-    SENT_TO = payload.email;
-    status.textContent = '';
-    f.reset();
-    var spk = f.querySelector('input[name="roles"][value="speaker-interest"]');
-    if (spk) spk.dispatchEvent(new Event('change',{bubbles:true})); // hide speaker block after reset
-    // Swap the filled form for the thank-you panel
-    f.hidden = true;
-    const intro = document.querySelector('#join > p'); if (intro) intro.hidden = true; // "mark as many as fit you" no longer applies
-    const box = document.getElementById('if-success');
-    box.hidden = false;
-    renderSuccess();
-    try { box.scrollIntoView({behavior:'smooth', block:'center'}); } catch (err) { box.scrollIntoView(); }
-    const ttl = document.getElementById('if-success-title');
-    setTimeout(function(){ try { ttl.focus({preventScroll:true}); } catch (err) {} }, 400);
-  } else {
-    status.className = 'form-status error';
-    status.textContent = ERRORS[lang] || ERRORS.en;
-  }
-  return false;
-}
-</script>
-
-<script>
-/* ===== i18n, EN/PT/ES complete · DE/FR/HI/JA high-visibility strings (EN fallback per key) ===== */
-const I18N = {
-en:{nav0:"The Journey",nav1:"Join",nav2:"Ways to Support",nav3:"About",nav4:"Organizers",
-kicker:"A 24-hour global women in tech marathon",h1:"Many <em>voices</em>. New horizons.<br>Twenty-four hours, around the world.",
-sub:"24 hours. Every region. One sun, shining for all.",
-badge:"April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC)",btn1:"Get notified, be the first to know",btn2:"Follow the journey ↓",
-lblD:"Days",lblH:"Hours",lblM:"Minutes",lblS:"Seconds",
-pEyebrow:"The journey",pH2:"Five anchor cities, one continuous stream",
-pLead:"The event opens at sunset in Latin America, anchored in São Paulo, Brazil, and loops the planet across the timezones. Each region takes the stage at its own primetime, so nobody has to pull an all-nighter. Unless you want to, of course.",
-pNote:"🌏 <b>Closing block (16:00–20:00 UTC):</b> <b>Community Hours</b> with regional roundtables, open-mic meetups and a global live chat, followed by the closing ceremony. Each anchor city hosts the stream, a watch party, or both.",
-s1t:"Latin America",s1sub:"Opening · Sunset in Brazil",s1b:"<b>Anchor city: São Paulo, Brazil</b><br>Fri · <span class='local-time' data-utc-start='20:00' data-utc-end='23:00' data-anchor-tz='BRT'>5 PM BRT</span><br><span class='utc'>20:00–23:00 UTC</span>",
-s2t:"North America",s2sub:"Nightfall · Friday evening",s2b:"<i>Anchor city to be confirmed</i><br>Fri · <span class='local-time' data-utc-start='23:00' data-utc-end='04:00' data-anchor-tz='EDT'>7 PM–midnight EDT</span><br><span class='utc'>23:00–04:00 UTC</span>",
-s3t:"Asia-Pacific",s3sub:"Sunrise · Saturday morning",s3b:"<i>Anchor city to be confirmed</i><br>Sat · <span class='local-time' data-utc-start='04:00' data-utc-end='09:00' data-anchor-tz='IST'>9:30 AM–2:30 PM IST</span><br><span class='utc'>04:00–09:00 UTC</span>",
-s4t:"Africa, Europe & West Asia",s4sub:"Daylight · Saturday daytime",s4b:"<i>Anchor city to be confirmed</i><br>Sat · <span class='local-time' data-utc-start='09:00' data-utc-end='16:00' data-anchor-tz='CEST'>11 AM–6 PM CEST</span><br><span class='utc'>09:00–16:00 UTC</span>",
-s5t:"Americas",s5sub:"Closing · Community & home",s5b:"<i>Anchor city to be confirmed</i><br>Sat · <span class='local-time' data-utc-start='16:00' data-utc-end='20:00' data-anchor-tz='BRT'>1–5 PM BRT</span><br><span class='utc'>16:00–20:00 UTC</span>",
-aEyebrow:"About the event",aH2:"More than a conference, a <em>celebration in motion</em>",
-aP1:"<b>Follow the Sun</b> brings together women in tech from every corner of the globe for 24 continuous hours. As each time zone wakes up, its region takes the stage with technical content, inspiring stories and community moments.",
-aP2:"Organized by <b>AWS Heroes</b> and a worldwide coalition of community leaders, builders and allies, because no community scales alone. The stage belongs to women in tech; making it happen takes everyone.",
-iEyebrow:"Event information",iH2:"Everything you need to know",
-i1t:"Date & Time",i1b:"April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC).<br>24 hours non-stop, five regional blocks around the world.",
-i2t:"Location & Registration",i2b:"100% online · free access from anywhere.<br>Registration opens <b>early 2027</b>.",
-eEyebrow:"What to expect",eH2:"An experience built <em>for you</em>",
-c1t:"Inspiration into action",c1b:"Stories that move you to build. Women who faced the challenge and shipped the thing, in the cloud and across the wider tech world.",
-c2t:"Global Reach",c2b:"Speakers from every continent, shining their light around the world, a truly global community event.",
-c3t:"Networking",c3b:"Connect, exchange ideas, and build relationships that open opportunities.",
-c4t:"Content for All Levels",c4b:"Beginner to advanced, there is something for everyone, in every block.",
-c5t:"Safe Space",c5b:"A welcoming, inclusive space where every woman is seen, valued, and exercising her strength.",
-c6t:"Free Access",c6b:"No barriers. All 24 hours of content, recordings, and community access, completely free.",
-oEyebrow:"The people behind it",oH2:"Organized by <em>AWS Heroes</em> & a worldwide coalition",
-oLead:"Community organizers starting the circle.",
-oFVanessaName:"Vanessa Santos",oFVanessaRole:"AWS Community Hero",
-oFPalomaName:"Paloma Lataliza",oFPalomaRole:"AWS Community Hero",
-oFLindaName:"Linda Mohamed",oFLindaRole:"AWS Community Hero",
-oCoalitionNote:"More joining through community events worldwide, in every corner of our ecosystem.",
-oBtn:"Join the crew that makes this happen",
-oBtnAWS:"Know the AWS Global Community ↗",
-alEyebrow:"Allies & supporters",alH2:"The stage is for <em>women</em>.<br>Making it happen takes <em>everyone</em>.",
-alP1:"Follow the Sun's stage is dedicated to women in tech. Building this global village (venues, broadcasting, local hosts, promotion, the thousand invisible things that make 24 hours of broadcast possible) takes <b>everyone who believes this stage should exist</b>.",
-alP2:"We are actively growing a circle of allies and supporters: AWS Heroes of every category, community leaders from any corner of tech and any stack, and anyone who wants to help the sun keep going around. Short video testimonials from our allies will be shared through the broadcast and across the coalition's channels.",
-alBtn:"Become an ally, join the crew",
-ctaH2:"Join the crew that makes <em>this</em> happen",
-ctaP:"Many ways to show up for Follow the Sun. Big entry points below. Pick your preferred way to support in the form at the end of the page.",
-ctaC1t:"Call for Speakers",ctaC1b:"A woman in tech with a story or a stack to share. Applications open <b>early 2027</b>.",ctaC1l:"I want to speak →",
-ctaC2t:"Call for Volunteers",ctaC2b:"Stream crew, chat mods, run-of-show support. The invisible work that makes 24h of broadcast possible. More roles just below.",ctaC2l:"I want to help →",
-ctaC3t:"Call for Sponsors",ctaC3b:"Companies and institutions that back women in tech, in cash or in kind. Digital and on-site tiers available.",ctaC3l:"I want to sponsor →",
-ctaBtn:"Count me in ☀️",
-joinEyebrow:"Sign up",joinH2:"Count yourself <em>in</em>",joinP:"One form for every role. Mark as many as fit you, and the crew will route you from there.",infoBtn:"Notify me when registration opens",fRoleRequired:"Pick at least one way to show up.",
-footTag:"24 hours. Every region. One sun, shining for all.",footLine:"April 16–17, 2027 · followthesunsummit.com",footMade:"© 2027 · Made with 💜 by AWS Heroes and worldwide tech communities coalition",
-ariaLang:"Language",ariaCount:"Countdown to the event",ariaCity:"Your city",ariaClear:"Clear",
-fName:"Name",fNamePh:"How we should greet you",
-fEmail:"Email",fEmailPh:"you@yourdomain.com",
-fRole:"How you want to show up",fRoleMulti:"(select all that apply)",
-fRoleSpk:"Speaker interest",
-fRoleVol:"Volunteer",
-fRoleOrg:"Organizer",
-fRoleHost:"Local watch party host",
-fRoleProm:"Promoter",
-fRoleAlly:"Ally",
-fRoleSpn:"Sponsor interest",
-fRoleAtt:"Attendee",
-fLangs:"Languages I'm comfortable with",fLangsSub:"(select all)",
-fLangOther:"Other",fLangOtherPh:"Other languages, comma-separated",
-fRegion:"City and Country",fRegionOpt:"(optional)",fRegionPh:"e.g. São Paulo, Brazil · Berlin, Germany · Bengaluru, India",
-fTopic:"Draft title or theme",fTopicOpt:"(for speakers)",fTopicPh:"A working title, a theme you'd like to cover, or both. The final talk doesn't need to be ready yet.",
-tzLabel:"🕒 See every block in <b>your</b> local time",tzOfficial:"Official anchor-city time",tzMineIn:"Your time in {city}",tzChip:"Your time · {city}",tzReset:"Reset",tzPlaceholder:"Type your city (São Paulo, Berlin, Lagos…)",
-suEyebrow:"Many shades in. One crew.",suH2:"Find more ways to <em>support</em>",suLead:"Every role here is active. Mark as many as fit you in the form at the end of the page.",
-suBtn:"Go to the form",
-su1t:"Speaker",su1b:"A woman in tech with a story or a stack to share. Talks, panels or workshops on architecture, career stories, open source, live builds, any stack.",
-su2t:"Volunteer",su2b:"The invisible work that makes 24 hours of broadcast possible: run-of-show support, moderators, chat hosts, logistics, stream crew.",
-su3t:"Organizer",su3b:"Co-host a regional block. Curate speakers in your region, coordinate the local run-of-show, run production for your timezone.",
-su4t:"Local watch party host",su4b:"Open a room in your city. A venue, a coffee break, a brief local intervention. Turn the global stream into an in-person community moment.",
-su5t:"Promoter",su5b:"Amplify through your channels. Podcast, newsletter, social, community lists. Boost the open calls, the watch parties, and the broadcast itself.",
-su6t:"Ally",su6b:"Are you up to support the mission? Short video testimonials, amplification, showing up. The stage is for women; making it happen takes everyone.",
-su7t:"Sponsor interest",su7b:"Companies and institutions backing women in tech, in cash or in kind. Digital and on-site tiers available.",
-su8t:"Attendee",su8b:"Join the broadcast, free, from anywhere. Sign up and we'll ping you the day registration opens, <b>early 2027</b>.",
-fSessionDuration:"Session duration",fSessionDurationOpt:"(pick one)",
-fSessionType:"Session type",fSessionTypeOpt:"(pick one)",
-fTypeTalk:"Talk",fTypeTalkDesc:"A single speaker delivering a focused story, teardown or technical walkthrough.",
-fTypePanel:"Panel",fTypePanelDesc:"A moderated conversation between 3–4 speakers trading perspectives on a shared theme.",
-fTypeWorkshop:"Workshop",fTypeWorkshopDesc:"Hands-on session where the audience follows along and builds or configures something.",
-fNote:"Anything we should know",fNoteOpt:"(optional)",fNotePh:"Community, language(s) you can host in, what matters to you…",
-fFine:"We'll only email you about Follow the Sun. No lists, no sharing."},
-pt:{"nav0": "A Jornada","nav1": "Participe","nav2": "Como Apoiar","nav3": "Sobre","nav4": "Organização","kicker": "Uma maratona global de 24 horas com mulheres na tecnologia","h1": "Muitas <em>vozes</em>. Novos horizontes.<br>Vinte e quatro horas, ao redor do mundo.","sub": "24 horas. Todas as regiões. Um só sol, brilhando para todo mundo.","badge": "16 e 17 de abril de 2027 · abre às 17h BRT (20:00 UTC)","btn1": "Receba as novidades em primeira mão","btn2": "Siga a jornada ↓","lblD": "Dias","lblH": "Horas","lblM": "Minutos","lblS": "Segundos","pEyebrow": "A jornada","pH2": "Cinco cidades-âncora, uma transmissão contínua","pLead": "O evento abre ao pôr do sol na América Latina, com âncora em São Paulo, Brasil, e dá a volta ao planeta pelos fusos horários. Cada região sobe ao palco no seu horário nobre, então ninguém precisa virar a noite. A não ser que queira, claro.","pNote": "🌏 <b>Bloco de encerramento (16:00–20:00 UTC):</b> <b>Community Hours</b>, com rodas de conversa regionais, microfone aberto e um chat ao vivo global, seguidas da cerimônia de encerramento. Cada cidade-âncora sedia a transmissão, uma watch party ou as duas.","s1t": "América Latina","s1sub": "Abertura · Pôr do sol no Brasil","s1b": "<b>Cidade-âncora: São Paulo, Brasil</b><br>Sex · <span class='local-time' data-utc-start='20:00' data-utc-end='23:00' data-anchor-tz='BRT'>17h BRT</span><br><span class='utc'>20:00–23:00 UTC</span>","s2t": "América do Norte","s2sub": "Anoitecer · Sexta à noite","s2b": "<i>Cidade-âncora a confirmar</i><br>Sex · <span class='local-time' data-utc-start='23:00' data-utc-end='04:00' data-anchor-tz='EDT'>19h–meia-noite EDT</span><br><span class='utc'>23:00–04:00 UTC</span>","s3t": "Ásia-Pacífico","s3sub": "Amanhecer · Sábado de manhã","s3b": "<i>Cidade-âncora a confirmar</i><br>Sáb · <span class='local-time' data-utc-start='04:00' data-utc-end='09:00' data-anchor-tz='IST'>9h30–14h30 IST</span><br><span class='utc'>04:00–09:00 UTC</span>","s4t": "África, Europa e Ásia Ocidental","s4sub": "Luz do dia · Sábado durante o dia","s4b": "<i>Cidade-âncora a confirmar</i><br>Sáb · <span class='local-time' data-utc-start='09:00' data-utc-end='16:00' data-anchor-tz='CEST'>11h–18h CEST</span><br><span class='utc'>09:00–16:00 UTC</span>","s5t": "Américas","s5sub": "Encerramento · Comunidade e volta pra casa","s5b": "<i>Cidade-âncora a confirmar</i><br>Sáb · <span class='local-time' data-utc-start='16:00' data-utc-end='20:00' data-anchor-tz='BRT'>13h–17h BRT</span><br><span class='utc'>16:00–20:00 UTC</span>","aEyebrow": "Sobre o evento","aH2": "Mais que uma conferência, uma <em>celebração em movimento</em>","aP1": "O <b>Follow the Sun</b> reúne mulheres na tecnologia de todos os cantos do mundo por 24 horas seguidas. Conforme cada fuso acorda, a sua região sobe ao palco com conteúdo técnico, histórias que inspiram e momentos de comunidade.","aP2": "Organizado por <b>AWS Heroes</b> e uma coalizão mundial de lideranças comunitárias, builders e pessoas aliadas, porque nenhuma comunidade cresce sozinha. O palco é das mulheres na tecnologia; fazer acontecer depende de todo mundo.","iEyebrow": "Informações do evento","iH2": "Tudo o que você precisa saber","i1t": "Data e horário","i1b": "16 e 17 de abril de 2027 · abre às 17h BRT (20:00 UTC).<br>24 horas sem parar, cinco blocos regionais ao redor do mundo.","i2t": "Local e inscrições","i2b": "100% online · acesso gratuito de qualquer lugar.<br>As inscrições abrem no <b>início de 2027</b>.","infoBtn": "Me avise quando abrirem as inscrições","eEyebrow": "O que esperar","eH2": "Uma experiência feita <em>para você</em>","c1t": "Inspiração que vira ação","c1b": "Histórias que dão vontade de construir. Mulheres que encararam o desafio e entregaram, na nuvem e em todo o universo da tecnologia.","c2t": "Alcance global","c2b": "Vozes de todos os continentes, levando sua luz ao redor do mundo: um evento de comunidade verdadeiramente global.","c3t": "Networking","c3b": "Conecte-se, troque ideias e construa relações que abrem oportunidades.","c4t": "Conteúdo para todos os níveis","c4b": "Do iniciante ao avançado, tem algo para todo mundo, em todos os blocos.","c5t": "Espaço seguro","c5b": "Um espaço acolhedor e inclusivo, onde cada mulher é vista, valorizada e exerce a sua força.","c6t": "Acesso gratuito","c6b": "Sem barreiras. As 24 horas de conteúdo, as gravações e o acesso à comunidade, tudo gratuito.","oEyebrow": "Quem faz acontecer","oH2": "Organizado por <em>AWS Heroes</em> e uma coalizão mundial","oLead": "Organizadoras da comunidade abrindo a roda.","oFVanessaName": "Vanessa Santos","oFVanessaRole": "AWS Community Hero","oFPalomaName": "Paloma Lataliza","oFPalomaRole": "AWS Community Hero","oFLindaName": "Linda Mohamed","oFLindaRole": "AWS Community Hero","oCoalitionNote": "Mais gente chegando por meio de eventos de comunidade no mundo todo, em cada canto do nosso ecossistema.","oBtn": "Entre para a equipe que faz isso acontecer","oBtnAWS": "Conheça a Comunidade Global da AWS ↗","alEyebrow": "Pessoas aliadas","alH2": "O palco é das <em>mulheres</em>.<br>Fazer acontecer depende de <em>todo mundo</em>.","alP1": "O palco do Follow the Sun é dedicado às mulheres na tecnologia. Construir essa aldeia global (espaços, transmissão, hosts locais, divulgação, as mil coisas invisíveis que tornam possíveis 24 horas no ar) depende de <b>todo mundo que acredita que esse palco precisa existir</b>.","alP2": "Estamos ampliando uma roda de pessoas aliadas e apoiadoras: AWS Heroes de todas as categorias, lideranças comunitárias de qualquer canto da tecnologia e de qualquer stack, e quem mais quiser ajudar o sol a continuar girando. Depoimentos curtos em vídeo das pessoas aliadas vão ao ar durante a transmissão e nos canais da coalizão.","alBtn": "Apoie como pessoa aliada","ctaH2": "Entre para a equipe que faz <em>isso</em> acontecer","ctaP": "Muitas formas de participar do Follow the Sun. As principais portas de entrada estão abaixo. Escolha como prefere apoiar no formulário no fim da página.","ctaC1t": "Chamada de palestras","ctaC1b": "É mulher na tecnologia e tem uma história ou uma stack para compartilhar? A chamada abre no <b>início de 2027</b>.","ctaC1l": "Quero palestrar →","ctaC2t": "Chamada de voluntariado","ctaC2b": "Equipe de transmissão, moderação do chat, apoio ao roteiro do evento. O trabalho invisível que torna possíveis 24h no ar. Mais papéis logo abaixo.","ctaC2l": "Quero ajudar →","ctaC3t": "Chamada de patrocínio","ctaC3b": "Empresas e instituições que apoiam mulheres na tecnologia, com recursos ou com produtos e serviços. Cotas digitais e presenciais disponíveis.","ctaC3l": "Quero patrocinar →","ctaBtn": "Pode contar comigo ☀️","joinEyebrow": "Cadastro","joinH2": "Vem fazer <em>parte</em>","joinP": "Um formulário para todos os papéis. Marque quantos combinarem com você, e a equipe te direciona a partir daí.","fRoleRequired": "Escolha pelo menos uma forma de participar.","footTag": "24 horas. Todas as regiões. Um só sol, brilhando para todo mundo.","footLine": "16 e 17 de abril de 2027 · followthesunsummit.com","footMade": "© 2027 · Feito com 💜 por AWS Heroes e uma coalizão mundial de comunidades de tecnologia","ariaLang": "Idioma","ariaCount": "Contagem regressiva para o evento","ariaCity": "Sua cidade","ariaClear": "Limpar","fName": "Nome","fNamePh": "Como podemos te chamar","fEmail": "E-mail","fEmailPh": "voce@seudominio.com","fRole": "Como você quer participar","fRoleMulti": "(marque quantas quiser)","fRoleSpk": "Interesse em palestrar","fRoleVol": "Voluntariado","fRoleOrg": "Organização","fRoleHost": "Watch party local","fRoleProm": "Divulgação","fRoleAlly": "Pessoa aliada","fRoleSpn": "Interesse em patrocinar","fRoleAtt": "Público","fLangs": "Idiomas em que me sinto à vontade","fLangsSub": "(marque todos)","fLangOther": "Outro","fLangOtherPh": "Outros idiomas, separados por vírgula","fRegion": "Cidade e país","fRegionOpt": "(opcional)","fRegionPh": "ex.: São Paulo, Brasil · Berlim, Alemanha · Bengaluru, Índia","fTopic": "Título provisório ou tema","fTopicOpt": "(para palestrantes)","fTopicPh": "Um título provisório, um tema que você gostaria de abordar, ou os dois. A palestra final ainda não precisa estar pronta.","tzLabel": "🕒 Veja cada bloco no <b>seu</b> horário local","tzOfficial": "Horário oficial da cidade-âncora","tzMineIn": "Seu horário em {city}","tzChip": "Seu horário · {city}","tzReset": "Voltar ao oficial","tzPlaceholder": "Digite sua cidade (São Paulo, Berlim, Lagos…)","suEyebrow": "Muitos tons. Uma só equipe.","suH2": "Descubra mais formas de <em>apoiar</em>","suLead": "Todos os papéis estão abertos. Marque quantos combinarem com você no formulário no fim da página.","suBtn": "Ir para o formulário","su1t": "Palestrante","su1b": "Para mulheres na tecnologia com uma história ou uma stack para compartilhar. Palestras, painéis ou workshops sobre arquitetura, trajetórias de carreira, open source, live coding, qualquer stack.","su2t": "Voluntariado","su2b": "O trabalho invisível que torna possíveis 24 horas no ar: apoio ao roteiro, moderação do chat, logística, equipe de transmissão.","su3t": "Organização","su3b": "Coorganize um bloco regional. Faça a curadoria das palestras da sua região, coordene o roteiro local e cuide da produção no seu fuso.","su4t": "Watch party local","su4b": "Abra um espaço na sua cidade. Um local, um coffee break, uma fala local rápida. Transforme a transmissão global num encontro presencial da comunidade.","su5t": "Divulgação","su5b": "Amplifique pelos seus canais. Podcast, newsletter, redes sociais, listas de comunidade. Dê força às chamadas abertas, às watch parties e à própria transmissão.","su6t": "Pessoa aliada","su6b": "Topa apoiar a missão? Depoimentos curtos em vídeo, amplificação, presença. O palco é das mulheres; fazer acontecer depende de todo mundo.","su7t": "Interesse em patrocinar","su7b": "Empresas e instituições que apoiam mulheres na tecnologia, com recursos ou com produtos e serviços. Cotas digitais e presenciais disponíveis.","su8t": "Público","su8b": "Assista à transmissão de graça, de qualquer lugar. Cadastre-se e a gente avisa no dia em que as inscrições abrirem, no <b>início de 2027</b>.","fSessionDuration": "Duração da sessão","fSessionDurationOpt": "(escolha uma)","fSessionType": "Formato da sessão","fSessionTypeOpt": "(escolha um)","fTypeTalk": "Palestra","fTypeTalkDesc": "Uma pessoa apresenta uma história, uma análise ou um passo a passo técnico, com foco.","fTypePanel": "Painel","fTypePanelDesc": "Uma conversa mediada entre 3 e 4 pessoas, trocando perspectivas sobre um tema em comum.","fTypeWorkshop": "Workshop","fTypeWorkshopDesc": "Sessão prática em que o público acompanha e constrói ou configura algo.","fNote": "Algo que a gente deveria saber","fNoteOpt": "(opcional)","fNotePh": "Comunidade, idioma(s) em que você pode conduzir, o que importa pra você…","fFine": "Só vamos te escrever sobre o Follow the Sun. Sem listas, sem compartilhamento."},
-es:{"nav0": "El Recorrido","nav1": "Participa","nav2": "Cómo Apoyar","nav3": "Acerca de","nav4": "Organización","kicker": "Una maratón global de 24 horas con mujeres en tecnología","h1": "Muchas <em>voces</em>. Nuevos horizontes.<br>Veinticuatro horas, alrededor del mundo.","sub": "24 horas. Todas las regiones. Un solo sol, brillando para todo el mundo.","badge": "16 y 17 de abril de 2027 · abre a las 17:00 BRT (20:00 UTC)","btn1": "Recibe las novedades primero","btn2": "Sigue el recorrido ↓","lblD": "Días","lblH": "Horas","lblM": "Minutos","lblS": "Segundos","pEyebrow": "El recorrido","pH2": "Cinco ciudades ancla, una transmisión continua","pLead": "El evento abre al atardecer en América Latina, con ancla en São Paulo, Brasil, y le da la vuelta al planeta por las zonas horarias. Cada región sube al escenario en su propio horario estelar, así que nadie tiene que desvelarse. A menos que quieras, claro.","pNote": "🌏 <b>Bloque de cierre (16:00–20:00 UTC):</b> <b>Community Hours</b>, con conversatorios regionales, micrófono abierto y un chat en vivo global, seguidas de la ceremonia de cierre. Cada ciudad ancla es sede de la transmisión, de una watch party o de ambas.","s1t": "América Latina","s1sub": "Apertura · Atardecer en Brasil","s1b": "<b>Ciudad ancla: São Paulo, Brasil</b><br>Vie · <span class='local-time' data-utc-start='20:00' data-utc-end='23:00' data-anchor-tz='BRT'>17:00 BRT</span><br><span class='utc'>20:00–23:00 UTC</span>","s2t": "Norteamérica","s2sub": "Anochecer · Viernes por la noche","s2b": "<i>Ciudad ancla por confirmar</i><br>Vie · <span class='local-time' data-utc-start='23:00' data-utc-end='04:00' data-anchor-tz='EDT'>19:00–00:00 EDT</span><br><span class='utc'>23:00–04:00 UTC</span>","s3t": "Asia-Pacífico","s3sub": "Amanecer · Sábado por la mañana","s3b": "<i>Ciudad ancla por confirmar</i><br>Sáb · <span class='local-time' data-utc-start='04:00' data-utc-end='09:00' data-anchor-tz='IST'>9:30–14:30 IST</span><br><span class='utc'>04:00–09:00 UTC</span>","s4t": "África, Europa y Asia Occidental","s4sub": "Pleno día · Sábado de día","s4b": "<i>Ciudad ancla por confirmar</i><br>Sáb · <span class='local-time' data-utc-start='09:00' data-utc-end='16:00' data-anchor-tz='CEST'>11:00–18:00 CEST</span><br><span class='utc'>09:00–16:00 UTC</span>","s5t": "Las Américas","s5sub": "Cierre · Comunidad y regreso a casa","s5b": "<i>Ciudad ancla por confirmar</i><br>Sáb · <span class='local-time' data-utc-start='16:00' data-utc-end='20:00' data-anchor-tz='BRT'>13:00–17:00 BRT</span><br><span class='utc'>16:00–20:00 UTC</span>","aEyebrow": "Acerca del evento","aH2": "Más que una conferencia, una <em>celebración en movimiento</em>","aP1": "<b>Follow the Sun</b> reúne a mujeres en tecnología de todos los rincones del mundo durante 24 horas continuas. A medida que cada zona horaria despierta, su región sube al escenario con contenido técnico, historias que inspiran y momentos de comunidad.","aP2": "Organizado por <b>AWS Heroes</b> y una coalición mundial de líderes de comunidad, builders y personas aliadas, porque ninguna comunidad crece sola. El escenario es de las mujeres en tecnología; hacerlo posible depende de todo el mundo.","iEyebrow": "Información del evento","iH2": "Todo lo que necesitas saber","i1t": "Fecha y hora","i1b": "16 y 17 de abril de 2027 · abre a las 17:00 BRT (20:00 UTC).<br>24 horas sin parar, cinco bloques regionales alrededor del mundo.","i2t": "Lugar e inscripciones","i2b": "100% en línea · acceso gratuito desde cualquier lugar.<br>Las inscripciones abren a <b>inicios de 2027</b>.","infoBtn": "Avísame cuando abran las inscripciones","eEyebrow": "Qué esperar","eH2": "Una experiencia hecha <em>para ti</em>","c1t": "Inspiración que se vuelve acción","c1b": "Historias que te mueven a construir. Mujeres que enfrentaron el reto y lo sacaron adelante, en la nube y en todo el mundo tech.","c2t": "Alcance global","c2b": "Voces de todos los continentes, compartiendo su luz alrededor del mundo: un evento de comunidad verdaderamente global.","c3t": "Networking","c3b": "Conéctate, intercambia ideas y construye relaciones que abren oportunidades.","c4t": "Contenido para todos los niveles","c4b": "De principiante a avanzado, hay algo para todo el mundo en cada bloque.","c5t": "Espacio seguro","c5b": "Un espacio acogedor e inclusivo, donde cada mujer es vista, valorada y ejerce su fuerza.","c6t": "Acceso gratuito","c6b": "Sin barreras. Las 24 horas de contenido, las grabaciones y el acceso a la comunidad, totalmente gratis.","oEyebrow": "Quiénes lo hacen posible","oH2": "Organizado por <em>AWS Heroes</em> y una coalición mundial","oLead": "Organizadoras de la comunidad que abren el círculo.","oFVanessaName": "Vanessa Santos","oFVanessaRole": "AWS Community Hero","oFPalomaName": "Paloma Lataliza","oFPalomaRole": "AWS Community Hero","oFLindaName": "Linda Mohamed","oFLindaRole": "AWS Community Hero","oCoalitionNote": "Más personas se suman a través de eventos de comunidad en todo el mundo, en cada rincón de nuestro ecosistema.","oBtn": "Súmate al equipo que hace esto posible","oBtnAWS": "Conoce la Comunidad Global de AWS ↗","alEyebrow": "Personas aliadas","alH2": "El escenario es de las <em>mujeres</em>.<br>Hacerlo posible depende de <em>todo el mundo</em>.","alP1": "El escenario de Follow the Sun está dedicado a las mujeres en tecnología. Construir esta aldea global (espacios, transmisión, sedes locales, difusión, las mil cosas invisibles que hacen posibles 24 horas al aire) depende de <b>todas las personas que creen que este escenario debe existir</b>.","alP2": "Estamos ampliando un círculo de personas aliadas: AWS Heroes de todas las categorías, líderes de comunidad de cualquier rincón de la tecnología y de cualquier stack, y cualquiera que quiera ayudar a que el sol siga girando. Los videos cortos de testimonio de nuestras personas aliadas se compartirán durante la transmisión y en los canales de la coalición.","alBtn": "Súmate como persona aliada","ctaH2": "Súmate al equipo que hace <em>esto</em> posible","ctaP": "Muchas formas de sumarte a Follow the Sun. Las principales puertas de entrada están abajo. Elige cómo prefieres apoyar en el formulario al final de la página.","ctaC1t": "Convocatoria de charlas","ctaC1b": "¿Eres mujer en tecnología y tienes una historia o un stack para compartir? Las postulaciones abren a <b>inicios de 2027</b>.","ctaC1l": "Quiero dar una charla →","ctaC2t": "Convocatoria de voluntariado","ctaC2b": "Equipo de transmisión, moderación del chat, apoyo a la escaleta. El trabajo invisible que hace posibles 24 h al aire. Más roles justo abajo.","ctaC2l": "Quiero ayudar →","ctaC3t": "Convocatoria de patrocinio","ctaC3b": "Empresas e instituciones que apoyan a las mujeres en tecnología, con aportes económicos o en especie. Paquetes digitales y presenciales disponibles.","ctaC3l": "Quiero patrocinar →","ctaBtn": "Cuenten conmigo ☀️","joinEyebrow": "Registro","joinH2": "<em>Anótate</em>","joinP": "Un solo formulario para todos los roles. Marca los que vayan contigo y el equipo te orienta desde ahí.","fRoleRequired": "Elige al menos una forma de participar.","footTag": "24 horas. Todas las regiones. Un solo sol, brillando para todo el mundo.","footLine": "16 y 17 de abril de 2027 · followthesunsummit.com","footMade": "© 2027 · Hecho con 💜 por AWS Heroes y una coalición mundial de comunidades tecnológicas","ariaLang": "Idioma","ariaCount": "Cuenta regresiva para el evento","ariaCity": "Tu ciudad","ariaClear": "Borrar","fName": "Nombre","fNamePh": "Cómo te llamamos","fEmail": "Correo electrónico","fEmailPh": "tu@tudominio.com","fRole": "Cómo quieres participar","fRoleMulti": "(marca todas las que quieras)","fRoleSpk": "Interés en dar una charla","fRoleVol": "Voluntariado","fRoleOrg": "Organización","fRoleHost": "Watch party local","fRoleProm": "Difusión","fRoleAlly": "Persona aliada","fRoleSpn": "Interés en patrocinar","fRoleAtt": "Asistente","fLangs": "Idiomas que manejo","fLangsSub": "(marca todos)","fLangOther": "Otro","fLangOtherPh": "Otros idiomas, separados por comas","fRegion": "Ciudad y país","fRegionOpt": "(opcional)","fRegionPh": "ej.: São Paulo, Brasil · Berlín, Alemania · Bengaluru, India","fTopic": "Título tentativo o tema","fTopicOpt": "(para charlas)","fTopicPh": "Un título tentativo, un tema que te gustaría abordar, o ambos. La charla final todavía no tiene que estar lista.","tzLabel": "🕒 Mira cada bloque en <b>tu</b> hora local","tzOfficial": "Hora oficial de la ciudad ancla","tzMineIn": "Tu hora en {city}","tzChip": "Tu hora · {city}","tzReset": "Volver a la oficial","tzPlaceholder": "Escribe tu ciudad (São Paulo, Berlín, Lagos…)","suEyebrow": "Muchos tonos. Un solo equipo.","suH2": "Descubre más formas de <em>apoyar</em>","suLead": "Todos los roles están abiertos. Marca los que vayan contigo en el formulario al final de la página.","suBtn": "Ir al formulario","su1t": "Dar una charla","su1b": "Para mujeres en tecnología con una historia o un stack para compartir. Charlas, paneles o talleres sobre arquitectura, trayectorias profesionales, open source, demos en vivo, cualquier stack.","su2t": "Voluntariado","su2b": "El trabajo invisible que hace posibles 24 horas al aire: apoyo a la escaleta, moderación del chat, logística, equipo de transmisión.","su3t": "Organización","su3b": "Coorganiza un bloque regional. Haz la curaduría de las charlas de tu región, coordina la escaleta local y lleva la producción en tu zona horaria.","su4t": "Watch party local","su4b": "Abre un espacio en tu ciudad. Un lugar, un coffee break, una breve intervención local. Convierte la transmisión global en un encuentro presencial de comunidad.","su5t": "Difusión","su5b": "Amplifica desde tus canales. Podcast, newsletter, redes sociales, listas de comunidad. Impulsa las convocatorias, las watch parties y la transmisión misma.","su6t": "Persona aliada","su6b": "¿Te animas a apoyar la misión? Videos cortos de testimonio, amplificación, presencia. El escenario es de las mujeres; hacerlo posible depende de todo el mundo.","su7t": "Interés en patrocinar","su7b": "Empresas e instituciones que apoyan a las mujeres en tecnología, con aportes económicos o en especie. Paquetes digitales y presenciales disponibles.","su8t": "Asistente","su8b": "Mira la transmisión gratis, desde cualquier lugar. Regístrate y te avisamos el día que abran las inscripciones, a <b>inicios de 2027</b>.","fSessionDuration": "Duración de la sesión","fSessionDurationOpt": "(elige una)","fSessionType": "Formato de la sesión","fSessionTypeOpt": "(elige uno)","fTypeTalk": "Charla","fTypeTalkDesc": "Una persona presenta una historia, un análisis o un recorrido técnico, con foco.","fTypePanel": "Panel","fTypePanelDesc": "Una conversación moderada entre 3 y 4 personas que comparten perspectivas sobre un tema común.","fTypeWorkshop": "Taller","fTypeWorkshopDesc": "Sesión práctica donde el público sigue los pasos y construye o configura algo.","fNote": "Algo que debamos saber","fNoteOpt": "(opcional)","fNotePh": "Comunidad, idioma(s) en que puedes presentar, lo que te importa…","fFine": "Solo te escribiremos sobre Follow the Sun. Sin listas, sin compartir tus datos."}
-};
-function applyLang(l){
-  const T=I18N[l]||I18N.en, E=I18N.en, t=k=>(T[k]!==undefined?T[k]:E[k]);
-  window.__lang=l; window.__i18n=t; document.documentElement.lang=({en:'en',pt:'pt-BR',es:'es-419'})[l]||l;
-  const nav=document.querySelectorAll('nav ul a');
-  ['nav0','nav1','nav2','nav3','nav4'].forEach((k,i)=>{if(nav[i])nav[i].innerHTML=t(k);});
-  const q=s=>document.querySelector(s);
-  if(q('#join .eyebrow'))q('#join .eyebrow').innerHTML=t('joinEyebrow');
-  if(q('#join h2'))q('#join h2').innerHTML=t('joinH2');
-  if(q('#join > p'))q('#join > p').innerHTML=t('joinP');
-  const infoB=document.querySelector('.info-card-btn'); if(infoB)infoB.innerHTML=t('infoBtn');
-  ['foot-tag','foot-line','foot-made'].forEach((id,i)=>{const el=document.getElementById(id); if(el)el.innerHTML=t(['footTag','footLine','footMade'][i]);});
-  const ar=[['#langSel','ariaLang'],['.count','ariaCount'],['#tz-input','ariaCity'],['#tz-clear','ariaClear']];
-  ar.forEach(([s,k])=>{const el=q(s); if(el)el.setAttribute('aria-label',t(k));});
-  const legMine=document.getElementById('tz-status-city'); if(legMine && window.__tzCity) legMine.textContent=t('tzMineIn').replace('{city}',window.__tzCity);
-  if(q('.hero .kicker'))q('.hero .kicker').innerHTML=t('kicker');
-  if(q('.hero h1'))q('.hero h1').innerHTML=t('h1');
-  if(q('.hero p.sub'))q('.hero p.sub').innerHTML=t('sub');
-  const bd=q('.badge-date')||q('.hero-inner span.btn-ghost');
-  if(bd)bd.innerHTML='<span class="dot"></span>'+t('badge');
-  if(q('.cta-row .btn-sun'))q('.cta-row .btn-sun').innerHTML=t('btn1');
-  if(q('.cta-row .btn-ghost'))q('.cta-row .btn-ghost').innerHTML=t('btn2');
-  const lbl=document.querySelectorAll('.count .lbl');
-  ['lblD','lblH','lblM','lblS'].forEach((k,i)=>{if(lbl[i])lbl[i].innerHTML=t(k);});
-  if(q('.path .eyebrow'))q('.path .eyebrow').innerHTML=t('pEyebrow');
-  if(q('.path h2'))q('.path h2').innerHTML=t('pH2');
-  if(q('.path p.lead'))q('.path p.lead').innerHTML=t('pLead');
-  if(q('.path .note'))q('.path .note').innerHTML=t('pNote');
-  const st=document.querySelectorAll('.stop h3');
-  const ssub=document.querySelectorAll('.stop .stop-sub');
-  const sb=document.querySelectorAll('.stop > p:not(.stop-sub)');
-  ['s1','s2','s3','s4','s5'].forEach((k,i)=>{
-    if(st[i])st[i].innerHTML=t(k+'t');
-    if(ssub[i])ssub[i].innerHTML=t(k+'sub');
-    if(sb[i])sb[i].innerHTML=t(k+'b');
-  });
-  if(q('.about .eyebrow'))q('.about .eyebrow').innerHTML=t('aEyebrow');
-  if(q('.about h2'))q('.about h2').innerHTML=t('aH2');
-  const ap=document.querySelectorAll('.about > div > p');
-  if(ap[0])ap[0].innerHTML=t('aP1'); if(ap[1])ap[1].innerHTML=t('aP2');
-  if(q('.info .eyebrow'))q('.info .eyebrow').innerHTML=t('iEyebrow');
-  if(q('.info h2'))q('.info h2').innerHTML=t('iH2');
-  const it=document.querySelectorAll('.info-card h3'), ib=document.querySelectorAll('.info-card p');
-  ['i1','i2'].forEach((k,i)=>{if(it[i])it[i].innerHTML=t(k+'t');if(ib[i])ib[i].innerHTML=t(k+'b');});
-  if(q('.expect .eyebrow'))q('.expect .eyebrow').innerHTML=t('eEyebrow');
-  if(q('.expect h2'))q('.expect h2').innerHTML=t('eH2');
-  const ct=document.querySelectorAll('.cards .card h3'), cb=document.querySelectorAll('.cards .card p');
-  ['c1','c2','c3','c4','c5','c6'].forEach((k,i)=>{if(ct[i])ct[i].innerHTML=t(k+'t');if(cb[i])cb[i].innerHTML=t(k+'b');});
-  if(q('.org .eyebrow'))q('.org .eyebrow').innerHTML=t('oEyebrow');
-  if(q('.org h2'))q('.org h2').innerHTML=t('oH2');
-  if(q('.org p.lead'))q('.org p.lead').innerHTML=t('oLead');
-  var founders=document.querySelectorAll('.org .founder');
-  if(founders[0]){
-    founders[0].querySelector('.founder-name').innerHTML=t('oFVanessaName')||'Vanessa Santos';
-    founders[0].querySelector('.founder-role').innerHTML=t('oFVanessaRole')||'';
-  }
-  if(founders[1]){
-    founders[1].querySelector('.founder-name').innerHTML=t('oFPalomaName')||'Paloma Lataliza';
-    founders[1].querySelector('.founder-role').innerHTML=t('oFPalomaRole')||'';
-  }
-  if(founders[2]){
-    founders[2].querySelector('.founder-name').innerHTML=t('oFLindaName')||'Linda Mohamed';
-    founders[2].querySelector('.founder-role').innerHTML=t('oFLindaRole')||'';
-  }
-  if(q('.org .org-coalition-note'))q('.org .org-coalition-note').innerHTML=t('oCoalitionNote')||'';
-  if(q('.org > a.btn-sun'))q('.org > a.btn-sun').innerHTML=t('oBtn');
-  if(q('.org > div > a.btn-ghost'))q('.org > div > a.btn-ghost').innerHTML=t('oBtnAWS');
-  if(q('.allies .eyebrow'))q('.allies .eyebrow').innerHTML=t('alEyebrow');
-  if(q('.allies h2'))q('.allies h2').innerHTML=t('alH2');
-  const alp=document.querySelectorAll('.allies p.lead');
-  if(alp[0])alp[0].innerHTML=t('alP1'); if(alp[1])alp[1].innerHTML=t('alP2');
-  if(q('.allies a.btn-sun'))q('.allies a.btn-sun').innerHTML=t('alBtn');
-  if(q('.cta h2'))q('.cta h2').innerHTML=t('ctaH2');
-  if(q('.cta > p'))q('.cta > p').innerHTML=t('ctaP');
-  const triCards=document.querySelectorAll('.cta-tri .cta-card');
-  const cardKey={'speaker-interest':'1','volunteer':'2','sponsor-interest':'3'};
-  triCards.forEach(c=>{
-    const n=cardKey[c.getAttribute('data-role')]; if(!n) return;
-    const h=c.querySelector('h3'), p=c.querySelector('p'), l=c.querySelector('.cta-card-link');
-    if(h)h.innerHTML=t('ctaC'+n+'t'); if(p)p.innerHTML=t('ctaC'+n+'b'); if(l)l.innerHTML=t('ctaC'+n+'l');
-  });
-  if(q('.interest-form button[type="submit"]'))q('.interest-form button[type="submit"]').innerHTML=t('ctaBtn');
-  /* form labels + placeholders */
-  const fLbl=(id,k)=>{const n=document.querySelector('label[for="'+id+'"]');if(n){const opt=n.querySelector('.opt'); n.textContent=t(k); if(opt){n.appendChild(document.createTextNode(' ')); n.appendChild(opt);} }};
-  fLbl('if-name','fName');   const nIn=document.getElementById('if-name');  if(nIn)nIn.placeholder=t('fNamePh');
-  fLbl('if-email','fEmail'); const eIn=document.getElementById('if-email'); if(eIn)eIn.placeholder=t('fEmailPh');
-  /* multi-select role labels */
-  const rolesLbl=document.getElementById('if-roles-label');
-  if(rolesLbl){ rolesLbl.innerHTML=t('fRole')+' <span class="opt">'+t('fRoleMulti')+'</span>'; }
-  const roleMap={
-    'speaker-interest':'fRoleSpk','volunteer':'fRoleVol','organizer':'fRoleOrg','watch-party-host':'fRoleHost',
-    'promoter':'fRoleProm','ally-supporter':'fRoleAlly','sponsor-interest':'fRoleSpn','attendee-interest':'fRoleAtt'
-  };
-  document.querySelectorAll('[data-role-label]').forEach(sp=>{
-    const k=roleMap[sp.getAttribute('data-role-label')]; if(k) sp.textContent=t(k);
-  });
-  /* languages field label + Other + placeholder */
-  const langsLbl=document.getElementById('if-langs-label');
-  if(langsLbl){ langsLbl.innerHTML=t('fLangs')+' <span class="opt">'+t('fLangsSub')+'</span>'; }
-  const otherLbl=document.querySelector('[data-lang-other-label]');
-  if(otherLbl) otherLbl.textContent=t('fLangOther');
-  const otherTxt=document.getElementById('if-lang-other-text');
-  if(otherTxt) otherTxt.placeholder=t('fLangOtherPh');
-  const regLbl=document.querySelector('label[for="if-region"]');
-  if(regLbl){ regLbl.innerHTML=t('fRegion')+' <span class="opt">'+t('fRegionOpt')+'</span>'; }
-  const regIn=document.getElementById('if-region'); if(regIn)regIn.placeholder=t('fRegionPh');
-  const topicLbl=document.querySelector('label[for="if-topic"]');
-  if(topicLbl){ topicLbl.innerHTML=t('fTopic')+' <span class="opt">'+t('fTopicOpt')+'</span>'; }
-  const topicIn=document.getElementById('if-topic'); if(topicIn)topicIn.placeholder=t('fTopicPh');
-  const tzTog=document.getElementById('tz-toggle');
-  if(tzTog)tzTog.innerHTML=t('tzLabel')||tzTog.innerHTML;
-  const tzInput=document.getElementById('tz-input');
-  if(tzInput && t('tzPlaceholder'))tzInput.placeholder=t('tzPlaceholder');
-  const tzOff=document.querySelector('.tz-legend:first-child');
-  if(tzOff && t('tzOfficial'))tzOff.innerHTML='<span class="tz-swatch official"></span>'+t('tzOfficial');
-  const tzRes=document.getElementById('tz-reset'); if(tzRes && t('tzReset'))tzRes.textContent=t('tzReset');
-  /* show-up section */
-  if(q('.show-up .eyebrow'))q('.show-up .eyebrow').innerHTML=t('suEyebrow')||'How you can show up';
-  if(q('.show-up h2'))q('.show-up h2').innerHTML=t('suH2')||'Eight ways in. <em>One crew.</em>';
-  if(q('.show-up p.lead'))q('.show-up p.lead').innerHTML=t('suLead')||'';
-  var suCards=document.querySelectorAll('.show-up .su-card');
-  for(var i=0;i<suCards.length;i++){
-    var n=suCards[i].getAttribute('data-su')||(i+1);
-    var h=suCards[i].querySelector('h3'), p=suCards[i].querySelector('p');
-    if(h)h.innerHTML=t('su'+n+'t')||h.innerHTML;
-    if(p)p.innerHTML=t('su'+n+'b')||p.innerHTML;
-  }
-  var suBtn=q('.show-up > a.btn-sun'); if(suBtn)suBtn.innerHTML=t('suBtn')||suBtn.innerHTML;
-  /* speaker-only block labels */
-  var sdLbl=document.getElementById('if-session-duration-label');
-  if(sdLbl)sdLbl.innerHTML=t('fSessionDuration')+' <span class="opt">'+t('fSessionDurationOpt')+'</span>';
-  var stLbl=document.getElementById('if-session-type-label');
-  if(stLbl)stLbl.innerHTML=t('fSessionType')+' <span class="opt">'+t('fSessionTypeOpt')+'</span>';
-  var stCards=document.querySelectorAll('.st-card div');
-  var stKeys=[['fTypeTalk','fTypeTalkDesc'],['fTypePanel','fTypePanelDesc'],['fTypeWorkshop','fTypeWorkshopDesc']];
-  for(var j=0;j<stCards.length && j<3;j++){
-    var tt=t(stKeys[j][0]), dd=t(stKeys[j][1]);
-    if(tt && dd) stCards[j].innerHTML='<b>'+tt+'</b><small>'+dd+'</small>';
-  }
-  const noteLbl=document.querySelector('label[for="if-note"]');
-  if(noteLbl){ noteLbl.innerHTML=t('fNote')+' <span class="opt">'+t('fNoteOpt')+'</span>'; }
-  const noteIn=document.getElementById('if-note'); if(noteIn)noteIn.placeholder=t('fNotePh');
-  const fine=document.querySelector('.interest-form .form-fine'); if(fine)fine.textContent=t('fFine');
-  document.documentElement.lang=({en:'en',pt:'pt-BR',es:'es-419'})[l]||l;
-  if (window.__fsRender) window.__fsRender();
-}
-const sel=document.getElementById('langSel');
-if(sel){ sel.addEventListener('change',e=>{ applyLang(e.target.value); if(window.__tzRefresh) window.__tzRefresh(); }); }
-(function(){
-  var want = new URLSearchParams(location.search).get('lang') || document.documentElement.getAttribute('data-default-lang');
-  if (want && I18N[want] && want !== 'en'){ if (sel) sel.value = want; applyLang(want); }
-})();
-/* Production tip: persist choice with localStorage, works on the real site (not in preview sandboxes). */
-
-/* Every link to the form (#join) lands at the START of the form, on the Name field,
-   even when a role is pre-selected further down. The role is ticked silently. */
-function goToForm(role){
-  if (role){
-    const cb = document.querySelector('input[name="roles"][value="'+role+'"]');
-    if (cb && !cb.checked){ cb.checked = true; cb.dispatchEvent(new Event('change',{bubbles:true})); }
-  }
-  const form = document.getElementById('interest-form');
-  const name = document.getElementById('if-name');
-  if (!form) return;
-  try { form.scrollIntoView({behavior:'smooth', block:'start'}); } catch (err) { form.scrollIntoView(); }
-  if (name) setTimeout(function(){ try { name.focus({preventScroll:true}); } catch (err) { name.focus(); } }, 450);
-  try { if (history.replaceState && location.protocol.indexOf('http') === 0) history.replaceState(null, '', '#join'); } catch (err) { /* previews and sandboxes block history: the scroll already happened */ }
-}
-document.querySelectorAll('a[href="#join"]').forEach(el => {
-  el.addEventListener('click', e => { e.preventDefault(); goToForm(el.getAttribute('data-role')); });
-});
-
-/* "Other" languages text field shows only when the Other checkbox is checked */
-const otherCheck = document.getElementById('if-lang-other-check');
-const otherText = document.getElementById('if-lang-other-text');
-if (otherCheck && otherText) {
-  otherCheck.addEventListener('change', e => {
-    otherText.style.display = e.target.checked ? 'block' : 'none';
-    if (e.target.checked) setTimeout(()=>otherText.focus(), 100);
-    else otherText.value = '';
-  });
-}
-
-/* Clear the 'pick at least one role' message as soon as a role is ticked */
-document.querySelectorAll('input[name="roles"]').forEach(function(cb){ cb.addEventListener('change', function(){ var f=document.querySelector('input[name="roles"]'); if(f) f.setCustomValidity(''); }); });
-
-/* Speaker-only block (topic + duration + session type) shows only when Speaker interest is checked.
-   When shown, topic + one duration + one type are REQUIRED (native HTML5 validation). */
-(function(){
-  var speakerCb = document.querySelector('input[name="roles"][value="speaker-interest"]');
-  var block = document.getElementById('if-speaker-block');
-  if (!speakerCb || !block) return;
-  var topicEl = document.getElementById('if-topic');
-  var durationRadios = block.querySelectorAll('input[name="session_duration"]');
-  var typeRadios     = block.querySelectorAll('input[name="session_type"]');
-  function sync(){
-    var on = speakerCb.checked;
-    block.style.display = on ? 'block' : 'none';
-    if (topicEl){ if (on) topicEl.setAttribute('required','required'); else { topicEl.removeAttribute('required'); topicEl.value=''; } }
-    // For radios: HTML validates "required" on radio groups by checking if ANY radio in the group has required
-    durationRadios.forEach(function(r){ if (on) r.setAttribute('required','required'); else { r.removeAttribute('required'); r.checked=false; } });
-    typeRadios.forEach(function(r){ if (on) r.setAttribute('required','required'); else { r.removeAttribute('required'); r.checked=false; } });
-  }
-  speakerCb.addEventListener('change', sync);
-  sync();
-})();
-</script>
+    })();
+  </script>
+  <script src="script.js"></script>
+  <script src="sun.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>

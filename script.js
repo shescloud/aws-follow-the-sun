@@ -1,305 +1,495 @@
-// Force scroll to top on every load
-window.scrollTo(0, 0);
+// Start at the top on load, unless the URL points to a section
+if (!location.hash) window.scrollTo(0, 0);
 
-// Nav scroll behavior
+// ── Nav scroll behavior ───────────────────────────────────────────────────────
 var nav = document.getElementById('nav');
 function handleScroll() {
-  if (window.pageYOffset > 80) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
-  }
+  nav.classList.toggle('scrolled', window.pageYOffset > 80);
 }
 window.addEventListener('scroll', handleScroll);
 handleScroll();
 
-// Countdown — runs after DOM ready
-document.addEventListener('DOMContentLoaded', function() {
+// ── Countdown → Apr 16, 2027, 5:00 PM BRT (20:00 UTC) ─────────────────────────
+(function () {
   var eventDate = new Date('April 16, 2027 17:00:00 GMT-0300').getTime();
-
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
   function tick() {
-    var diff = eventDate - Date.now();
-    if (diff < 0) diff = 0;
-    document.getElementById('cd-days').innerHTML  = pad(Math.floor(diff / 86400000));
-    document.getElementById('cd-hours').innerHTML = pad(Math.floor((diff % 86400000) / 3600000));
-    document.getElementById('cd-mins').innerHTML  = pad(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('cd-secs').innerHTML  = pad(Math.floor((diff % 60000) / 1000));
+    var diff = Math.max(0, eventDate - Date.now());
+    document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
   }
-
   tick();
   setInterval(tick, 1000);
-});
+})();
 
-// ── i18n ──────────────────────────────────────────────────────────────────────
-var translations = {
-  en: {
-    nav_about: 'About', nav_home: 'Home', nav_info: 'Event Info', nav_expect: 'What to Expect', nav_organizers: 'Organizers',
-    about_title: 'About the <strong>Event</strong>',
-    about_p1: '<strong>AWS Follow the Sun</strong> is a 24-hour online marathon that follows the movement of the sun around the globe. As the day advances across each time zone, an <strong>AWS Hero</strong> takes the stage — bringing her experience, her story, and her technical expertise.',
-    about_p2: 'The event is organized <strong>by women, for women</strong>. Our goal is to show that technology is a space for everyone, celebrate female references in the AWS Community, and inspire the next generation of cloud leaders.',
-    about_p3: 'Talks, workshops, panels, and networking moments — all free and accessible from anywhere in the world.',
-    expect_title: 'An experience built <strong>for you</strong>',
-    expect_1_title: 'Inspiration', expect_1_desc: 'Find inspiration in the stories of women who faced challenges and achieved success in the cloud world.',
-    expect_2_title: 'Global Reach', expect_2_desc: 'Speakers from every continent, following the sun around the world — a truly global community event.',
-    expect_3_title: 'Networking', expect_3_desc: 'Connect with professionals, exchange ideas, and build relationships that can open new career opportunities.',
-    expect_4_title: 'Content for All Levels', expect_4_desc: 'Sessions for beginners, intermediate, and advanced practitioners — there is something for everyone.',
-    expect_5_title: 'Safe Space', expect_5_desc: 'A welcoming and inclusive environment where every woman feels seen, valued, and empowered.',
-    expect_6_title: 'Free Access', expect_6_desc: 'No barriers. All 24 hours of content, recordings, and community access — completely free.',
-    org_title: 'Organized by <strong>AWS Heroes</strong>',
-    org_desc: 'AWS Heroes are recognized by Amazon Web Services for their exceptional contributions to the AWS community. This event is entirely organized by AWS Heroes from around the world — women who build, teach, and inspire every day.',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'The AWS Heroes program recognizes a select group of AWS experts who make extraordinary contributions to the community through content creation, open source projects, events, and mentorship. Follow the Sun is proudly organized by these remarkable women.',
-    org_badge_p2: 'Speaker and organizer announcements coming soon. Stay tuned.',
-    std_label: 'Save the Date', std_sub: '100% Online · Free · 24 Hours', std_btn: 'Add to Calendar',
-    std_title: 'Event <strong>Information</strong>',
-    std_date_title: 'Date & Time', std_date_desc: 'April 16, 2027<br>Starts at 17:00 BRT<br>24 hours non-stop',
-    std_location_title: 'Location', std_location_desc: '100% Online<br>Free access from anywhere<br>in the world',
-    std_register_title: 'Registration', std_register_desc: 'Registration opens soon.<br>Sign up to be notified<br>when tickets are available.', std_register_btn: 'Notify Me',
-    std_cfp_title: 'Call for Speakers', std_cfp_desc: 'Are you an AWS Hero?<br>We want to hear your story.<br>Applications opening soon.', std_cfp_btn: 'Get in Touch',
-    footer_desc: 'A 24-hour online marathon organized by AWS Heroes to empower women in technology.'
-  },
-  pt: {
-    nav_about: 'Sobre', nav_home: 'Início', nav_info: 'Informações', nav_expect: 'O que Esperar', nav_organizers: 'Organizadoras',
-    about_title: 'Sobre o <strong>Evento</strong>',
-    about_p1: '<strong>AWS Follow the Sun</strong> é uma maratona online de 24 horas que acompanha o movimento do sol ao redor do globo. À medida que o dia avança em cada fuso horário, uma <strong>AWS Hero</strong> assume o palco — trazendo sua experiência, sua história e seu conhecimento técnico.',
-    about_p2: 'O evento é organizado <strong>por mulheres, para mulheres</strong>. Nosso objetivo é mostrar que a tecnologia é um espaço para todas, celebrar as referências femininas na AWS Community e inspirar a próxima geração de líderes em cloud.',
-    about_p3: 'Palestras, workshops, painéis e momentos de networking — tudo gratuito e acessível de qualquer lugar do mundo.',
-    expect_title: 'Uma experiência feita <strong>para você</strong>',
-    expect_1_title: 'Inspiração', expect_1_desc: 'Encontre inspiração nas histórias de mulheres que enfrentaram desafios e alcançaram sucesso no mundo da cloud.',
-    expect_2_title: 'Alcance Global', expect_2_desc: 'Speakers de todos os continentes, seguindo o sol ao redor do mundo — um evento verdadeiramente global.',
-    expect_3_title: 'Networking', expect_3_desc: 'Conecte-se com profissionais, troque ideias e construa relacionamentos que podem abrir novas oportunidades de carreira.',
-    expect_4_title: 'Conteúdo para Todos os Níveis', expect_4_desc: 'Sessões para iniciantes, intermediários e avançados — há algo para todas.',
-    expect_5_title: 'Espaço Seguro', expect_5_desc: 'Um ambiente acolhedor e inclusivo onde toda mulher se sente vista, valorizada e empoderada.',
-    expect_6_title: 'Acesso Gratuito', expect_6_desc: 'Sem barreiras. Todas as 24 horas de conteúdo, gravações e acesso à comunidade — completamente gratuito.',
-    org_title: 'Organizado pelas <strong>AWS Heroes</strong>',
-    org_desc: 'As AWS Heroes são reconhecidas pela Amazon Web Services por suas contribuições excepcionais à comunidade AWS. Este evento é inteiramente organizado por AWS Heroes de todo o mundo — mulheres que constroem, ensinam e inspiram todos os dias.',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'O programa AWS Heroes reconhece um grupo seleto de especialistas AWS que fazem contribuições extraordinárias à comunidade por meio de criação de conteúdo, projetos open source, eventos e mentoria. O Follow the Sun é orgulhosamente organizado por essas mulheres incríveis.',
-    org_badge_p2: 'Anúncios de speakers e organizadoras em breve. Fique ligada.',
-    std_label: 'Save the Date', std_sub: '100% Online · Gratuito · 24 Horas', std_btn: 'Adicionar ao Calendário',
-    std_title: 'Informações do <strong>Evento</strong>',
-    std_date_title: 'Data & Hora', std_date_desc: '16 de abril de 2027<br>Início às 17:00 BRT<br>24 horas ininterruptas',
-    std_location_title: 'Local', std_location_desc: '100% Online<br>Acesso gratuito de qualquer<br>lugar do mundo',
-    std_register_title: 'Inscrições', std_register_desc: 'Inscrições em breve.<br>Cadastre-se para ser notificada<br>quando as vagas abrirem.', std_register_btn: 'Me Avise',
-    std_cfp_title: 'Chamada de Palestrantes', std_cfp_desc: 'Você é uma AWS Hero?<br>Queremos ouvir sua história.<br>Inscrições em breve.', std_cfp_btn: 'Entre em Contato',
-    footer_desc: 'Uma maratona online de 24 horas organizada pelas AWS Heroes para empoderar mulheres na tecnologia.'
-  },
-  es: {
-    nav_about: 'Acerca de', nav_home: 'Inicio', nav_info: 'Info del Evento', nav_expect: 'Qué Esperar', nav_organizers: 'Organizadoras',
-    about_title: 'Acerca del <strong>Evento</strong>',
-    about_p1: '<strong>AWS Follow the Sun</strong> es una maratón en línea de 24 horas que sigue el movimiento del sol alrededor del globo. A medida que el día avanza en cada zona horaria, una <strong>AWS Hero</strong> toma el escenario — trayendo su experiencia, su historia y su conocimiento técnico.',
-    about_p2: 'El evento está organizado <strong>por mujeres, para mujeres</strong>. Nuestro objetivo es mostrar que la tecnología es un espacio para todas, celebrar las referencias femeninas en la AWS Community e inspirar a la próxima generación de líderes en la nube.',
-    about_p3: 'Charlas, talleres, paneles y momentos de networking — todo gratuito y accesible desde cualquier lugar del mundo.',
-    expect_title: 'Una experiencia creada <strong>para ti</strong>',
-    expect_1_title: 'Inspiración', expect_1_desc: 'Encuentra inspiración en las historias de mujeres que enfrentaron desafíos y lograron el éxito en el mundo de la nube.',
-    expect_2_title: 'Alcance Global', expect_2_desc: 'Speakers de todos los continentes, siguiendo el sol alrededor del mundo — un evento verdaderamente global.',
-    expect_3_title: 'Networking', expect_3_desc: 'Conéctate con profesionales, intercambia ideas y construye relaciones que pueden abrir nuevas oportunidades de carrera.',
-    expect_4_title: 'Contenido para Todos los Niveles', expect_4_desc: 'Sesiones para principiantes, intermedios y avanzados — hay algo para todas.',
-    expect_5_title: 'Espacio Seguro', expect_5_desc: 'Un entorno acogedor e inclusivo donde cada mujer se siente vista, valorada y empoderada.',
-    expect_6_title: 'Acceso Gratuito', expect_6_desc: 'Sin barreras. Las 24 horas de contenido, grabaciones y acceso a la comunidad — completamente gratis.',
-    org_title: 'Organizado por las <strong>AWS Heroes</strong>',
-    org_desc: 'Las AWS Heroes son reconocidas por Amazon Web Services por sus contribuciones excepcionales a la comunidad AWS. Este evento está íntegramente organizado por AWS Heroes de todo el mundo — mujeres que construyen, enseñan e inspiran cada día.',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'El programa AWS Heroes reconoce a un grupo selecto de expertas en AWS que hacen contribuciones extraordinarias a la comunidad a través de la creación de contenido, proyectos de código abierto, eventos y mentoría. Follow the Sun está orgullosamente organizado por estas mujeres extraordinarias.',
-    org_badge_p2: 'Anuncios de speakers y organizadoras próximamente. Mantente atenta.',
-    std_label: 'Reserva la Fecha', std_sub: '100% Online · Gratis · 24 Horas', std_btn: 'Agregar al Calendario',
-    std_title: 'Información del <strong>Evento</strong>',
-    std_date_title: 'Fecha y Hora', std_date_desc: '16 de abril de 2027<br>Comienza a las 17:00 BRT<br>24 horas sin parar',
-    std_location_title: 'Lugar', std_location_desc: '100% Online<br>Acceso gratuito desde cualquier<br>lugar del mundo',
-    std_register_title: 'Inscripción', std_register_desc: 'Las inscripciones abren pronto.<br>Regístrate para ser notificada<br>cuando estén disponibles.', std_register_btn: 'Notifícame',
-    std_cfp_title: 'Convocatoria de Speakers', std_cfp_desc: '¿Eres una AWS Hero?<br>Queremos escuchar tu historia.<br>Solicitudes abriendo pronto.', std_cfp_btn: 'Contáctanos',
-    footer_desc: 'Una maratón en línea de 24 horas organizada por AWS Heroes para empoderar a las mujeres en tecnología.'
-  },
-  de: {
-    nav_about: 'Über uns', nav_home: 'Startseite', nav_info: 'Event-Infos', nav_expect: 'Was erwartet Sie', nav_organizers: 'Organisatorinnen',
-    about_title: 'Über das <strong>Event</strong>',
-    about_p1: '<strong>AWS Follow the Sun</strong> ist ein 24-stündiger Online-Marathon, der der Bewegung der Sonne um den Globus folgt. Wenn der Tag in jeder Zeitzone voranschreitet, betritt eine <strong>AWS Hero</strong> die Bühne — mit ihrer Erfahrung, ihrer Geschichte und ihrem technischen Wissen.',
-    about_p2: 'Das Event wird <strong>von Frauen, für Frauen</strong> organisiert. Unser Ziel ist es zu zeigen, dass Technologie ein Raum für alle ist, weibliche Vorbilder in der AWS Community zu feiern und die nächste Generation von Cloud-Führungskräften zu inspirieren.',
-    about_p3: 'Vorträge, Workshops, Panels und Networking-Momente — alles kostenlos und von überall auf der Welt zugänglich.',
-    expect_title: 'Ein Erlebnis <strong>für Sie</strong>',
-    expect_1_title: 'Inspiration', expect_1_desc: 'Finden Sie Inspiration in den Geschichten von Frauen, die Herausforderungen gemeistert und Erfolg in der Cloud-Welt erreicht haben.',
-    expect_2_title: 'Globale Reichweite', expect_2_desc: 'Sprecherinnen von allen Kontinenten, die der Sonne um die Welt folgen — ein wirklich globales Community-Event.',
-    expect_3_title: 'Networking', expect_3_desc: 'Vernetzen Sie sich mit Fachleuten, tauschen Sie Ideen aus und bauen Sie Beziehungen auf, die neue Karrieremöglichkeiten eröffnen können.',
-    expect_4_title: 'Inhalte für alle Niveaus', expect_4_desc: 'Sitzungen für Anfänger, Fortgeschrittene und Experten — für jede ist etwas dabei.',
-    expect_5_title: 'Sicherer Raum', expect_5_desc: 'Eine einladende und inklusive Umgebung, in der sich jede Frau gesehen, wertgeschätzt und gestärkt fühlt.',
-    expect_6_title: 'Kostenloser Zugang', expect_6_desc: 'Keine Barrieren. Alle 24 Stunden Inhalt, Aufzeichnungen und Community-Zugang — völlig kostenlos.',
-    org_title: 'Organisiert von den <strong>AWS Heroes</strong>',
-    org_desc: 'AWS Heroes werden von Amazon Web Services für ihre außergewöhnlichen Beiträge zur AWS Community anerkannt. Dieses Event wird vollständig von AWS Heroes aus aller Welt organisiert — Frauen, die täglich aufbauen, lehren und inspirieren.',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'Das AWS Heroes-Programm erkennt eine ausgewählte Gruppe von AWS-Expertinnen an, die außergewöhnliche Beiträge zur Community leisten — durch Content-Erstellung, Open-Source-Projekte, Events und Mentoring. Follow the Sun wird stolz von diesen bemerkenswerten Frauen organisiert.',
-    org_badge_p2: 'Ankündigungen zu Sprecherinnen und Organisatorinnen folgen in Kürze.',
-    std_label: 'Datum vormerken', std_sub: '100% Online · Kostenlos · 24 Stunden', std_btn: 'Zum Kalender hinzufügen',
-    std_title: 'Event-<strong>Informationen</strong>',
-    std_date_title: 'Datum & Uhrzeit', std_date_desc: '16. April 2027<br>Beginn um 17:00 BRT<br>24 Stunden non-stop',
-    std_location_title: 'Ort', std_location_desc: '100% Online<br>Kostenloser Zugang von überall<br>auf der Welt',
-    std_register_title: 'Anmeldung', std_register_desc: 'Anmeldung öffnet bald.<br>Registrieren Sie sich, um benachrichtigt<br>zu werden.', std_register_btn: 'Benachrichtigen',
-    std_cfp_title: 'Call for Speakers', std_cfp_desc: 'Sind Sie eine AWS Hero?<br>Wir möchten Ihre Geschichte hören.<br>Bewerbungen öffnen bald.', std_cfp_btn: 'Kontakt aufnehmen',
-    footer_desc: 'Ein 24-stündiger Online-Marathon, organisiert von AWS Heroes, um Frauen in der Technologie zu stärken.'
-  },
-  fr: {
-    nav_about: 'À propos', nav_home: 'Accueil', nav_info: "Infos sur l'Événement", nav_expect: "À quoi s'attendre", nav_organizers: 'Organisatrices',
-    about_title: "À propos de l'<strong>Événement</strong>",
-    about_p1: "<strong>AWS Follow the Sun</strong> est un marathon en ligne de 24 heures qui suit le mouvement du soleil autour du globe. Au fur et à mesure que la journée avance dans chaque fuseau horaire, une <strong>AWS Hero</strong> prend la scène — apportant son expérience, son histoire et son expertise technique.",
-    about_p2: "L'événement est organisé <strong>par des femmes, pour des femmes</strong>. Notre objectif est de montrer que la technologie est un espace pour toutes, de célébrer les références féminines dans la AWS Community et d'inspirer la prochaine génération de leaders dans le cloud.",
-    about_p3: "Conférences, ateliers, panels et moments de networking — tout gratuit et accessible depuis n'importe où dans le monde.",
-    expect_title: 'Une expérience créée <strong>pour vous</strong>',
-    expect_1_title: 'Inspiration', expect_1_desc: "Trouvez l'inspiration dans les histoires de femmes qui ont relevé des défis et réussi dans le monde du cloud.",
-    expect_2_title: 'Portée Mondiale', expect_2_desc: 'Des intervenantes de tous les continents, suivant le soleil autour du monde — un événement communautaire véritablement mondial.',
-    expect_3_title: 'Networking', expect_3_desc: 'Connectez-vous avec des professionnels, échangez des idées et construisez des relations qui peuvent ouvrir de nouvelles opportunités de carrière.',
-    expect_4_title: 'Contenu pour Tous les Niveaux', expect_4_desc: 'Des sessions pour débutants, intermédiaires et experts — il y en a pour toutes.',
-    expect_5_title: 'Espace Sûr', expect_5_desc: 'Un environnement accueillant et inclusif où chaque femme se sent vue, valorisée et autonomisée.',
-    expect_6_title: 'Accès Gratuit', expect_6_desc: "Sans barrières. Les 24 heures de contenu, les enregistrements et l'accès à la communauté — entièrement gratuits.",
-    org_title: 'Organisé par les <strong>AWS Heroes</strong>',
-    org_desc: 'Les AWS Heroes sont reconnues par Amazon Web Services pour leurs contributions exceptionnelles à la communauté AWS. Cet événement est entièrement organisé par des AWS Heroes du monde entier — des femmes qui construisent, enseignent et inspirent chaque jour.',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: "Le programme AWS Heroes reconnaît un groupe sélect d'expertes AWS qui apportent des contributions extraordinaires à la communauté par la création de contenu, des projets open source, des événements et du mentorat. Follow the Sun est fièrement organisé par ces femmes remarquables.",
-    org_badge_p2: "Les annonces des intervenantes et organisatrices arrivent bientôt. Restez à l'écoute.",
-    std_label: 'Retenez la Date', std_sub: '100% En ligne · Gratuit · 24 Heures', std_btn: 'Ajouter au Calendrier',
-    std_title: "Informations sur l'<strong>Événement</strong>",
-    std_date_title: 'Date & Heure', std_date_desc: '16 avril 2027<br>Début à 17:00 BRT<br>24 heures non-stop',
-    std_location_title: 'Lieu', std_location_desc: '100% En ligne<br>Accès gratuit depuis n\'importe<br>où dans le monde',
-    std_register_title: 'Inscription', std_register_desc: 'Les inscriptions ouvrent bientôt.<br>Inscrivez-vous pour être notifiée<br>dès que les places sont disponibles.', std_register_btn: 'Me notifier',
-    std_cfp_title: 'Appel à Intervenantes', std_cfp_desc: 'Êtes-vous une AWS Hero?<br>Nous voulons entendre votre histoire.<br>Candidatures bientôt disponibles.', std_cfp_btn: 'Nous contacter',
-    footer_desc: 'Un marathon en ligne de 24 heures organisé par les AWS Heroes pour autonomiser les femmes dans la technologie.'
-  },
-  zh: {
-    nav_about: '关于', nav_expect: '期待什么', nav_organizers: '组织者',
-    about_title: '关于<strong>活动</strong>',
-    about_p1: '<strong>AWS Follow the Sun</strong> 是一场24小时的在线马拉松，跟随太阳在全球的运动。随着每个时区的白天推进，一位 <strong>AWS Hero</strong> 登上舞台——带来她的经验、故事和技术专长。',
-    about_p2: '本活动由<strong>女性为女性</strong>组织。我们的目标是展示技术是所有人的空间，庆祝AWS社区中的女性榜样，并激励下一代云计算领导者。',
-    about_p3: '演讲、工作坊、小组讨论和网络交流——全部免费，可从世界任何地方参与。',
-    expect_title: '为<strong>您</strong>打造的体验',
-    expect_1_title: '灵感', expect_1_desc: '从那些面对挑战并在云计算领域取得成功的女性故事中找到灵感。',
-    expect_2_title: '全球覆盖', expect_2_desc: '来自各大洲的演讲者，跟随太阳环游世界——真正的全球社区活动。',
-    expect_3_title: '网络交流', expect_3_desc: '与专业人士建立联系，交流想法，建立可能开启新职业机会的关系。',
-    expect_4_title: '适合所有级别的内容', expect_4_desc: '面向初学者、中级和高级从业者的会议——每个人都能找到适合自己的内容。',
-    expect_5_title: '安全空间', expect_5_desc: '一个温馨包容的环境，让每位女性都感到被看见、被重视和被赋权。',
-    expect_6_title: '免费访问', expect_6_desc: '没有障碍。全部24小时内容、录像和社区访问——完全免费。',
-    org_title: '由 <strong>AWS Heroes</strong> 组织',
-    org_desc: 'AWS Heroes 因其对AWS社区的杰出贡献而获得亚马逊网络服务的认可。本活动完全由来自世界各地的AWS Heroes组织——这些女性每天都在构建、教导和激励他人。',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'AWS Heroes计划认可一批精选的AWS专家，她们通过内容创作、开源项目、活动和指导为社区做出非凡贡献。Follow the Sun由这些杰出女性自豪地组织。',
-    org_badge_p2: '演讲者和组织者公告即将发布，敬请关注。',
-    std_label: '记住日期', std_sub: '100% 在线 · 免费 · 24小时', std_btn: '添加到日历',
-    std_title: '活动<strong>信息</strong>',
-    std_date_title: '日期和时间', std_date_desc: '2027年4月16日<br>17:00 BRT 开始<br>24小时不间断',
-    std_location_title: '地点', std_location_desc: '100% 在线<br>可从世界任何地方<br>免费参与',
-    std_register_title: '报名注册', std_register_desc: '报名即将开放。<br>立即注册，第一时间<br>获得通知。', std_register_btn: '通知我',
-    std_cfp_title: '演讲者招募', std_cfp_desc: '您是AWS Hero吗？<br>我们想听您的故事。<br>申请即将开放。', std_cfp_btn: '联系我们',
-    footer_desc: '由AWS Heroes组织的24小时在线马拉松，旨在赋权科技领域的女性。'
-  },
-  ja: {
-    nav_about: 'について', nav_expect: '期待できること', nav_organizers: '主催者',
-    about_title: '<strong>イベント</strong>について',
-    about_p1: '<strong>AWS Follow the Sun</strong> は、地球上の太陽の動きに沿った24時間のオンラインマラソンです。各タイムゾーンで日が進むにつれ、<strong>AWS Hero</strong> がステージに立ち、彼女の経験、ストーリー、技術的な専門知識を披露します。',
-    about_p2: 'このイベントは<strong>女性によって、女性のために</strong>組織されています。テクノロジーがすべての人のための空間であることを示し、AWSコミュニティにおける女性のロールモデルを称え、次世代のクラウドリーダーを鼓舞することが私たちの目標です。',
-    about_p3: 'トーク、ワークショップ、パネル、ネットワーキングの機会——すべて無料で、世界中どこからでもアクセス可能です。',
-    expect_title: '<strong>あなた</strong>のために作られた体験',
-    expect_1_title: 'インスピレーション', expect_1_desc: 'クラウドの世界で課題を乗り越え成功を収めた女性たちのストーリーからインスピレーションを見つけてください。',
-    expect_2_title: 'グローバルなリーチ', expect_2_desc: '全大陸からのスピーカーが太陽を追って世界を巡る——真にグローバルなコミュニティイベント。',
-    expect_3_title: 'ネットワーキング', expect_3_desc: 'プロフェッショナルとつながり、アイデアを交換し、新しいキャリアの機会を開く関係を築きましょう。',
-    expect_4_title: 'すべてのレベルに対応したコンテンツ', expect_4_desc: '初心者、中級者、上級者向けのセッション——誰にでも何かがあります。',
-    expect_5_title: '安全な空間', expect_5_desc: 'すべての女性が見られ、大切にされ、力を与えられると感じる、温かく包括的な環境。',
-    expect_6_title: '無料アクセス', expect_6_desc: '障壁なし。24時間のコンテンツ、録画、コミュニティアクセスすべて——完全無料。',
-    org_title: '<strong>AWS Heroes</strong> が主催',
-    org_desc: 'AWS Heroesは、AWSコミュニティへの卓越した貢献が認められ、Amazon Web Servicesから表彰されています。このイベントは、世界中のAWS Heroesによって完全に組織されています——毎日構築し、教え、インスパイアする女性たちです。',
-    org_badge_title: 'AWS Heroes',
-    org_badge_p1: 'AWS Heroesプログラムは、コンテンツ作成、オープンソースプロジェクト、イベント、メンタリングを通じてコミュニティに非凡な貢献をするAWS専門家の精鋭グループを表彰します。Follow the Sunはこれらの素晴らしい女性たちによって誇りを持って組織されています。',
-    org_badge_p2: 'スピーカーと主催者の発表は近日公開予定です。お楽しみに。',
-    std_label: '日程を記録', std_sub: '100% オンライン · 無料 · 24時間', std_btn: 'カレンダーに追加',
-    std_title: 'イベント<strong>情報</strong>',
-    std_date_title: '日時', std_date_desc: '2027年4月16日<br>17:00 BRT 開始<br>24時間ノンストップ',
-    std_location_title: '場所', std_location_desc: '100% オンライン<br>世界中どこからでも<br>無料でアクセス可能',
-    std_register_title: '参加登録', std_register_desc: '登録は近日開始予定。<br>チケットが利用可能になったら<br>通知を受け取る。', std_register_btn: '通知を受け取る',
-    std_cfp_title: 'スピーカー募集', std_cfp_desc: 'AWS Heroですか？<br>あなたのストーリーを聞かせてください。<br>応募は近日開始予定。', std_cfp_btn: 'お問い合わせ',
-    footer_desc: 'テクノロジー分野の女性を支援するためにAWS Heroesが主催する24時間オンラインマラソン。'
-  }
-};
+// ── i18n (dictionary lives in i18n.js; missing keys fall back to EN) ──────────
+window.__lang = 'en';
+var HTML_LANG = { en: 'en', pt: 'pt-BR', es: 'es-419' };
 
-var langLabels = { en:'🇺🇸 EN', pt:'🇧🇷 PT', es:'🇪🇸 ES', de:'🇩🇪 DE', fr:'🇫🇷 FR', zh:'🇨🇳 中文', ja:'🇯🇵 日本語' };
-var currentLang = 'en';
+function applyLang(l) {
+  var T = I18N[l] || I18N.en, E = I18N.en;
+  function t(k) { return T[k] !== undefined ? T[k] : E[k]; }
+  window.__lang = l;
+  window.__i18n = t;
+  document.documentElement.lang = HTML_LANG[l] || l;
+  document.getElementById('langCurrent').textContent = l.toUpperCase();
 
-function applyLang(lang) {
-  var t = translations[lang];
-  if (!t) return;
-  currentLang = lang;
-  var label = langLabels[lang];
-  document.getElementById('langCurrent').textContent = label;
-  var mob = document.getElementById('langCurrentMobile');
-  if (mob) mob.textContent = label;
-  document.querySelectorAll('[data-i18n]').forEach(function(el) {
-    var key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) el.innerHTML = t[key];
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var v = t(el.getAttribute('data-i18n'));
+    if (v !== undefined) el.innerHTML = v;
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+    var v = t(el.getAttribute('data-i18n-ph'));
+    if (v !== undefined) el.placeholder = v;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    var v = t(el.getAttribute('data-i18n-aria'));
+    if (v !== undefined) el.setAttribute('aria-label', v);
+  });
+
+  var legMine = document.getElementById('tz-status-city');
+  if (legMine && window.__tzCity) legMine.textContent = t('tzMineIn').replace('{city}', window.__tzCity);
+  if (window.__tzRefresh) window.__tzRefresh();
+  if (window.__fsRender) window.__fsRender();
 }
 
-// Desktop lang switcher
-var langBtn      = document.getElementById('langBtn');
+var langBtn = document.getElementById('langBtn');
 var langDropdown = document.getElementById('langDropdown');
 
-langBtn.addEventListener('click', function(e) {
+langBtn.addEventListener('click', function (e) {
   e.stopPropagation();
   langDropdown.classList.toggle('open');
   langBtn.setAttribute('aria-expanded', langDropdown.classList.contains('open'));
 });
-
-document.addEventListener('click', function() {
-  langDropdown.classList.remove('open');
-  langBtn.setAttribute('aria-expanded', 'false');
-  var mobDrop = document.getElementById('langDropdownMobile');
-  if (mobDrop) { mobDrop.classList.remove('open'); }
-});
-
-langDropdown.querySelectorAll('button[data-lang]').forEach(function(btn) {
-  btn.addEventListener('click', function() {
+langDropdown.querySelectorAll('button[data-lang]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
     applyLang(btn.getAttribute('data-lang'));
     langDropdown.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
   });
 });
 
-// Mobile lang switcher
-var langBtnMobile = document.getElementById('langBtnMobile');
-var langDropdownMobile = document.getElementById('langDropdownMobile');
+(function () {
+  var want = new URLSearchParams(location.search).get('lang');
+  if (want && I18N[want] && want !== 'en') applyLang(want);
+})();
 
-if (langBtnMobile) {
-  langBtnMobile.addEventListener('click', function(e) {
-    e.stopPropagation();
-    langDropdownMobile.classList.toggle('open');
-    langBtnMobile.setAttribute('aria-expanded', langDropdownMobile.classList.contains('open'));
-  });
-  langDropdownMobile.querySelectorAll('button[data-lang]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      applyLang(btn.getAttribute('data-lang'));
-      langDropdownMobile.classList.remove('open');
-    });
-  });
-}
-
-// Hamburger
+// ── Mobile menu ───────────────────────────────────────────────────────────────
 var hamburger  = document.getElementById('hamburger');
 var mobileMenu = document.getElementById('mobileMenu');
 
-hamburger.addEventListener('click', function(e) {
+function setMenu(open) {
+  mobileMenu.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+  mobileMenu.setAttribute('aria-hidden', !open);
+}
+hamburger.addEventListener('click', function (e) {
   e.stopPropagation();
-  var isOpen = mobileMenu.classList.toggle('open');
-  hamburger.setAttribute('aria-expanded', isOpen);
-  mobileMenu.setAttribute('aria-hidden', !isOpen);
+  setMenu(!mobileMenu.classList.contains('open'));
+});
+mobileMenu.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () { setMenu(false); });
 });
 
-// Close mobile menu when a link is clicked
-mobileMenu.querySelectorAll('a').forEach(function(link) {
-  link.addEventListener('click', function() {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    mobileMenu.setAttribute('aria-hidden', 'true');
+// Close any open menu on outside click
+document.addEventListener('click', function () {
+  setMenu(false);
+  langDropdown.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+});
+
+/* ===== Timezone picker: autocomplete over all IANA timezones (timeanddate.com style) ===== */
+/* Uses Intl.supportedValuesOf('timeZone') to list every IANA zone the browser knows (~430).
+ * The user types a city, we filter by the city name inside the zone id, and on pick we
+ * recompute each stop's UTC window to the viewer's local clock + weekday. */
+(function setupTzPicker(){
+  var input = document.getElementById('tz-input');
+  var list  = document.getElementById('tz-suggest');
+  var clear = document.getElementById('tz-clear');
+  var toggle = document.getElementById('tz-toggle');
+  var panel  = document.getElementById('tz-panel');
+  var status = document.getElementById('tz-status');
+  var statusCity = document.getElementById('tz-status-city');
+  var reset  = document.getElementById('tz-reset');
+  var currentCity = '', currentTz = '';
+  function I(k, fb){ return (window.__i18n && window.__i18n(k)) || fb; }
+  function LOC(){ return ({pt:'pt-BR', es:'es-419'})[window.__lang] || 'en-US'; }
+  function fold(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+  window.__tzRefresh = function(){ if (currentTz){ window.__tzCity = currentCity; applyTz(currentTz); } };
+  if (!input || !list) return;
+  if (toggle && panel){
+    toggle.addEventListener('click', function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) setTimeout(function(){ input.focus(); }, 50);
+    });
+  }
+
+  // Build list: [{tz:'America/Sao_Paulo', city:'Sao Paulo', region:'America'}]
+  var zones = [];
+  try { zones = Intl.supportedValuesOf('timeZone'); } catch(e){ zones = []; }
+  var CITIES = zones.map(function(z){
+    var parts = z.split('/');
+    var city = parts[parts.length-1].replace(/_/g,' ');
+    return { tz: z, city: city, region: parts[0] };
+  }).sort(function(a,b){ return a.city.localeCompare(b.city); });
+
+  // Localized / common city names that are not IANA zone names (accent-insensitive search)
+  var ALIASES = [
+    ['São Paulo','America/Sao_Paulo'],['Rio de Janeiro','America/Sao_Paulo'],['Brasília','America/Sao_Paulo'],['Belo Horizonte','America/Sao_Paulo'],
+    ['Curitiba','America/Sao_Paulo'],['Porto Alegre','America/Sao_Paulo'],['Salvador','America/Bahia'],['Belém','America/Belem'],
+    ['Nova York','America/New_York'],['Nueva York','America/New_York'],['San Francisco','America/Los_Angeles'],['Seattle','America/Los_Angeles'],
+    ['Cidade do México','America/Mexico_City'],['Ciudad de México','America/Mexico_City'],['Guadalajara','America/Mexico_City'],['Monterrey','America/Monterrey'],
+    ['Medellín','America/Bogota'],['Cali','America/Bogota'],['Quito','America/Guayaquil'],['San José','America/Costa_Rica'],
+    ['Londres','Europe/London'],['Lisboa','Europe/Lisbon'],['Berlim','Europe/Berlin'],['Berlín','Europe/Berlin'],['Barcelona','Europe/Madrid'],
+    ['Joanesburgo','Africa/Johannesburg'],['Johannesburgo','Africa/Johannesburg'],['Cidade do Cabo','Africa/Johannesburg'],['Ciudad del Cabo','Africa/Johannesburg'],
+    ['Bengaluru','Asia/Kolkata'],['Bangalore','Asia/Kolkata'],['Mumbai','Asia/Kolkata'],['Delhi','Asia/Kolkata'],
+    ['Tóquio','Asia/Tokyo'],['Tokio','Asia/Tokyo'],['Pequim','Asia/Shanghai'],['Pekín','Asia/Shanghai'],['Beijing','Asia/Shanghai'],['Seul','Asia/Seoul'],['Seúl','Asia/Seoul'],
+    ['Cingapura','Asia/Singapore'],['Singapur','Asia/Singapore'],['Melbourne','Australia/Melbourne']
+  ];
+  ALIASES.slice().reverse().forEach(function(a){ CITIES.unshift({tz:a[1], city:a[0], region:a[1].split('/')[0]}); });
+
+  // Reference date for the opening: April 16, 2027 at 20:00 UTC
+  var refDate = new Date(Date.UTC(2027, 3, 16, 20, 0, 0));
+  function parseHHMM(s){ var p = s.split(':'); return [parseInt(p[0],10), parseInt(p[1]||'0',10)]; }
+  function utcDateFor(startStr, endStr){
+    var sh = parseHHMM(startStr), eh = parseHHMM(endStr);
+    var startOffsetH = (sh[0] - 20 + 24) % 24;
+    var endOffsetH;
+    if (eh[0] < sh[0]) endOffsetH = startOffsetH + (24 - sh[0] + eh[0]);
+    else endOffsetH = startOffsetH + (eh[0] - sh[0]);
+    var start = new Date(refDate.getTime() + startOffsetH*3600000 + sh[1]*60000);
+    var end   = new Date(refDate.getTime() + endOffsetH  *3600000 + eh[1]*60000);
+    return [start, end];
+  }
+  function fmt(d, tz){
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        hour:'numeric', minute:'2-digit', weekday:'short',
+        timeZone: tz, timeZoneName:'short'
+      }).format(d);
+    } catch(e){ return ''; }
+  }
+  function fmtShort(d, tz){
+    try { return new Intl.DateTimeFormat(LOC(),{weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:(window.__lang==='pt'||window.__lang==='es')?'h23':'h12',timeZone:tz}).format(d).replace(',', ''); }
+    catch(e){ return ''; }
+  }
+  function tzAbbr(d, tz){
+    try {
+      var p = new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(d);
+      var n = p.filter(function(x){ return x.type==='timeZoneName'; })[0];
+      return n ? n.value : '';
+    } catch(e){ return ''; }
+  }
+  function applyTz(tz){
+    document.querySelectorAll('.stop .your-time').forEach(function(n){ n.remove(); });
+    if (!tz){ if (status) status.hidden = true; return; }
+    if (status){ status.hidden = false; statusCity.textContent = I('tzMineIn','Your time in {city}').replace('{city}', currentCity); }
+    document.querySelectorAll('.stop .local-time').forEach(function(el){
+      var s = el.getAttribute('data-utc-start');
+      var e = el.getAttribute('data-utc-end');
+      if (!s || !e) return;
+      var se = utcDateFor(s, e);
+      var chip = document.createElement('span');
+      chip.className = 'your-time';
+      var city = document.createElement('span');
+      city.className = 'yt-city';
+      city.textContent = I('tzChip','Your time · {city}').replace('{city}', currentCity) + (tzAbbr(se[0], tz) ? ' (' + tzAbbr(se[0], tz) + ')' : '');
+      chip.appendChild(city);
+      chip.appendChild(document.createTextNode(fmtShort(se[0], tz) + ' → ' + fmtShort(se[1], tz)));
+      el.parentNode.appendChild(chip);
+    });
+  }
+  function renderSuggest(matches){
+    list.innerHTML = '';
+    if (!matches.length){ list.hidden = true; return; }
+    matches.slice(0, 20).forEach(function(c, i){
+      var li = document.createElement('li');
+      li.setAttribute('role','option');
+      li.setAttribute('data-tz', c.tz);
+      li.innerHTML = c.city + ' <span class="tz-hint">' + c.region + ' · ' + c.tz + '</span>';
+      if (i === 0) li.classList.add('active');
+      list.appendChild(li);
+    });
+    list.hidden = false;
+  }
+  function filter(q){
+    q = q.toLowerCase().trim();
+    if (q.length < 2) return [];
+    var fq = fold(q), seen = {};
+    return CITIES.filter(function(c){
+      if (fold(c.city).indexOf(fq) === -1) return false;
+      var k = fold(c.city) + '|' + c.tz; if (seen[k]) return false; seen[k] = 1; return true;
+    });
+  }
+  input.addEventListener('input', function(){
+    renderSuggest(filter(input.value));
+    clear.hidden = !input.value;
   });
+  input.addEventListener('keydown', function(e){
+    var items = list.querySelectorAll('li');
+    if (!items.length) return;
+    var active = list.querySelector('li.active');
+    var idx = Array.from(items).indexOf(active);
+    if (e.key === 'ArrowDown'){ e.preventDefault(); if (active) active.classList.remove('active'); items[(idx+1)%items.length].classList.add('active'); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); if (active) active.classList.remove('active'); items[(idx-1+items.length)%items.length].classList.add('active'); }
+    else if (e.key === 'Enter'){ e.preventDefault(); if (active) active.click(); }
+    else if (e.key === 'Escape'){ list.hidden = true; }
+  });
+  list.addEventListener('click', function(e){
+    var li = e.target.closest('li'); if (!li) return;
+    var tz = li.getAttribute('data-tz');
+    var cityName = li.firstChild.textContent.trim();
+    currentCity = cityName; currentTz = tz; window.__tzCity = cityName;
+    input.value = cityName;
+    list.hidden = true;
+    clear.hidden = false;
+    applyTz(tz);
+    // Pre-fill the form's City and Country field (user can still edit).
+    // Only pre-fill if the field is empty, to avoid overwriting what the user already typed.
+    var regionInput = document.getElementById('if-region');
+    if (regionInput && !regionInput.value){
+      // Try to add country from the IANA tz region prefix when available
+      var region = tz.split('/')[0];
+      var hint = cityName;
+      // Common region-to-country hints (best effort, user can always correct)
+      var guessMap = {'America/Bahia':'BR','America/Belem':'BR','America/Monterrey':'MX','America/Guayaquil':'EC','America/Costa_Rica':'CR','Australia/Melbourne':'AU','Africa/Accra':'GH',
+        'America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','America/Lima':'PE',
+        'America/Bogota':'CO','America/Mexico_City':'MX','America/New_York':'US',
+        'America/Chicago':'US','America/Los_Angeles':'US','America/Toronto':'CA',
+        'Europe/London':'GB','Europe/Lisbon':'PT','Europe/Berlin':'DE',
+        'Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL',
+        'Africa/Lagos':'NG','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Africa/Cairo':'EG',
+        'Asia/Dubai':'AE','Asia/Kolkata':'IN','Asia/Shanghai':'CN',
+        'Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Singapore':'SG',
+        'Australia/Sydney':'AU'
+      };
+      var cc = guessMap[tz] || '', country = '';
+      try { if (cc) country = new Intl.DisplayNames([LOC()], {type:'region'}).of(cc); } catch(e){ country = ''; }
+      regionInput.value = country ? (cityName + ', ' + country) : cityName;
+    }
+  });
+  clear.addEventListener('click', function(){
+    input.value = ''; list.hidden = true; clear.hidden = true; currentCity = ''; currentTz = ''; applyTz('');
+    input.focus();
+  });
+  if (reset){
+    reset.addEventListener('click', function(){
+      input.value = ''; list.hidden = true; clear.hidden = true; currentCity = ''; currentTz = ''; applyTz('');
+      if (panel) panel.hidden = true;
+      if (toggle) toggle.setAttribute('aria-expanded','false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.tz-picker')) list.hidden = true;
+  });
+  // If browser lacks Intl.supportedValuesOf: fall back to a small curated list
+  if (CITIES.length === 0){
+    input.placeholder = 'Type: São Paulo, New York, Berlin, Tokyo…';
+    CITIES.push(
+      {tz:'America/Sao_Paulo',city:'Sao Paulo',region:'America'},
+      {tz:'America/New_York',city:'New York',region:'America'},
+      {tz:'America/Los_Angeles',city:'Los Angeles',region:'America'},
+      {tz:'Europe/London',city:'London',region:'Europe'},
+      {tz:'Europe/Berlin',city:'Berlin',region:'Europe'},
+      {tz:'Europe/Lisbon',city:'Lisbon',region:'Europe'},
+      {tz:'Africa/Lagos',city:'Lagos',region:'Africa'},
+      {tz:'Africa/Johannesburg',city:'Johannesburg',region:'Africa'},
+      {tz:'Asia/Dubai',city:'Dubai',region:'Asia'},
+      {tz:'Asia/Kolkata',city:'Kolkata',region:'Asia'},
+      {tz:'Asia/Tokyo',city:'Tokyo',region:'Asia'},
+      {tz:'Australia/Sydney',city:'Sydney',region:'Australia'}
+    );
+  }
+})();
+
+/* ===== Interest form handler ===== */
+/* Flow:
+ *   1. POST JSON to the AWS API Gateway endpoint in the <form action>.
+ *   2. The backend saves the signup and emails a confirmation, with a copy of
+ *      the answers, to the address the person typed. No email app needed.
+ *   3. On any failure, show a localized error and keep the answers in the form
+ *      so the person can simply try again.
+ */
+const FALLBACK_INBOX = 'awscommunitydaybrasil@gmail.com'; // TEMPORARY: back to hello@followthesunsummit.com once the domain MX is live in Route 53
+const THANKS = {
+  en: { title: 'Thank you, you’re in!',
+        body: ['We just sent a confirmation with a copy of your answers to ', '. If it isn’t in your inbox in a few minutes, check your spam folder.'] },
+  pt: { title: 'Obrigada, cadastro feito!',
+        body: ['Enviamos uma confirmação com a cópia das suas respostas para ', '. Se não aparecer na caixa de entrada em alguns minutos, confira o spam.'] },
+  es: { title: '¡Gracias, ya estás dentro!',
+        body: ['Te enviamos una confirmación con la copia de tus respuestas a ', '. Si no la ves en tu bandeja de entrada en unos minutos, revisa la carpeta de spam.'] }
+};
+let SENT_TO = '';
+/* Renders the thank-you panel in the current language (re-run when the language changes). */
+function renderSuccess(){
+  const box = document.getElementById('if-success');
+  if (!box || box.hidden) return;
+  const T = THANKS[currentLang()] || THANKS.en;
+  document.getElementById('if-success-title').textContent = T.title;
+  const body = document.getElementById('if-success-body');
+  body.textContent = '';
+  const b = document.createElement('b'); b.textContent = SENT_TO;
+  body.append(T.body[0], b, T.body[1]);
+}
+window.__fsRender = renderSuccess;
+const SENDING = { en: 'Sending…', pt: 'Enviando…', es: 'Enviando…' };
+/* TEMPORARY bridge, only while the form action is still the placeholder (backend not deployed yet):
+   open a prefilled email so no signup is lost. Once action holds the real API URL this path never runs. */
+const THANKS_MAILTO = {
+  en: 'Almost there! Your email app opened with your answers ready. Hit send to finish signing up.',
+  pt: 'Quase lá! Seu app de e-mail abriu com as suas respostas prontas. É só enviar para concluir o cadastro.',
+  es: '¡Casi listo! Se abrió tu app de correo con tus respuestas. Solo presiona enviar para terminar tu registro.'
+};
+function openMailBridge(payload){
+  const langStr = [].concat(payload.languages, payload.languages_other).join(', ') || '(none specified)';
+  const subject = encodeURIComponent('Follow the Sun, interest: ' + (payload.roles.join(', ') || 'general'));
+  const body = encodeURIComponent(
+    'Name: ' + payload.name + '\n' +
+    'Email: ' + payload.email + '\n' +
+    'Roles: ' + (payload.roles.join(', ') || '(none specified)') + '\n' +
+    'Languages: ' + langStr + '\n' +
+    (payload.topic ? 'Draft title or theme: ' + payload.topic + '\n' : '') +
+    (payload.session_duration ? 'Session duration: ' + payload.session_duration + '\n' : '') +
+    (payload.session_type ? 'Session type: ' + payload.session_type + '\n' : '') +
+    'City and Country: ' + payload.region + '\n' +
+    'Note: ' + payload.note + '\n\n' +
+    'Please keep me posted on Follow the Sun.'
+  );
+  window.location.href = 'mailto:' + FALLBACK_INBOX + '?subject=' + subject + '&body=' + body;
+}
+const ERRORS = {
+  en: 'We couldn’t save your signup right now. Please try again in a moment, or write to ' + FALLBACK_INBOX + '.',
+  pt: 'Não conseguimos salvar seu cadastro agora. Tente de novo em instantes ou escreva para ' + FALLBACK_INBOX + '.',
+  es: 'No pudimos guardar tu registro en este momento. Inténtalo de nuevo en unos instantes o escríbenos a ' + FALLBACK_INBOX + '.'
+};
+function currentLang(){ return (document.documentElement.lang || 'en').slice(0,2); }
+async function handleInterest(e){
+  e.preventDefault();
+  const f = e.target;
+  const status = document.getElementById('if-status');
+  const btn = f.querySelector('button[type="submit"]');
+  const firstRole = f.querySelector('input[name="roles"]');
+  if (firstRole) firstRole.setCustomValidity(f.querySelector('input[name="roles"]:checked') ? '' : ((I18N[currentLang()]||I18N.en).fRoleRequired || I18N.en.fRoleRequired));
+  if (!f.checkValidity()) { f.reportValidity(); return false; }
+  const lang = currentLang();
+  const roles = Array.from(f.querySelectorAll('input[name="roles"]:checked')).map(x=>x.value);
+  const langsPicked = Array.from(f.querySelectorAll('input[name="languages"]:checked')).map(x=>x.value);
+  const langsOtherRaw = (f.languages_other && f.languages_other.value || '').trim();
+  const langsOther = langsOtherRaw ? langsOtherRaw.split(/,\s*/).filter(Boolean) : [];
+  const payload = {
+    name: f.name.value.trim(),
+    email: f.email.value.trim(),
+    roles: roles,
+    languages: langsPicked,
+    languages_other: langsOther,
+    topic: (f.topic && f.topic.value || '').trim(),
+    session_duration: ((f.session_duration && f.session_duration.value) || '').trim(),
+    session_type: ((f.session_type && f.session_type.value) || '').trim(),
+    region: f.region.value.trim(),
+    note: f.note.value.trim(),
+    website: (f.website && f.website.value) || '',
+    lang: lang,
+    source: 'followthesunsummit.com',
+    submitted_at: new Date().toISOString()
+  };
+  const endpoint = f.getAttribute('action') || '';
+  if (!/^https?:\/\//.test(endpoint)) {
+    if (payload.website) return false; // bot
+    openMailBridge(payload);
+    status.className = 'form-status';
+    status.textContent = THANKS_MAILTO[lang] || THANKS_MAILTO.en;
+    return false;
+  }
+  status.className = 'form-status';
+  status.textContent = SENDING[lang] || SENDING.en;
+  if (btn) btn.disabled = true;
+  let ok = false;
+  if (/^https?:\/\//.test(endpoint)) {  // placeholder or empty action: skip straight to the error
+    try {
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      ok = r.ok;
+    } catch (err) { ok = false; }
+  }
+  if (btn) btn.disabled = false;
+  if (ok) {
+    SENT_TO = payload.email;
+    status.textContent = '';
+    f.reset();
+    var spk = f.querySelector('input[name="roles"][value="speaker-interest"]');
+    if (spk) spk.dispatchEvent(new Event('change',{bubbles:true})); // hide speaker block after reset
+    // Swap the filled form for the thank-you panel
+    f.hidden = true;
+    const intro = document.querySelector('#join .join__intro'); if (intro) intro.hidden = true; // "mark as many as fit you" no longer applies
+    const box = document.getElementById('if-success');
+    box.hidden = false;
+    renderSuccess();
+    try { box.scrollIntoView({behavior:'smooth', block:'center'}); } catch (err) { box.scrollIntoView(); }
+    const ttl = document.getElementById('if-success-title');
+    setTimeout(function(){ try { ttl.focus({preventScroll:true}); } catch (err) {} }, 400);
+  } else {
+    status.className = 'form-status error';
+    status.textContent = ERRORS[lang] || ERRORS.en;
+  }
+  return false;
+}
+
+/* Every link to the form (#join) lands at the START of the form, on the Name field,
+   even when a role is pre-selected further down. The role is ticked silently. */
+function goToForm(role){
+  if (role){
+    const cb = document.querySelector('input[name="roles"][value="'+role+'"]');
+    if (cb && !cb.checked){ cb.checked = true; cb.dispatchEvent(new Event('change',{bubbles:true})); }
+  }
+  const form = document.getElementById('interest-form');
+  const name = document.getElementById('if-name');
+  if (!form) return;
+  try { form.scrollIntoView({behavior:'smooth', block:'start'}); } catch (err) { form.scrollIntoView(); }
+  if (name) setTimeout(function(){ try { name.focus({preventScroll:true}); } catch (err) { name.focus(); } }, 450);
+  try { if (history.replaceState && location.protocol.indexOf('http') === 0) history.replaceState(null, '', '#join'); } catch (err) { /* previews and sandboxes block history: the scroll already happened */ }
+}
+document.querySelectorAll('a[href="#join"]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); goToForm(el.getAttribute('data-role')); });
 });
 
-// Close mobile menu on outside click
-document.addEventListener('click', function() {
-  mobileMenu.classList.remove('open');
-  hamburger.setAttribute('aria-expanded', 'false');
-  mobileMenu.setAttribute('aria-hidden', 'true');
-});
+/* "Other" languages text field shows only when the Other checkbox is checked */
+const otherCheck = document.getElementById('if-lang-other-check');
+const otherText = document.getElementById('if-lang-other-text');
+if (otherCheck && otherText) {
+  otherCheck.addEventListener('change', e => {
+    otherText.style.display = e.target.checked ? 'block' : 'none';
+    if (e.target.checked) setTimeout(()=>otherText.focus(), 100);
+    else otherText.value = '';
+  });
+}
+
+/* Clear the 'pick at least one role' message as soon as a role is ticked */
+document.querySelectorAll('input[name="roles"]').forEach(function(cb){ cb.addEventListener('change', function(){ var f=document.querySelector('input[name="roles"]'); if(f) f.setCustomValidity(''); }); });
+
+/* Speaker-only block (topic + duration + session type) shows only when Speaker interest is checked.
+   When shown, topic + one duration + one type are REQUIRED (native HTML5 validation). */
+(function(){
+  var speakerCb = document.querySelector('input[name="roles"][value="speaker-interest"]');
+  var block = document.getElementById('if-speaker-block');
+  if (!speakerCb || !block) return;
+  var topicEl = document.getElementById('if-topic');
+  var durationRadios = block.querySelectorAll('input[name="session_duration"]');
+  var typeRadios     = block.querySelectorAll('input[name="session_type"]');
+  function sync(){
+    var on = speakerCb.checked;
+    block.style.display = on ? 'block' : 'none';
+    if (topicEl){ if (on) topicEl.setAttribute('required','required'); else { topicEl.removeAttribute('required'); topicEl.value=''; } }
+    // For radios: HTML validates "required" on radio groups by checking if ANY radio in the group has required
+    durationRadios.forEach(function(r){ if (on) r.setAttribute('required','required'); else { r.removeAttribute('required'); r.checked=false; } });
+    typeRadios.forEach(function(r){ if (on) r.setAttribute('required','required'); else { r.removeAttribute('required'); r.checked=false; } });
+  }
+  speakerCb.addEventListener('change', sync);
+  sync();
+})();

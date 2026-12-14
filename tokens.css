@@ -1,0 +1,79 @@
+/* Pa'lais design tokens - copy into the project, never retype values.
+   Source: DESIGN.md (Quick Start). Brand fonts are licensed: the substitute comes first
+   in each stack; put the real font first only if the project ships the font files.
+   Load substitutes: Bebas Neue, Oswald, Playfair Display, Inter, Jost, Caveat. */
+:root {
+  /* Colors (the entire palette; source of truth: DESIGN.md "Current site") */
+  --purple: #5b42a8;        /* Logo Purple: type, links, the only filled button */
+  --purple-dark: #3f2c80;   /* Deep Purple: dark section, hover, text on peach */
+  --purple-light: #eeeaf8;  /* Lavender Wash: chips, tiles, soft blobs */
+  --peach: #f7dcb4;         /* Peach (now the soft apricot sampled from the hero video): blobs, warm section background, hero glow */
+  --peach-dark: #8a5d00;    /* Burnt Peach (now deep amber for contrast): outlined button, accent text */
+  --cream: #fff8f1;         /* Cream: page canvas */
+  --tint: #f5f2fb;          /* Tint: alternating section */
+  --white: #ffffff;         /* Pure White: cards, text on dark */
+  --ink: #2b2250;           /* Ink: strong text, hairline borders */
+  --text: #4a4266;          /* Body Text */
+  --muted: #7a7390;         /* Muted: captions */
+  --line: #e4deef;          /* Line: quiet dividers */
+  --placeholder: #a39cb8;   /* Form placeholder */
+  --error: #b3261e;         /* Form error only */
+
+  /* Typography - families (substitute first) */
+  --font-montserrat: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-hwt-artz: var(--font-montserrat);                  /* section headlines */
+  --font-delivery-note-demo: var(--font-montserrat);        /* hero headline */
+  --font-sandmanfill: 'Playfair Display', 'Sandman_Fill', 'DM Serif Display', Georgia, serif;                  /* mega display */
+  --font-axiforma: var(--font-montserrat);                  /* body + UI */
+  --font-itc-avant-garde-std-bk: var(--font-montserrat);    /* nav + labels */
+  --font-caveat-script-accent: 'Caveat', 'Dancing Script', cursive;                                             /* script tagline */
+
+  /* Typography - scale */
+  --text-caption: 12px;     --leading-caption: 1.6;     --tracking-caption: 0.6px;   /* tracking tightened for Montserrat, a wide face */
+  --text-body-sm: 14px;     --leading-body-sm: 1.67;    --tracking-body-sm: 0.2px;
+  --text-body: 16px;        --leading-body: 1.5;        --tracking-body: 0px;
+  --text-subheading: 24px;  --leading-subheading: 1;    --tracking-subheading: 6.4px;
+  --text-heading-sm: 32px;  --leading-heading-sm: 0.9;  --tracking-heading-sm: 1.38px;
+  --text-heading: 46px;     --leading-heading: 1.18;    --tracking-heading: 1.98px;
+  --text-heading-lg: 56px;  --leading-heading-lg: 1.14; --tracking-heading-lg: 1.74px;
+  --text-display: 88px;     --leading-display: 0.82;    --tracking-display: 0px;
+
+  /* Typography - weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing (4px base) */
+  --spacing-unit: 4px;
+  --spacing-4: 4px;   --spacing-8: 8px;   --spacing-12: 12px;  --spacing-16: 16px;
+  --spacing-24: 24px; --spacing-32: 32px; --spacing-40: 40px;  --spacing-48: 48px;
+  --spacing-56: 56px; --spacing-64: 64px; --spacing-80: 80px;  --spacing-128: 128px;
+
+  /* Layout */
+  --page-max-width: 1200px;
+  --section-gap: 64px;
+  --card-padding: 16px;
+  --element-gap: 8px;
+
+  /* Border radius */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 32px;
+  --radius-tags: 16px;
+  --radius-cards: 8px;
+  --radius-inputs: 8px;
+  --radius-buttons: 32px;
+  /* blobs: organic SVG paths, no radius */
+
+  /* Shadows (only elevation mechanism) */
+  --shadow-xl: rgba(0, 0, 0, 0.05) 0px 20px 27px 0px;     /* faint nav-link hover surface only */
+  --shadow-xl-2: rgba(0, 0, 0, 0.16) -14px 10px 49px 0px;  /* content cards only */
+
+  /* Surfaces */
+  --surface-cream-canvas: #fff8f1;
+  --surface-white-card: #ffffff;
+  --surface-peach-section: #ffffff;
+  --surface-deep-purple-section: #3f2c80;
+  --surface-tint-section: #f5f2fb;
+}
