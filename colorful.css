@@ -1,0 +1,71 @@
+/* Colorful theme: palette from the live page on `main` (its inline :root in index.html):
+   dusk #341A63, violet #7C3AED, magenta #E0479E, coral #FF6B4A, amber #FFB01F, gold #FFD66B, cream #FFF6E8, ink #2A1B4D.
+   Loaded after tokens.css / styles.css; only overrides colors. */
+:root {
+  /* from main */
+  --violet: #7c3aed;
+  --dusk: #341a63;
+  --magenta: #e0479e;
+  --coral: #ff6b4a;
+  --amber: #ffb01f;
+  --gold: #ffd66b;
+
+  --purple: #7c3aed;
+  --purple-dark: #341a63;
+  --peach: #ffd66b;
+  --cream: #fff6e8;
+  --ink: #2a1b4d;
+  --white: #ffffff;
+
+  /* derived (light/dark steps of main's colors, for readable text and soft backgrounds) */
+  --purple-light: #efe7fd;
+  --tint: #fdeaf3;          /* soft magenta wash for alternating sections */
+  --pink-light: #fbd5e8;
+  --pink-dark: #a8225f;     /* magenta darkened to pass text contrast on cream/pink */
+  --peach-dark: #a8225f;    /* outlined button + accent text */
+  --text: #4a3a6e;
+  --muted: #7a6a96;
+  --line: #eadcf0;
+
+  --surface-cream-canvas: var(--cream);
+  --surface-deep-purple-section: var(--dusk);
+  --surface-tint-section: var(--tint);
+}
+
+/* Hero: flat light yellow, no gradient (gold sun and gold title highlight stay as they are) */
+.hero { background: #ffe8a3; }
+
+/* No cursor-follow spotlight gradient on cards */
+.card::after, .role::after, .stop::after { display: none; }
+
+/* Carousel cards: every card has white text, so every background is a strong color.
+   Cycle lengths must stay 4 (roles) and 6 (expect) so the colors line up across the carousel clones. */
+/* :nth-child(n) matches every card and ties the specificity of the per-position rules in styles.css */
+.roles.is-carousel > :nth-child(n),
+.expect__grid.is-carousel > :nth-child(n) { --k-fg: var(--white); --k-hd: var(--white); }
+.roles.is-carousel > :nth-child(4n+1), .expect__grid.is-carousel > :nth-child(6n+1) { --k-bg: var(--violet); }
+.roles.is-carousel > :nth-child(4n+2), .expect__grid.is-carousel > :nth-child(6n+2) { --k-bg: var(--magenta); }
+.roles.is-carousel > :nth-child(4n+3), .expect__grid.is-carousel > :nth-child(6n+3) { --k-bg: var(--dusk); }
+.roles.is-carousel > :nth-child(4n+4) { --k-bg: #5b21b6; }   /* not pink-dark: it would vanish on the dark pink #show-up section */
+.expect__grid.is-carousel > :nth-child(6n+4) { --k-bg: var(--pink-dark); }
+.expect__grid.is-carousel > :nth-child(6n+5) { --k-bg: var(--dusk); }
+.expect__grid.is-carousel > :nth-child(6n+6) { --k-bg: var(--magenta); box-shadow: var(--shadow-xl-2); }
+
+/* Buttons: flat color, and no movement on hover.
+   motion.js sets an inline `translate` (magnetic effect) and styles.css lifts on hover; together the
+   button moves away from the cursor, loses :hover, and jitters. !important beats the inline style. */
+.btn { translate: none !important; }
+.btn:hover { transform: none; }
+.btn--primary { background: var(--violet); }
+.btn--primary:hover { background: var(--dusk); }
+
+/* "Many shades in. One crew." section: dark pink background, white text.
+   "About the event" uses the existing .section--peach (white). */
+.section--pink { background: var(--pink-dark); color: var(--white); }
+.section--pink .section__title, .section--pink .eyebrow, .section--pink .section__lead { color: var(--white); }
+.section--pink .section__title em { background-image: none; color: var(--peach); }
+.section--pink .art { stroke: var(--pink-light); }
+.section--pink .btn--primary { background: var(--white); color: var(--pink-dark); }
+.section--pink .btn--primary:hover { background: var(--cream); }
+.divider--peach-pink { --from: var(--white); --to: var(--pink-dark); }
+.divider--pink-peach { --from: var(--pink-dark); --to: var(--white); }

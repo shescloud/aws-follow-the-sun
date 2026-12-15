@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow the Sun, 24h Global Women in Tech Marathon</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='7' fill='%23ED7328'/><g stroke='%23ED7328' stroke-width='2.2' stroke-linecap='round'><line x1='16' y1='2' x2='16' y2='6'/><line x1='16' y1='26' x2='16' y2='30'/><line x1='2' y1='16' x2='6' y2='16'/><line x1='26' y1='16' x2='30' y2='16'/><line x1='6.34' y1='6.34' x2='9.17' y2='9.17'/><line x1='22.83' y1='22.83' x2='25.66' y2='25.66'/><line x1='25.66' y1='6.34' x2='22.83' y2='9.17'/><line x1='9.17' y1='22.83' x2='6.34' y2='25.66'/></g></svg>" />
+  <meta name="description" content="Follow the Sun: a 24-hour global livestream celebrating women in tech, April 16–17, 2027. Many voices. New horizons. Organized by AWS Heroes and a worldwide coalition of tech communities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://followthesunsummit.com/" />
+  <meta property="og:title" content="Follow the Sun, 24h Global Women in Tech Marathon" />
+  <meta property="og:description" content="24 hours. Every region. One sun, shining for all. April 16–17, 2027." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>history.scrollRestoration = 'manual'; document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Shared SVG: botanical line art (stroke only), organic blobs (one solid fill each), wave paths, arrow -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="art-sprig" viewBox="0 0 200 420">
+        <path d="M100 415 C96 330 108 220 100 24"/>
+        <path d="M99 360 C64 354 38 330 28 296 C66 300 94 322 99 360Z"/>
+        <path d="M99 360 C80 336 56 314 32 299"/>
+        <path d="M101 300 C138 292 162 266 170 232 C132 238 106 262 101 300Z"/>
+        <path d="M101 300 C120 276 144 254 167 236"/>
+        <path d="M99 240 C68 234 46 212 38 182 C72 186 95 206 99 240Z"/>
+        <path d="M99 240 C82 218 62 198 42 185"/>
+        <path d="M102 184 C132 176 152 154 158 126 C126 132 106 152 102 184Z"/>
+        <path d="M102 184 C118 164 136 146 155 130"/>
+        <path d="M100 128 C76 122 60 104 54 80 C80 84 98 100 100 128Z"/>
+        <path d="M100 128 C88 110 72 94 58 83"/>
+        <path d="M100 24 C92 40 94 60 100 74 C108 60 108 40 100 24Z"/>
+      </symbol>
+      <symbol id="art-bloom" viewBox="0 0 200 300">
+        <ellipse cx="100" cy="42" rx="14" ry="28"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(60 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(120 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(180 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(240 100 70)"/>
+        <ellipse cx="100" cy="42" rx="14" ry="28" transform="rotate(300 100 70)"/>
+        <circle cx="100" cy="70" r="10"/>
+        <path d="M100 112 C106 170 94 232 100 292"/>
+        <path d="M100 205 C70 201 50 181 44 155 C74 159 96 177 100 205Z"/>
+        <path d="M100 205 C82 188 62 172 47 158"/>
+        <path d="M100 242 C130 238 150 218 156 192 C126 196 104 214 100 242Z"/>
+        <path d="M100 242 C118 225 138 209 153 195"/>
+      </symbol>
+      <symbol id="blob-a" viewBox="0 0 400 400"><path d="M60 180 C40 90 130 30 220 50 C310 70 380 130 365 220 C350 310 270 380 180 365 C100 352 78 270 60 180Z"/></symbol>
+      <symbol id="blob-b" viewBox="0 0 400 400"><path d="M40 220 C20 140 90 60 180 40 C280 20 370 90 360 190 C350 290 290 370 190 360 C100 350 60 300 40 220Z"/></symbol>
+      <symbol id="arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <path id="wave-a" d="M0 110 C200 20 420 30 640 100 S1060 190 1240 110 S1400 50 1440 70 L1440 200 L0 200Z"/>
+      <path id="wave-b" d="M0 80 C180 150 400 190 640 120 S1040 10 1240 70 S1400 150 1440 120 L1440 200 L0 200Z"/>
+    </defs>
+  </svg>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo">
+        <img class="nav__brand" src="assets/logo.png" alt="Follow the Sun, AWSome Women Global Summit" />
+      </a>
+      <ul class="nav__links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#show-up" data-i18n="nav2">Ways to Support</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang-switcher">
+          <button class="lang-switcher__btn" id="langBtn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="ariaLang" aria-label="Language">
+            <span id="langCurrent">EN</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-switcher__dropdown" id="langDropdown">
+            <li><button data-lang="en">English</button></li>
+            <li><button data-lang="pt">Português</button></li>
+            <li><button data-lang="es">Español</button></li>
+          </ul>
+        </div>
+        <a class="btn btn--primary btn--sm nav__cta" href="#join" data-i18n="nav1">Join</a>
+        <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+      <ul class="nav__mobile-links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#cta" data-i18n="nav1">Join</a></li>
+        <li><a href="#show-up" data-i18n="nav2">Ways to Support</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO (cream) -->
+  <header class="hero" id="hero">
+    <svg class="art art--sprig hero__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-i18n="kicker">A 24-hour global women in tech marathon</p>
+        <h1 class="hero__title" data-i18n="h1">Many <em>voices</em>. New horizons.<br>Twenty-four hours, around the world.</h1>
+        <p class="script hero__script" data-i18n="sub">24 hours. Every region. One sun, shining for all.</p>
+        <p class="hero__date" data-i18n="badge">April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC)</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#join" data-role="attendee-interest" data-i18n="btn1">Get notified, be the first to know</a>
+          <a class="btn btn--secondary" href="#path"><span data-i18n="btn2">Follow the journey</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+        </div>
+        <div class="countdown" role="timer" aria-label="Countdown to the event" data-i18n-aria="ariaCount">
+          <div class="countdown__item"><span id="cd-days">00</span><small data-i18n="lblD">Days</small></div>
+          <div class="countdown__item"><span id="cd-hours">00</span><small data-i18n="lblH">Hours</small></div>
+          <div class="countdown__item"><span id="cd-mins">00</span><small data-i18n="lblM">Minutes</small></div>
+          <div class="countdown__item"><span id="cd-secs">00</span><small data-i18n="lblS">Seconds</small></div>
+        </div>
+      </div>
+    </div>
+    <canvas class="hero__sun" id="sun" aria-hidden="true"></canvas>
+  </header>
+  <div class="divider divider--hero" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- THE JOURNEY (cream) -->
+  <section class="section section--cream section--first" id="path">
+    <svg class="art art--bloom path__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="pEyebrow">The journey</p>
+        <h2 class="section__title" data-i18n="pH2">Five anchor cities, one continuous stream</h2>
+        <p class="section__lead" data-i18n="pLead">The event opens at sunset in Latin America, anchored in São Paulo, Brazil, and loops the planet across the timezones. Each region takes the stage at its own primetime, so nobody has to pull an all-nighter. Unless you want to, of course.</p>
+      </div>
+
+      <div class="tz-picker" id="tz-picker">
+        <label class="tz-label" for="tz-input" data-i18n="tzLabel">See every block in <b>your</b> local time</label>
+        <div class="tz-panel" id="tz-panel">
+          <div class="tz-combo">
+            <input id="tz-input" type="text" autocomplete="off" placeholder="Type your city (São Paulo, Berlin, Lagos…)" data-i18n-ph="tzPlaceholder" aria-label="Your city" data-i18n-aria="ariaCity" />
+            <ul id="tz-suggest" class="tz-suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="button" class="tz-clear" id="tz-clear" aria-label="Clear" data-i18n-aria="ariaClear" hidden>×</button>
+        </div>
+        <div class="tz-status" id="tz-status" hidden>
+          <span class="tz-legend"><span class="tz-swatch official"></span><span data-i18n="tzOfficial">Official anchor-city time</span></span>
+          <span class="tz-legend"><span class="tz-swatch mine"></span><span id="tz-status-city">Your time</span></span>
+          <button type="button" class="tz-reset" id="tz-reset" data-i18n="tzReset">Reset</button>
+        </div>
+      </div>
+
+      <ol class="journey">
+        <li class="stop">
+          <span class="stop__num">1</span>
+          <h3 data-i18n="s1t">Latin America</h3>
+          <p class="stop__sub" data-i18n="s1sub">Opening · Sunset in Brazil</p>
+          <p class="stop__body" data-i18n="s1b"><b>Anchor city: São Paulo, Brazil</b><br>Fri · <span class="local-time" data-utc-start="20:00" data-utc-end="23:00" data-anchor-tz="BRT">5 PM BRT</span><br><span class="utc">20:00–23:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">2</span>
+          <h3 data-i18n="s2t">North America</h3>
+          <p class="stop__sub" data-i18n="s2sub">Nightfall · Friday evening</p>
+          <p class="stop__body" data-i18n="s2b"><i>Anchor city to be confirmed</i><br>Fri · <span class="local-time" data-utc-start="23:00" data-utc-end="04:00" data-anchor-tz="EDT">7 PM–midnight EDT</span><br><span class="utc">23:00–04:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">3</span>
+          <h3 data-i18n="s3t">Asia-Pacific</h3>
+          <p class="stop__sub" data-i18n="s3sub">Sunrise · Saturday morning</p>
+          <p class="stop__body" data-i18n="s3b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="04:00" data-utc-end="09:00" data-anchor-tz="IST">9:30 AM–2:30 PM IST</span><br><span class="utc">04:00–09:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">4</span>
+          <h3 data-i18n="s4t">Africa, Europe &amp; West Asia</h3>
+          <p class="stop__sub" data-i18n="s4sub">Daylight · Saturday daytime</p>
+          <p class="stop__body" data-i18n="s4b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="09:00" data-utc-end="16:00" data-anchor-tz="CEST">11 AM–6 PM CEST</span><br><span class="utc">09:00–16:00 UTC</span></p>
+        </li>
+        <li class="stop">
+          <span class="stop__num">5</span>
+          <h3 data-i18n="s5t">Americas</h3>
+          <p class="stop__sub" data-i18n="s5sub">Closing · Community &amp; home</p>
+          <p class="stop__body" data-i18n="s5b"><i>Anchor city to be confirmed</i><br>Sat · <span class="local-time" data-utc-start="16:00" data-utc-end="20:00" data-anchor-tz="BRT">1–5 PM BRT</span><br><span class="utc">16:00–20:00 UTC</span></p>
+        </li>
+      </ol>
+
+      <p class="journey__note" data-i18n="pNote"><b>Closing block (16:00–20:00 UTC):</b> <b>Community Hours</b> with regional roundtables, open-mic meetups and a global live chat, followed by the closing ceremony. Each anchor city hosts the stream, a watch party, or both.</p>
+    </div>
+  </section>
+
+  <div class="divider divider--cream-peach" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- JOIN THE CREW (peach) -->
+  <section class="section section--peach" id="cta">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title" data-i18n="ctaH2">Join the crew that makes <em>this</em> happen</h2>
+        <p class="section__lead" data-i18n="ctaP">Many ways to show up for Follow the Sun. Big entry points below. Pick your preferred way to support in the form at the end of the page.</p>
+      </div>
+      <div class="calls">
+        <a class="card" href="#join" data-role="sponsor-interest">
+          <h3 data-i18n="ctaC3t">Call for Sponsors</h3>
+          <p data-i18n="ctaC3b">Companies and institutions that back women in tech, in cash or in kind. Digital and on-site tiers available.</p>
+          <span class="call__link"><span data-i18n="ctaC3l">I want to sponsor</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
+        <a class="card" href="#join" data-role="volunteer">
+          <h3 data-i18n="ctaC2t">Call for Volunteers</h3>
+          <p data-i18n="ctaC2b">Stream crew, chat mods, run-of-show support. The invisible work that makes 24h of broadcast possible. More roles just below.</p>
+          <span class="call__link"><span data-i18n="ctaC2l">I want to help</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
+        <a class="card" href="#join" data-role="speaker-interest">
+          <h3 data-i18n="ctaC1t">Call for Speakers</h3>
+          <p data-i18n="ctaC1b">A woman in tech with a story or a stack to share. Applications open <b>early 2027</b>.</p>
+          <span class="call__link"><span data-i18n="ctaC1l">I want to speak</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--peach-cream divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- WAYS TO SUPPORT (cream) -->
+  <section class="section section--cream" id="show-up">
+    <svg class="art art--sprig showup__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="suEyebrow">Many shades in. One crew.</p>
+        <h2 class="section__title" data-i18n="suH2">Find more ways to <em>support</em></h2>
+        <p class="section__lead" data-i18n="suLead">Every role here is active. Mark as many as fit you in the form at the end of the page.</p>
+      </div>
+      <ul class="roles">
+        <li class="role"><h3 data-i18n="su7t">Sponsor interest</h3><p data-i18n="su7b">Companies and institutions backing women in tech, in cash or in kind. Digital and on-site tiers available.</p></li>
+        <li class="role"><h3 data-i18n="su2t">Volunteer</h3><p data-i18n="su2b">The invisible work that makes 24 hours of broadcast possible: run-of-show support, moderators, chat hosts, logistics, stream crew.</p></li>
+        <li class="role"><h3 data-i18n="su1t">Speaker</h3><p data-i18n="su1b">A woman in tech with a story or a stack to share. Talks, panels or workshops on architecture, career stories, open source, live builds, any stack.</p></li>
+        <li class="role"><h3 data-i18n="su3t">Organizer</h3><p data-i18n="su3b">Co-host a regional block. Curate speakers in your region, coordinate the local run-of-show, run production for your timezone.</p></li>
+        <li class="role"><h3 data-i18n="su4t">Local watch party host</h3><p data-i18n="su4b">Open a room in your city. A venue, a coffee break, a brief local intervention. Turn the global stream into an in-person community moment.</p></li>
+        <li class="role"><h3 data-i18n="su5t">Promoter</h3><p data-i18n="su5b">Amplify through your channels. Podcast, newsletter, social, community lists. Boost the open calls, the watch parties, and the broadcast itself.</p></li>
+        <li class="role"><h3 data-i18n="su6t">Ally</h3><p data-i18n="su6b">Are you up to support the mission? Short video testimonials, amplification, showing up. The stage is for women; making it happen takes everyone.</p></li>
+        <li class="role"><h3 data-i18n="su8t">Attendee</h3><p data-i18n="su8b">Join the broadcast, free, from anywhere. Sign up and we'll ping you the day registration opens, <b>early 2027</b>.</p></li>
+      </ul>
+      <a class="btn btn--primary section__cta" href="#join" data-i18n="suBtn">Go to the form</a>
+    </div>
+  </section>
+
+  <div class="divider divider--cream-tint" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- ABOUT (white) -->
+  <section class="section section--tint" id="about">
+    <svg class="art art--bloom about__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container about__body">
+      <div class="about__text">
+        <div class="section__header">
+          <h2 class="section__title" data-i18n="aEyebrow">About the event</h2>
+        </div>
+        <p data-i18n="aP1"><b>Follow the Sun</b> brings together women in tech from every corner of the globe for 24 continuous hours. As each time zone wakes up, its region takes the stage with technical content, inspiring stories and community moments.</p>
+        <p data-i18n="aP2">Organized by <b>AWS Heroes</b> and a worldwide coalition of community leaders, builders and allies, because no community scales alone. The stage belongs to women in tech; making it happen takes everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--tint-cream divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- EVENT INFO (cream) -->
+  <section class="section section--cream" id="info">
+    <svg class="art art--bloom info__bloom" viewBox="0 0 200 300" aria-hidden="true"><use href="#art-bloom"/></svg>
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="iEyebrow">Event information</p>
+        <h2 class="section__title" data-i18n="iH2">Everything you need to know</h2>
+      </div>
+      <div class="info__grid">
+        <div class="card">
+          <h3 data-i18n="i1t">Date &amp; Time</h3>
+          <p data-i18n="i1b">April 16–17, 2027 · opens 5:00 PM BRT (20:00 UTC).<br>24 hours non-stop, five regional blocks around the world.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="i2t">Location &amp; Registration</h3>
+          <p data-i18n="i2b">100% online · free access from anywhere.<br>Registration opens <b>early 2027</b>.</p>
+          <a class="btn btn--primary" href="#join" data-role="attendee-interest" data-i18n="infoBtn">Notify me when registration opens</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--cream-peach" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- WHAT TO EXPECT (peach) -->
+  <section class="section section--peach" id="expect">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="eEyebrow">What to expect</p>
+        <h2 class="section__title" data-i18n="eH2">An experience built <em>for you</em></h2>
+      </div>
+      <div class="expect__grid">
+        <div class="card">
+          <h3 data-i18n="c1t">Inspiration into action</h3>
+          <p data-i18n="c1b">Stories that move you to build. Women who faced the challenge and shipped the thing, in the cloud and across the wider tech world.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c2t">Global Reach</h3>
+          <p data-i18n="c2b">Speakers from every continent, shining their light around the world, a truly global community event.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c3t">Networking</h3>
+          <p data-i18n="c3b">Connect, exchange ideas, and build relationships that open opportunities.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c4t">Content for All Levels</h3>
+          <p data-i18n="c4b">Beginner to advanced, there is something for everyone, in every block.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c5t">Safe Space</h3>
+          <p data-i18n="c5b">A welcoming, inclusive space where every woman is seen, valued, and exercising her strength.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="c6t">Free Access</h3>
+          <p data-i18n="c6b">No barriers. All 24 hours of content, recordings, and community access, completely free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--peach-purple divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- ALLIES (deep purple) -->
+  <section class="section section--purple allies" id="allies">
+    <svg class="art art--sprig allies__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container allies__body">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="alEyebrow">Allies &amp; supporters</p>
+        <h2 class="section__title" data-i18n="alH2">The stage is for <em>women</em>.<br>Making it happen takes <em>everyone</em>.</h2>
+      </div>
+      <div class="allies__text">
+        <p data-i18n="alP1">Follow the Sun's stage is dedicated to women in tech. Building this global village (venues, broadcasting, local hosts, promotion, the thousand invisible things that make 24 hours of broadcast possible) takes <b>everyone who believes this stage should exist</b>.</p>
+        <p data-i18n="alP2">We are actively growing a circle of allies and supporters: AWS Heroes of every category, community leaders from any corner of tech and any stack, and anyone who wants to help the sun keep going around. Short video testimonials from our allies will be shared through the broadcast and across the coalition's channels.</p>
+        <a class="btn btn--secondary" href="#join" data-role="ally-supporter"><span data-i18n="alBtn">Become an ally, join the crew</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--purple-cream" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- ORGANIZERS (cream) -->
+  <section class="section section--cream organizers" id="org">
+    <div class="container">
+      <div class="section__header section__header--center">
+        <p class="eyebrow" data-i18n="oEyebrow">The people behind it</p>
+        <h2 class="section__title" data-i18n="oH2">Organized by <em>AWS Heroes</em> &amp; a worldwide coalition</h2>
+        <p class="script section__lead" data-i18n="oLead">Community organizers starting the circle.</p>
+      </div>
+      <div class="founders">
+        <figure class="founder card">
+          <svg class="art art--sprig founder__branch founder__branch--right" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+          <a href="https://www.linkedin.com/in/vanessa-alves-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="Vanessa Santos on LinkedIn">
+            <img src="assets/organizers/vanessa.jpg" alt="Vanessa Santos, AWS Community Hero" />
+            <figcaption><div class="founder__name">Vanessa Santos</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+        <figure class="founder card">
+          <svg class="art art--sprig founder__branch founder__branch--left" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+          <a href="https://www.linkedin.com/in/palomalataliza/" target="_blank" rel="noopener noreferrer" aria-label="Paloma Lataliza on LinkedIn">
+            <img src="assets/organizers/paloma.jpg" alt="Paloma Lataliza, AWS Community Hero" />
+            <figcaption><div class="founder__name">Paloma Lataliza</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+        <figure class="founder card">
+          <svg class="art art--sprig founder__branch founder__branch--right" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+          <a href="https://www.linkedin.com/in/linda-mohamed/" target="_blank" rel="noopener noreferrer" aria-label="Linda Mohamed on LinkedIn">
+            <img src="assets/organizers/linda.jpg" alt="Linda Mohamed, AWS Community Hero" />
+            <figcaption><div class="founder__name">Linda Mohamed</div><div class="founder__role">AWS Community Hero</div></figcaption>
+          </a>
+        </figure>
+      </div>
+      <p class="organizers__note" data-i18n="oCoalitionNote">More joining through community events worldwide, in every corner of our ecosystem.</p>
+      <div class="organizers__actions">
+        <a class="btn btn--primary" href="#join" data-i18n="oBtn">Join the crew that makes this happen</a>
+        <a class="btn btn--secondary" href="https://builder.aws.com/community" target="_blank" rel="noopener"><span data-i18n="oBtnAWS">Know the AWS Global Community</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--cream-peach divider--flip" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-a"/></svg></div>
+
+  <!-- SIGN UP FORM (peach) -->
+  <section class="section section--peach join" id="join">
+    <svg class="art art--sprig join__sprig" viewBox="0 0 200 420" aria-hidden="true"><use href="#art-sprig"/></svg>
+    <div class="container join__inner">
+      <div class="section__header">
+        <p class="eyebrow" data-i18n="joinEyebrow">Sign up</p>
+        <h2 class="section__title" data-i18n="joinH2">Count yourself <em>in</em></h2>
+        <p class="join__intro" data-i18n="joinP">One form for every role. Mark as many as fit you, and the crew will route you from there.</p>
+      </div>
+
+      <form id="interest-form" class="interest-form" novalidate
+            action="PLACEHOLDER_AWS_API_GATEWAY_URL"
+            method="post"
+            onsubmit="return handleInterest(event)">
+        <!--
+          TODO (Paloma): replace action="PLACEHOLDER_AWS_API_GATEWAY_URL" with the real
+          AWS API Gateway endpoint once the Lambda + DynamoDB + SES stack is deployed.
+          Stack and steps: infra/form-backend/README.md (output "form_endpoint").
+          While the placeholder is here, the form falls back to a prefilled email (see script.js).
+        -->
+        <div class="field-row">
+          <div class="field">
+            <label for="if-name" data-i18n="fName">Name</label>
+            <input id="if-name" name="name" type="text" required autocomplete="name" placeholder="How we should greet you" data-i18n-ph="fNamePh" />
+          </div>
+          <div class="field">
+            <label for="if-email" data-i18n="fEmail">Email</label>
+            <input id="if-email" name="email" type="email" required autocomplete="email" placeholder="you@yourdomain.com" data-i18n-ph="fEmailPh" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="if-roles-label"><span data-i18n="fRole">How you want to show up</span> <span class="opt" data-i18n="fRoleMulti">(select all that apply)</span></label>
+          <div class="checkbox-group" role="group" aria-labelledby="if-roles-label">
+            <label class="chk"><input type="checkbox" name="roles" value="sponsor-interest" /> <span data-i18n="fRoleSpn">Sponsor interest</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="volunteer" /> <span data-i18n="fRoleVol">Volunteer</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="speaker-interest" /> <span data-i18n="fRoleSpk">Speaker interest</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="organizer" /> <span data-i18n="fRoleOrg">Organizer</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="watch-party-host" /> <span data-i18n="fRoleHost">Local watch party host</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="promoter" /> <span data-i18n="fRoleProm">Promoter</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="ally-supporter" /> <span data-i18n="fRoleAlly">Ally</span></label>
+            <label class="chk"><input type="checkbox" name="roles" value="attendee-interest" /> <span data-i18n="fRoleAtt">Attendee</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="if-langs-label"><span data-i18n="fLangs">Languages I'm comfortable with</span> <span class="opt" data-i18n="fLangsSub">(select all)</span></label>
+          <div class="checkbox-group" role="group" aria-labelledby="if-langs-label">
+            <label class="chk"><input type="checkbox" name="languages" value="en" /> <span>English</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="pt" /> <span>Português</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="es" /> <span>Español</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="de" /> <span>Deutsch</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="fr" /> <span>Français</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="hi" /> <span>हिन्दी</span></label>
+            <label class="chk"><input type="checkbox" name="languages" value="ja" /> <span>日本語</span></label>
+            <label class="chk"><input type="checkbox" value="other" id="if-lang-other-check" /> <span data-i18n="fLangOther">Other</span></label>
+          </div>
+          <input type="text" id="if-lang-other-text" name="languages_other" placeholder="Other languages, comma-separated" data-i18n-ph="fLangOtherPh" style="margin-top:10px;display:none" />
+        </div>
+
+        <div id="if-speaker-block" style="display:none">
+          <div class="field">
+            <label for="if-topic"><span data-i18n="fTopic">Draft title or theme</span> <span class="opt" data-i18n="fTopicOpt">(for speakers)</span></label>
+            <textarea id="if-topic" name="topic" rows="2" placeholder="A working title, a theme you'd like to cover, or both. The final talk doesn't need to be ready yet." data-i18n-ph="fTopicPh"></textarea>
+          </div>
+          <div class="field">
+            <label id="if-session-duration-label"><span data-i18n="fSessionDuration">Session duration</span> <span class="opt" data-i18n="fSessionDurationOpt">(pick one)</span></label>
+            <div class="checkbox-group" role="group" aria-labelledby="if-session-duration-label">
+              <label class="chk"><input type="radio" name="session_duration" value="30min" /> <span>30 min</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="45min" /> <span>45 min</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="60min" /> <span>1 h</span></label>
+              <label class="chk"><input type="radio" name="session_duration" value="90min" /> <span>1 h 30 min</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label id="if-session-type-label"><span data-i18n="fSessionType">Session type</span> <span class="opt" data-i18n="fSessionTypeOpt">(pick one)</span></label>
+            <div class="session-type-grid" role="group" aria-labelledby="if-session-type-label">
+              <label class="st-card"><input type="radio" name="session_type" value="talk" /><div><b data-i18n="fTypeTalk">Talk</b><small data-i18n="fTypeTalkDesc">A single speaker delivering a focused story, teardown or technical walkthrough.</small></div></label>
+              <label class="st-card"><input type="radio" name="session_type" value="panel" /><div><b data-i18n="fTypePanel">Panel</b><small data-i18n="fTypePanelDesc">A moderated conversation between 3–4 speakers trading perspectives on a shared theme.</small></div></label>
+              <label class="st-card"><input type="radio" name="session_type" value="workshop" /><div><b data-i18n="fTypeWorkshop">Workshop</b><small data-i18n="fTypeWorkshopDesc">Hands-on session where the audience follows along and builds or configures something.</small></div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="if-region"><span data-i18n="fRegion">City and Country</span> <span class="opt" data-i18n="fRegionOpt">(optional)</span></label>
+            <input id="if-region" name="region" type="text" placeholder="e.g. São Paulo, Brazil · Berlin, Germany · Bengaluru, India" data-i18n-ph="fRegionPh" />
+          </div>
+          <div class="field">
+            <label for="if-note"><span data-i18n="fNote">Anything we should know</span> <span class="opt" data-i18n="fNoteOpt">(optional)</span></label>
+            <textarea id="if-note" name="note" rows="3" placeholder="Community, language(s) you can host in, what matters to you…" data-i18n-ph="fNotePh"></textarea>
+          </div>
+        </div>
+
+        <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit" class="btn btn--primary" data-i18n="ctaBtn">Count me in</button>
+        <p class="form-status" id="if-status" role="status" aria-live="polite"></p>
+        <p class="form-fine" data-i18n="fFine">We'll only email you about Follow the Sun. No lists, no sharing.</p>
+      </form>
+
+      <div class="form-success" id="if-success" hidden>
+        <h3 id="if-success-title" tabindex="-1"></h3>
+        <p id="if-success-body"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider--peach-purple" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><use href="#wave-b"/></svg></div>
+
+  <!-- FOOTER (deep purple) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo-bar.png" alt="" class="footer__mark" />
+        <div>
+          <p class="footer__word">Follow the Sun</p>
+          <p data-i18n="footTag">24 hours. Every region. One sun, shining for all.</p>
+        </div>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#path" data-i18n="nav0">The Journey</a></li>
+        <li><a href="#about" data-i18n="nav3">About</a></li>
+        <li><a href="#org" data-i18n="nav4">Organizers</a></li>
+        <li><a href="#join" data-i18n="nav1">Join</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span data-i18n="footLine">April 16–17, 2027 · followthesunsummit.com</span>
+        <span data-i18n="footMade">© 2027 · Made with love by AWS Heroes and worldwide tech communities coalition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    /* The site has no emoji and draws its arrows as SVG: strip trailing arrow glyphs and the heart emoji from the shared strings before script.js applies them. */
+    (function () {
+      var love = { en: 'love', pt: 'amor', es: 'amor' };
+      Object.keys(I18N).forEach(function (l) {
+        Object.keys(I18N[l]).forEach(function (k) {
+          var v = I18N[l][k];
+          if (typeof v !== 'string') return;
+          v = v.replace(/\s*[→↓↗]\s*$/, '').replace(/\uD83D\uDC9C/g, love[l] || 'love');
+          I18N[l][k] = v;
+        });
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+  <script src="sun.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
